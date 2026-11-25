@@ -1,0 +1,32 @@
+#viewpoints { background: var(--bg); }
+.driving-stage { display: grid; grid-template-columns: 1fr .86fr 1fr; gap: clamp(10px, 1.4vw, 22px); align-items: stretch; }
+#long-horizon .driving-stage { grid-template-columns: .86fr 1fr 1fr; }
+.driving-panel { min-width: 0; margin: 0; display: flex; flex-direction: column; }
+.driving-panel figcaption { margin-bottom: 10px; color: var(--ink-2); font-size: 14px; font-weight: 600; }
+.driving-panel video, .driving-panel canvas { display: block; width: 100%; border-radius: var(--radius-sm); }
+.driving-panel video { border: 2px solid #51a6cf; background: #10252e; aspect-ratio: 2; object-fit: contain; }
+.driving-panel.panel-ours video { border-color: #dca746; }
+.driving-panel canvas { flex: 1; min-height: 0; height: 0; background: #0b222d; }
+.driving-transport { display: flex; gap: 14px; align-items: center; margin-top: 16px; }
+.demo-play { background: #213f50; color: white; }
+.demo-play .stop, .demo-play.is-playing .start { display: none; }
+.demo-play.is-playing .stop { display: block; }
+.demo-seek { min-width: 0; flex: 1; accent-color: #315d73; cursor: pointer; }
+.demo-time { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.driving-examples { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: minmax(0, 1fr); }
+.driving-examples .thumb-img { aspect-ratio: 3.5; }
+.demo-error { margin: 6px 0 0; color: #954619; }
+@media (max-width: 740px) {
+  .driving-examples { grid-template-columns: none; grid-auto-columns: minmax(92px, 1fr); }
+}
+@media (max-width: 650px) {
+  .driving-stage, #long-horizon .driving-stage { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .driving-panel figcaption { margin-bottom: 5px; font-size: 13px; }
+  .driving-panel canvas { width: 100%; flex: none; height: auto; aspect-ratio: 2.7; }
+  .driving-examples .thumb-img { aspect-ratio: 2; }
+}
+.panel-pose figcaption { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px; }
+.pose-key { display: inline-flex; gap: 9px; font-size: 11px; font-weight: 500; }
+.pose-key span { display: inline-flex; align-items: center; gap: 3px; }
+.pose-key span::before { content: ''; width: 9px; height: 3px; background: #51a6cf; border-radius: 2px; }
+.pose-key span:last-child::before { background: #dca746; }

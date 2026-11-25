@@ -1,6 +1,6 @@
 # DriveRender 项目页
 
-`page` 是静态网站分支。首屏展示论文 *DriveRender: Geometry-Grounded Few-Step Generative Rendering for Driving Scenes* 和 CARLA 城市行车示意。第二节 RealityView 展示同一追车相机下的 RGB 与点云重投影。后续的 Demo、Abstract、Citation 及页脚沿用 ForcingBooster 模板，其中的模型、数据和论文指标属于 ForcingBooster。
+`page` 是静态网站分支。首屏展示论文 *DriveRender: Geometry-Grounded Few-Step Generative Rendering for Driving Scenes* 和 CARLA 城市行车示意。第二节 RealityView 展示同一追车相机下的 RGB 与点云重投影。接下来的两节使用 DriveRender 补充视频的大视角变化和长时程生成示例。Abstract、Citation 和页脚仍沿用 ForcingBooster 模板。
 
 在本分支根目录执行以下命令，然后打开 `http://127.0.0.1:8000/`。浏览器直接加载 HTML、CSS、JavaScript 和预渲染媒体，预览时无需 CARLA 或 GPU。
 
@@ -10,7 +10,7 @@ python -m http.server 8000 --bind 127.0.0.1
 
 ## 首屏的画面和布局
 
-左侧是论文标题、12 位作者、单位上标及按钮，右侧是在车辆右后方跟拍的车身、街景点云和车前方的 RGB 投影。标题和署名是可选取的 HTML 文字。保持作者顺序、大小写和单位编号与论文一致。机构 1 为 The Hong Kong University of Science and Technology，机构 2 为 DeepRoute。首屏 Demo 按钮跳转到 `#demo`，末尾带 🔥 的橙红色 RealityView 按钮跳转到 `#realityview`。Code、Checkpoints、arXiv 使用原生禁用按钮。顶部 Overview 也是禁用状态。`How it works` 已从导航和正文移除。
+左侧是论文标题、12 位作者、单位上标及按钮，右侧是在车辆右后方跟拍的车身、街景点云和车前方的 RGB 投影。标题和署名是可选取的 HTML 文字。保持作者顺序、大小写和单位编号与论文一致。机构 1 为 The Hong Kong University of Science and Technology，机构 2 为 DeepRoute。首屏 Demo 按钮跳转到 `#demo`，末尾带 🔥 的橙红色 RealityView 按钮跳转到 `#realityview`。Code、Checkpoints、arXiv 使用原生禁用按钮。顶部 Viewpoints 和 Long Horizon 分别跳到两组驾驶示例，Overview 为禁用状态。`How it works` 已从导航和正文移除。
 
 - 桌面布局由 `assets/style.css` 的 `.hero-wrap`、`.hero-scene`、`.hero-wrap::after` 和 `.hero-head` 控制。从底到顶依次是右侧媒体、左白右透明的渐变和轻微背景模糊、标题作者及按钮。媒体层宽 78%，文字层宽 50%，两层可重叠。蒙版到页面宽度约 65% 处已透明，为投影面和车身留出清晰空间。
 - 视口宽度 ≤940 px 时改为上文下图，取消覆盖渐变，视频按 16:10 整幅居中显示。桌面使用 `object-fit: contain`。重要主体和投影远边应落在画布内。以浏览器实测的左右留白、手机上的文字换行和实际车身大小决定是否调整构图。
@@ -133,7 +133,7 @@ sha256sum assets/driverender-hero.{mp4,webp}
 
 - 看整段以及循环前后两秒。校对第一帧与海报、前景点遮挡方向、路面与竖面折缝。把开灯与关灯的同帧图放在一起，核对灯光从前灯附近露出、车身能遮住灯尖、车顶和后窗保持原貌。光晕应在车前水平梯形内清晰可见，远端自然淡出，竖面 RGB 上的车辆和行人仍保留原色与细节。
 - 桌面、940 px 断点两侧及窄手机各检查一次。标题作者可读且不遮挡主要演示对象，投影不过边，手机无横向溢出。首屏按钮、锚点定位和移动导航开合应仍按上述约定工作。
-- 开启系统“减少动态效果”并刷新，确认视频静止。恢复普通模式后检查静音内联播放。浏览器网络面板里应能加载带新哈希的海报和 MP4，两个 Demo 的视频、步数图和拖动对比仍可正常播放。
+- 开启系统“减少动态效果”并刷新，确认视频静止。恢复普通模式后检查静音内联播放。浏览器网络面板里应能加载带新哈希的海报和 MP4，两组驾驶示例的 RGB、相机轨迹、进度条和示例选择可同步工作。
 
 ## RealityView 城市示例
 
@@ -147,36 +147,10 @@ sha256sum assets/driverender-hero.{mp4,webp}
 | Town02 | CloudyNoon | `validation-Town02_Opt-0001-f62709c9c0edd22fff35cc0a` |
 | Town10HD | WetSunset | `validation-Town10HD_Opt-0001-622b4b95a3e6815691c0daa7` |
 
-## Demo 和模板内容
+## 驾驶示例
 
-以下是原模板中其余章节和示例的维护说明，实验路径相对于 ForcingBooster 研究工作区。
+Viewpoints 的三个例子依次显示源视角、相机轨迹和 DriveRender。Long Horizon 的两个例子依次显示轨迹、DriveRender 和原相机的实拍参考。蓝色对应源相机，金色对应 DriveRender 相机。
 
-1. Demo: one section title with two subsections (`#interactive`, `#world`). The title, the subsection headers, and the players share one left edge (the player width). Each subsection opens with a thin rule, its heading, and its example count on the right (filled in by `app.js` from `data.js`). Interactive Video Generation: 10 examples; `h3-racing-car` is shown first. Video World Model: 10 LingBot-World examples, one camera action per scene; `lw-studio-back-pan-right` is shown first.
-2. Abstract with the two highlights (50% fewer denoising steps; 1.68× generator speedup on Causal Forcing 1.3B, from the main results table in `latex/sec/exp.tex`: generator forward time only, excluding the first chunk and VAE decoding. End-to-end time in the same table is 11.15 s → 8.56 s, about 1.30×).
-3. Citation.
-
-Both galleries use the same two-column layout: the current example on the left (generated video left of a draggable divider, its step map on the right with the 1–4 step legend in its label, one shared transport, then the prompt and, for world models, the camera input), and a two-column grid of candidates on the right. The left column stays in view while the candidate list scrolls; below 900 px the player sits above the grid. A player starts muted when it scrolls into view and pauses when it leaves; only one player runs at a time.
-
-The transport ends with a readout for the chunk on screen, shown in the button blue: its mean denoising steps and its speedup, defined as 4 ÷ mean steps (the four-step baseline's denoising steps over this chunk's average; denoising steps only, not wall-clock time). Means are taken over all patches of the chunk's latent frames. Chunks are 3 latent frames for the Causal Forcing / Wan examples and 4 for LingBot-World, and pixel frame `f` belongs to latent frame `(f + 3) // 4`.
-
-The interactive-generation demos start at their second chunk: the first chunk (source frames 0–8) always uses four steps, so it is cut from both the generated video and the step map (frame-exact cut, re-encoded with libx264 CRF 16 / 18; recorded in each example's `source.trim`). World-model demos keep their first chunk.
-
-Sources: 13 examples use their original exit maps (path in `chunkSource.file`); each was checked against the page's step-map overlay and agrees on 100% of patches outside the debug label box. The exit maps of `dragon-flight`, `classroom`, and `decor-store` no longer exist (their links point to removed storage), so their steps are decoded from the step-map overlay with a linear blend model (`overlay = a · preview + b[step]`) fitted on `great-wall` and `toy-display`, which share the same overlay renderer. Cross-validation between those two gives 100% patch accuracy; the 80 patches under the debug label (about 5%) cannot be read and are left out, which shifts chunk means by at most 0.10 in that test. The decoded first chunks come out at exactly 4.0.
-
-## World-model examples
-
-One camera action is kept per scene:
-
-- `great-wall` (official_04), `dragon-flight` (official_00): recorded WASD paths. `classroom`, `decor-store`, `toy-display` (DL3DV): camera paths from the dataset. Prompts are the validation inputs of `logs/0809_lingbot14B_patch-router`, verified against the sha256 in its `inputs/manifest.json`.
-- `lw-mine-left`, `lw-cabin-right`, `lw-forest-cave-up`: `outputs/teaservid/1015_lingbot_camera30_pause_resume/`, router checkpoint `logs/0809_lingbot14B_patch-router/router/checkpoint_step_001000`, 832×480, 16 FPS, 96 frames. The camera holds for 1 s, turns 15° over 2 s, pauses 1 s, then turns another 15°. Camera widgets show the rotation direction only (no translation).
-- `lw-palace-back-pan-left`, `lw-studio-back-pan-right`: `logs/1107_solarWM_teaser/results/lingbot_router`, 832×464, 24 FPS, 158 frames, seed 42. 45° yaw with a backward dolly, cosine ease-in-out. The joystick follows the per-frame yaw rate from each `trajectory.json`; S is lit while the dolly moves.
-
-Interactive-generation prompts come from `prompts/demos.txt` (matched by the 100-character prefix in each source filename) and, for `running-dog`, the VBench manifest of `logs/0917_cf1b3_adaptive0729_vbench50` (sample `a001`).
-
-Generated videos are remuxed without re-encoding (video stream only, fast-start). Step maps are rendered from the saved exit steps (`exit_maps/*.npz`, `exit_steps.pt`) with the legend palette at 48% over the video (`clean × 0.52 + color × 0.48`), one color per 16×16 patch, pixel frame `f` using latent frame `(f + 3) // 4`.
-
-## H3 interactive examples
-
-`h3-racing-car`, `h3-anime-beach`, `h3-minimal-rocket`, `h3-mars-megastructure` come from `artifacts/h3-videos` (the first four of its five prompts; `prompts.json` holds the original Chinese request and the English prompt). The base videos were generated by MiniMax-H3 with its official sampling (5 s, 16 FPS, 480p). The Wan Causal Forcing router (`Causal-Forcing/logs/0729_dmd_vidprom_adaptive/patch_router_ckpt_001000`) then re-generated every chunk with the clean H3 chunks as history (`run_wan0729.py`, protocol `pure_noise_router_with_t0_GT_history`, first chunk forced to four steps). The page shows `wan/<id>.mp4` (that run's last-step output) from frame 9 on, and a step map rendered from `exitmaps/<id>.pt` (the router's exit steps, 7 chunks × 3 latent frames). The per-chunk means of chunks 2–7 match `later_mean_steps` in `exitmaps/summary.json`.
+两组播放器使用 `assets/driving-demos/` 中的成对视频和缩略图，播放、暂停、拖动及循环共用 DriveRender 视频的时间。视频来自制作素材第 02、03 节，每对保持同样的裁切、帧率和时长。轨迹示意使用素材中的相机运动信息，以 DriveRender 相机为跟随中心。
 
 部署时从 `page` 分支根目录提供静态文件，保留 `.nojekyll` 和相对资源路径。GitHub Pages 的分支部署目录为 `/(root)`。

@@ -10,9 +10,10 @@
   <link rel="stylesheet" href="assets/realityview.css?v=973d36343162">
   <script src="assets/realityview.js?v=db293c5259ea" defer></script>
   <script>document.documentElement.classList.add('js');</script>
-  <script src="assets/config/data.js?v=bb27a1291939" defer></script>
-  <script src="assets/config/camera-data.js?v=c5bb48e55946" defer></script>
-  <script src="assets/app.js?v=9a04a3a9669d" defer></script>
+  <link rel="stylesheet" href="assets/driving-demos.css?v=ff9bc7053b99">
+  <script src="assets/driving-trajectory.js?v=27abab6acf07" defer></script>
+  <script src="assets/driving-demos.js?v=5a83c7260611" defer></script>
+  <script src="assets/app.js?v=ac51b0b9dc01" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -22,7 +23,8 @@
     <span class="nav-brand">DriveRender</span>
     <nav class="nav-links" id="nav-links" aria-label="Main navigation">
       <span class="nav-unavailable" data-sections="top abstract" role="link" aria-disabled="true">Overview</span>
-      <a href="#demo" data-sections="demo">Demo</a>
+      <a href="#viewpoints" data-sections="viewpoints">Viewpoints</a>
+      <a href="#long-horizon" data-sections="long-horizon">Long Horizon</a>
     </nav>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Show sections"><span></span><span></span></button>
   </div>
@@ -106,25 +108,86 @@
   </div>
 </section>
 
-<section class="section dark gallery-section" id="demo" aria-labelledby="demo-title">
-  <div class="demo-wrap">
-    <h2 class="headline reveal" id="demo-title">Demo</h2>
-    <section class="demo-group" id="interactive" aria-labelledby="interactive-title">
-      <div class="demo-head reveal">
-        <h3 class="subhead" id="interactive-title">Interactive Video Generation</h3>
-        <span class="demo-count"></span>
+<div id="demo">
+  <section class="rv-section driving-section" id="viewpoints" aria-labelledby="viewpoints-title">
+    <div class="rv-wrap">
+      <h2 class="headline" id="viewpoints-title">Large Viewpoint Changes</h2>
+      <div class="driving-stage">
+        <figure class="driving-panel panel-source">
+          <figcaption>Source view</figcaption>
+          <video data-track="source" aria-label="Source view" muted playsinline preload="none"></video>
+        </figure>
+        <figure class="driving-panel panel-pose">
+          <figcaption>Camera pose <span class="pose-key"><span>Source</span><span>Ours</span></span></figcaption>
+          <canvas role="img" title="Camera paths reconstructed from the supplemental video" aria-label="Reconstructed camera trajectories following the DriveRender camera"></canvas>
+        </figure>
+        <figure class="driving-panel panel-ours">
+          <figcaption>DriveRender (Ours)</figcaption>
+          <video data-track="ours" aria-label="DriveRender (Ours)" muted playsinline preload="none"></video>
+        </figure>
       </div>
-      <div class="player reveal" data-category="interactive" aria-label="Interactive video generation examples"></div>
-    </section>
-    <section class="demo-group" id="world" aria-labelledby="world-title">
-      <div class="demo-head reveal">
-        <h3 class="subhead" id="world-title">Video World Model</h3>
-        <span class="demo-count"></span>
+      <div class="driving-transport" role="group" aria-label="Large Viewpoint Changes playback">
+        <button type="button" class="play demo-play" aria-label="Play" title="Play">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path class="start" d="M4 2v12l10-6z"/><path class="stop" d="M3 2h4v12H3zm6 0h4v12H9z"/></svg>
+        </button>
+        <input class="demo-seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Seek Large Viewpoint Changes">
+        <output class="demo-time" aria-live="off"></output>
       </div>
-      <div class="player reveal" data-category="world" aria-label="Video world model examples"></div>
-    </section>
-  </div>
-</section>
+      <p class="demo-error" role="status" hidden></p>
+      <div class="rv-cities driving-examples" role="group" aria-label="Choose a Large Viewpoint Changes example">
+        <button type="button" class="thumb" data-example="view-1" aria-pressed="true">
+          <span class="thumb-img"><img src="assets/driving-demos/view-1.jpg" alt="" loading="lazy"></span>
+          <span class="thumb-title">Palm-lined boulevard</span>
+        </button>
+        <button type="button" class="thumb" data-example="view-2" aria-pressed="false">
+          <span class="thumb-img"><img src="assets/driving-demos/view-2.jpg" alt="" loading="lazy"></span>
+          <span class="thumb-title">Hillside boulevard</span>
+        </button>
+        <button type="button" class="thumb" data-example="view-3" aria-pressed="false">
+          <span class="thumb-img"><img src="assets/driving-demos/view-3.jpg" alt="" loading="lazy"></span>
+          <span class="thumb-title">Urban intersection</span>
+        </button>
+      </div>
+    </div>
+  </section>
+  <section class="rv-section driving-section" id="long-horizon" aria-labelledby="long-horizon-title">
+    <div class="rv-wrap">
+      <h2 class="headline" id="long-horizon-title">Long Horizon Video Generation</h2>
+      <div class="driving-stage">
+        <figure class="driving-panel panel-pose">
+          <figcaption>Camera pose <span class="pose-key"><span>Source</span><span>Ours</span></span></figcaption>
+          <canvas role="img" title="Camera paths reconstructed from the supplemental video" aria-label="Reconstructed camera trajectories following the DriveRender camera"></canvas>
+        </figure>
+        <figure class="driving-panel panel-ours">
+          <figcaption>DriveRender (Ours)</figcaption>
+          <video data-track="ours" aria-label="DriveRender (Ours)" muted playsinline preload="none"></video>
+        </figure>
+        <figure class="driving-panel panel-source">
+          <figcaption>Ground truth (source view)</figcaption>
+          <video data-track="source" aria-label="Ground truth (source view)" muted playsinline preload="none"></video>
+        </figure>
+      </div>
+      <div class="driving-transport" role="group" aria-label="Long Horizon Video Generation playback">
+        <button type="button" class="play demo-play" aria-label="Play" title="Play">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path class="start" d="M4 2v12l10-6z"/><path class="stop" d="M3 2h4v12H3zm6 0h4v12H9z"/></svg>
+        </button>
+        <input class="demo-seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Seek Long Horizon Video Generation">
+        <output class="demo-time" aria-live="off"></output>
+      </div>
+      <p class="demo-error" role="status" hidden></p>
+      <div class="rv-cities driving-examples" role="group" aria-label="Choose a Long Horizon Video Generation example">
+        <button type="button" class="thumb" data-example="long-1" aria-pressed="true">
+          <span class="thumb-img"><img src="assets/driving-demos/long-1.jpg" alt="" loading="lazy"></span>
+          <span class="thumb-title">Wooded road</span>
+        </button>
+        <button type="button" class="thumb" data-example="long-2" aria-pressed="false">
+          <span class="thumb-img"><img src="assets/driving-demos/long-2.jpg" alt="" loading="lazy"></span>
+          <span class="thumb-title">Tree-lined avenue</span>
+        </button>
+      </div>
+    </div>
+  </section>
+</div>
 
 <section class="section abstract-section" id="abstract" aria-labelledby="abstract-title">
   <div class="wrap">
@@ -169,9 +232,9 @@
 <footer class="footer">
   <div class="wrap footer-inner">
     <p><strong>ForcingBooster</strong> · Adaptive Patch-wise Denoising for Fast Autoregressive Video Diffusion</p>
-    <p class="footer-links"><a href="assets/config/sources.json">Example sources</a></p>
+    <p class="footer-links"><a href="#viewpoints">Driving demos</a></p>
   </div>
 </footer>
-<noscript><p class="noscript">Enable JavaScript to load the video galleries. <a href="assets/config/sources.json">View the example source list.</a></p></noscript>
+<noscript><p class="noscript">Enable JavaScript to play the synchronized driving examples.</p></noscript>
 </body>
 </html>
