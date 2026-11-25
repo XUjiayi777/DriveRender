@@ -306,6 +306,7 @@
     function measure() {
       const box = svg.getBoundingClientRect();
       const c = canvas.getBoundingClientRect();
+      const controls = stage.querySelector('.pose-controls').getBoundingClientRect();
       layer.canvasX = c.left - box.left;
       layer.canvasY = c.top - box.top;
       for (const link of links) {
@@ -315,13 +316,19 @@
         link.stacked = r.bottom <= c.top || r.top >= c.bottom;
         let x, y;
         if (link.stacked) {
-          // Run outside the central controls and touch the flat part of the rounded edge.
-          const inset = Math.max(parseFloat(style.borderTopLeftRadius) || 0, r.width * .045) + 1;
+          // Terminate on the rounded border so the vertical leg stays outside the controls.
+          const radius = parseFloat(style.borderTopLeftRadius) || 0;
+          const inset = Math.max(halfBorder, Math.min(radius, r.width * .012));
           x = link.track === 'source' ? r.left + inset : r.right - inset;
-          y = r.bottom <= c.top ? r.bottom - halfBorder : r.top + halfBorder;
+          const borderRadius = Math.max(0, radius - halfBorder);
+          const arcInset = Math.max(halfBorder, radius - Math.sqrt(Math.max(0,
+            borderRadius ** 2 - (radius - inset) ** 2)));
+          y = r.bottom <= c.top ? r.bottom - arcInset : r.top + arcInset;
         } else {
           x = r.left < c.left ? r.right - halfBorder : r.left + halfBorder;
-          y = r.top + r.height * (link.track === 'source' ? .90 : .10);
+          y = link.track === 'source'
+            ? Math.min(r.top + r.height * .82, controls.top - 18)
+            : r.top + r.height * .09;
         }
         link.endX = (x - box.left).toFixed(2);
         link.endY = (y - box.top).toFixed(2);

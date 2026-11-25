@@ -29,7 +29,20 @@
 .pose-key span { display: inline-flex; align-items: center; gap: 3px; }
 .pose-key span::before { content: ''; width: 9px; height: 3px; background: #51a6cf; border-radius: 2px; }
 .pose-key span:last-child::before { background: #dca746; }
-.pose-controls { position: absolute; z-index: 2; inset: auto 8% 0; display: flex; align-items: center; gap: 4px; pointer-events: none; }
+.pose-controls {
+  position: absolute;
+  z-index: 2;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  width: 90%;
+  padding: 0 14px 0 2px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 5px rgb(23 55 70 / 14%);
+}
 .pose-controls .demo-play, .pose-controls .demo-seek { pointer-events: auto; color: #173746; background: transparent; }
 .pose-controls .demo-play { width: 44px; height: 44px; }
 .demo-play svg { width: 16px; height: 16px; }
