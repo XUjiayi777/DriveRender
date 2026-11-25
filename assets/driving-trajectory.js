@@ -33,6 +33,8 @@
   const sourceColor = '#2885b0';
   const renderColor = '#b57d20';
   const overviewBounds = new WeakMap();
+  const connectionLayers = new WeakMap();
+  const trailPalettes = new WeakMap();
 
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
   const mix = (a, b, t) => a + (b - a) * t;
@@ -167,6 +169,23 @@
     return trail;
   }
 
+  function getTrailPalette(ctx, height) {
+    const cached = trailPalettes.get(ctx);
+    if (cached?.height === height) return cached;
+    // Fade the colored routes over 32 pixels around the play/seek controls.
+    function fade(color) {
+      const gradient = ctx.createLinearGradient(0, height - 44, 0, height - 12);
+      gradient.addColorStop(0, color);
+      gradient.addColorStop(.45, color + '75');
+      gradient.addColorStop(.70, color + '16');
+      gradient.addColorStop(1, color + '00');
+      return gradient;
+    }
+    const palette = { height, source: fade(sourceColor), ours: fade(renderColor) };
+    trailPalettes.set(ctx, palette);
+    return palette;
+  }
+
   function drawTrail(ctx, project, trail, color, active, width) {
     if (trail.length < 2) return;
     const halfWidth = active ? .37 : .29;
@@ -226,6 +245,98 @@
       ctx.fill();
     }
     ctx.globalAlpha = 1;
+    return origin;
+  }
+
+  function positionConnections(layer) {
+    if (!layer.origins) return;
+    for (const link of layer.links) {
+      const origin = layer.origins[link.track];
+      if (!origin) {
+        link.group.setAttribute('visibility', 'hidden');
+        continue;
+      }
+      link.group.removeAttribute('visibility');
+      const x = (layer.canvasX + origin.x).toFixed(2);
+      const y = (layer.canvasY + origin.y).toFixed(2);
+      const bend = link.stacked ? link.endX + ',' + y : x + ',' + link.endY;
+      const points = x + ',' + y + ' ' + bend + ' ' + link.endX + ',' + link.endY;
+      if (points === link.points) continue;
+      link.points = points;
+      link.line.setAttribute('points', points);
+      link.startDot.setAttribute('cx', x);
+      link.startDot.setAttribute('cy', y);
+    }
+  }
+
+  function getConnectionLayer(canvas) {
+    if (connectionLayers.has(canvas)) return connectionLayers.get(canvas);
+    const stage = canvas.closest('.driving-stage');
+    if (!stage) return null;
+    const create = tag => document.createElementNS('http://www.w3.org/2000/svg', tag);
+    const svg = create('svg');
+    svg.classList.add('pose-connections');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('pointer-events', 'none');
+    const links = [...stage.querySelectorAll('video[data-track]')].map(video => {
+      const track = video.dataset.track;
+      const color = track === 'source' ? sourceColor : renderColor;
+      const group = create('g');
+      group.dataset.track = track;
+      group.setAttribute('fill', color);
+      const line = create('polyline');
+      line.setAttribute('fill', 'none');
+      line.setAttribute('stroke', color);
+      line.setAttribute('stroke-width', '1.5');
+      line.setAttribute('stroke-linejoin', 'round');
+      line.setAttribute('stroke-dasharray', '5 3');
+      const startDot = create('circle');
+      startDot.classList.add('pose-origin');
+      startDot.setAttribute('r', '4');
+      const endDot = create('circle');
+      endDot.classList.add('pose-end');
+      endDot.setAttribute('r', '4.5');
+      group.append(line, startDot, endDot);
+      svg.append(group);
+      return { video, track, group, line, startDot, endDot };
+    });
+    stage.append(svg);
+    const layer = { links };
+    // Endpoints only change with layout. Playback only updates projected origins.
+    function measure() {
+      const box = svg.getBoundingClientRect();
+      const c = canvas.getBoundingClientRect();
+      layer.canvasX = c.left - box.left;
+      layer.canvasY = c.top - box.top;
+      for (const link of links) {
+        const r = link.video.getBoundingClientRect();
+        const style = getComputedStyle(link.video);
+        const halfBorder = parseFloat(style.borderTopWidth) / 2 || 0;
+        link.stacked = r.bottom <= c.top || r.top >= c.bottom;
+        let x, y;
+        if (link.stacked) {
+          // Run outside the central controls and touch the flat part of the rounded edge.
+          const inset = Math.max(parseFloat(style.borderTopLeftRadius) || 0, r.width * .045) + 1;
+          x = link.track === 'source' ? r.left + inset : r.right - inset;
+          y = r.bottom <= c.top ? r.bottom - halfBorder : r.top + halfBorder;
+        } else {
+          x = r.left < c.left ? r.right - halfBorder : r.left + halfBorder;
+          y = r.top + r.height * (link.track === 'source' ? .90 : .10);
+        }
+        link.endX = (x - box.left).toFixed(2);
+        link.endY = (y - box.top).toFixed(2);
+        link.endDot.setAttribute('cx', link.endX);
+        link.endDot.setAttribute('cy', link.endY);
+      }
+      positionConnections(layer);
+    }
+    connectionLayers.set(canvas, layer);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(stage);
+    observer.observe(canvas);
+    for (const link of links) observer.observe(link.video.parentElement);
+    return layer;
   }
 
   window.drawDrivingTrajectory = (canvas, id, timeSeconds, durationSeconds) => {
@@ -259,20 +370,32 @@
     const follow = transition * transition * (3 - 2 * transition);
     const bounds = follow < 1 ? getOverviewBounds(route, sourcePath, renderPath) : null;
     const size = clamp(245 / width, 1, 3.2);
-    const project = makeProjection(rendered, look, width, height, bounds, follow, size);
-    drawGrid(ctx, project, rendered, route.length, follow);
+    const groundProjection = makeProjection(rendered, look, width, height, bounds, follow, size);
+    drawGrid(ctx, groundProjection, rendered, route.length, follow);
+    const lift = height * .09;
+    const project = p => {
+      const screen = groundProjection(p);
+      if (screen) screen.y -= lift;
+      return screen;
+    };
 
     const start = mix(0, Math.max(0, progress - 24 / route.length), follow);
     const end = mix(1, Math.min(1, progress + 36 / route.length), follow);
+    const trails = getTrailPalette(ctx, height);
     if (end > progress) {
-      drawTrail(ctx, project, sampleTrail(sourcePath, progress, end), sourceColor, false, 1.75);
-      drawTrail(ctx, project, sampleTrail(renderPath, progress, end), renderColor, false, 1.3);
+      drawTrail(ctx, project, sampleTrail(sourcePath, progress, end), trails.source, false, 1.75);
+      drawTrail(ctx, project, sampleTrail(renderPath, progress, end), trails.ours, false, 1.3);
     }
     if (start < progress) {
-      drawTrail(ctx, project, sampleTrail(sourcePath, start, progress), sourceColor, true, 2.55);
-      drawTrail(ctx, project, sampleTrail(renderPath, start, progress), renderColor, true, 1.85);
+      drawTrail(ctx, project, sampleTrail(sourcePath, start, progress), trails.source, true, 2.55);
+      drawTrail(ctx, project, sampleTrail(renderPath, start, progress), trails.ours, true, 1.85);
     }
-    drawCamera(ctx, project, source, heading(sourcePath, progress), sourceColor, size * 1.18, .98);
-    drawCamera(ctx, project, rendered, heading(renderPath, progress), renderColor, size, 1);
+    const sourceOrigin = drawCamera(ctx, project, source, heading(sourcePath, progress), sourceColor, size * 1.18, .98);
+    const oursOrigin = drawCamera(ctx, project, rendered, heading(renderPath, progress), renderColor, size, 1);
+    const layer = getConnectionLayer(canvas);
+    if (layer) {
+      layer.origins = { source: sourceOrigin, ours: oursOrigin };
+      positionConnections(layer);
+    }
   };
 })();

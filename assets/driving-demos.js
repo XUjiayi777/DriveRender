@@ -3,6 +3,7 @@
   'use strict';
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const mediaRoot = 'assets/driving-demos/';
+  const timeLabel = seconds => Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
 
   function setup(section) {
     const stage = section.querySelector('.driving-stage');
@@ -11,13 +12,32 @@
     const ours = stage.querySelector('video[data-track="ours"]');
     const clips = [ours, source];
     const play = section.querySelector('.demo-play');
+    const seek = section.querySelector('.demo-seek');
     const errorText = section.querySelector('.demo-error');
     const choices = [...section.querySelectorAll('[data-example]')];
     let example, visible = false, loaded = false, failed = false;
+    let scrubbing = false;
     let wantsPlay = !reducedMotion.matches, generation = 0, starting = false, frame = 0;
 
     function paint() {
-      window.drawDrivingTrajectory(canvas, example, ours.currentTime, ours.duration);
+      const time = ours.currentTime;
+      const duration = ours.duration;
+      window.drawDrivingTrajectory(canvas, example, time, duration);
+      if (seek.disabled || !Number.isFinite(duration)) return;
+      if (!scrubbing) seek.value = time;
+      seek.style.setProperty('--played', (seek.valueAsNumber / duration * 100) + '%');
+      seek.setAttribute('aria-valuetext', timeLabel(seek.valueAsNumber) + ' of ' + timeLabel(duration));
+    }
+
+    function syncDuration() {
+      seek.disabled = !clips.every(v => Number.isFinite(v.duration) && v.duration > 0);
+      if (!seek.disabled) seek.max = ours.duration;
+      paint();
+    }
+
+    function seekPair(time) {
+      clips.forEach(v => { v.currentTime = time; });
+      paint();
     }
 
     function updateButton() {
@@ -45,7 +65,7 @@
     }
 
     function reconcile() {
-      if (!visible || document.hidden || !wantsPlay || failed) return pause();
+      if (!visible || document.hidden || !wantsPlay || failed || scrubbing) return pause();
       if (starting || clips.every(v => !v.paused) || clips.some(v => v.readyState < 3)) return;
       const revision = ++generation;
       starting = true;
@@ -74,10 +94,15 @@
       if (example === button.dataset.example) return;
       const shouldLoad = visible || loaded;
       pause();
+      scrubbing = false;
       example = button.dataset.example;
       choices.forEach(choice => choice.setAttribute('aria-pressed', String(choice === button)));
       failed = loaded = false;
       errorText.hidden = true;
+      seek.disabled = true;
+      seek.value = 0;
+      seek.style.setProperty('--played', '0%');
+      seek.removeAttribute('aria-valuetext');
       if (shouldLoad) load();
       paint();
     }
@@ -91,14 +116,31 @@
         errorText.hidden = true;
       }
       load();
+      if (wantsPlay && ours.ended && !seek.disabled) seekPair(0);
       reconcile();
     });
+    seek.addEventListener('pointerdown', event => {
+      if (event.button !== 0 || !event.isPrimary) return;
+      scrubbing = true;
+      pause();
+    });
+    seek.addEventListener('input', () => seekPair(seek.valueAsNumber));
+    function finishScrub() {
+      if (!scrubbing) return;
+      scrubbing = false;
+      reconcile();
+    }
+    window.addEventListener('pointerup', finishScrub);
+    window.addEventListener('pointercancel', finishScrub);
     clips.forEach(v => {
+      v.addEventListener('loadedmetadata', syncDuration);
+      v.addEventListener('durationchange', syncDuration);
       v.addEventListener('loadeddata', paint);
       v.addEventListener('canplay', reconcile);
       v.addEventListener('waiting', () => { if (!v.seeking && v.readyState < 3) pause(); });
       v.addEventListener('error', () => {
         failed = true;
+        seek.disabled = true;
         pause();
         errorText.textContent = 'This example could not load. Press play to retry.';
         errorText.hidden = false;
@@ -111,8 +153,9 @@
     });
     ours.addEventListener('seeked', paint);
     ours.addEventListener('ended', () => {
+      if (!wantsPlay || scrubbing) return;
       pause();
-      clips.forEach(v => { v.currentTime = 0; });
+      seekPair(0);
       reconcile();
     });
     new ResizeObserver(paint).observe(canvas);

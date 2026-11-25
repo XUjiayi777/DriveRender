@@ -10,10 +10,11 @@
   --pose-width: 30cqi;
   --rgb-width: calc((100cqi - 2 * var(--stage-gap) - var(--pose-width)) / 2);
   position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--pose-width) minmax(0, 1fr);
   gap: var(--stage-gap);
-  align-items: center;
+  align-items: end;
 }
 
 .driving-panel { position: relative; min-width: 0; margin: 0; }
@@ -21,12 +22,25 @@
 .driving-panel video { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center; border: 2px solid #51a6cf; border-radius: var(--radius-sm); background: transparent; }
 .driving-panel.panel-ours video { border-color: #dca746; }
 .panel-pose figcaption { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 2px 10px; text-align: center; }
-.panel-pose canvas { display: block; width: 100%; height: calc(var(--rgb-width) * 3 / 4); background: transparent; }
+.pose-viewport { position: relative; width: 100%; height: calc(var(--rgb-width) * 3 / 4); }
+.panel-pose canvas { display: block; width: 100%; height: 100%; background: transparent; }
+.pose-connections { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .pose-key { display: inline-flex; gap: 8px; white-space: nowrap; font-size: 11px; font-weight: 500; }
 .pose-key span { display: inline-flex; align-items: center; gap: 3px; }
 .pose-key span::before { content: ''; width: 9px; height: 3px; background: #51a6cf; border-radius: 2px; }
 .pose-key span:last-child::before { background: #dca746; }
-.demo-play { position: absolute; bottom: 12px; left: 12px; z-index: 1; }
+.pose-controls { position: absolute; z-index: 2; inset: auto 8% 0; display: flex; align-items: center; gap: 4px; pointer-events: none; }
+.pose-controls .demo-play, .pose-controls .demo-seek { pointer-events: auto; color: #173746; background: transparent; }
+.pose-controls .demo-play { width: 44px; height: 44px; }
+.demo-play svg { width: 16px; height: 16px; }
+.demo-seek { flex: 1; min-width: 0; height: 44px; margin: 0; padding: 0; appearance: none; cursor: pointer; touch-action: pan-y; }
+.demo-seek::-webkit-slider-runnable-track { height: 3px; border-radius: 2px; background: linear-gradient(to right, currentColor var(--played, 0%), #a5b3ba var(--played, 0%)); }
+.demo-seek::-moz-range-track { height: 3px; border-radius: 2px; background: #a5b3ba; }
+.demo-seek::-moz-range-progress { height: 3px; border-radius: 2px; background: currentColor; }
+.demo-seek::-webkit-slider-thumb { appearance: none; width: 12px; height: 12px; margin-top: -4.5px; border: 0; border-radius: 50%; background: currentColor; }
+.demo-seek::-moz-range-thumb { width: 12px; height: 12px; border: 0; border-radius: 50%; background: currentColor; }
+.demo-seek:disabled { opacity: .4; cursor: default; }
+.pose-controls :focus-visible { outline: 2px solid #285f7d; outline-offset: -2px; }
 .demo-play .stop, .demo-play.is-playing .start { display: none; }
 .demo-play.is-playing .stop { display: block; }
 .demo-error { margin: 6px 0 0; color: #954619; }
@@ -55,11 +69,10 @@
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
   }
-  .driving-panel { width: 59%; }
+  .driving-panel { width: 94%; }
   .driving-panel figcaption { margin-bottom: 2px; font-size: 13px; line-height: 17px; }
   .driving-stage > figure:nth-of-type(3) { display: flex; flex-direction: column-reverse; }
   .driving-stage > figure:nth-of-type(3) figcaption { margin: 2px 0 0; }
-  .panel-pose { width: 96%; }
-  .panel-pose canvas { height: clamp(100px, 27cqi, 136px); }
+  .pose-viewport { height: clamp(132px, 44cqi, 210px); }
   .driving-examples .thumb-img { height: calc(var(--rv-thumb-width) * 10 / 16); }
 }

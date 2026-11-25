@@ -151,6 +151,6 @@ sha256sum assets/driverender-hero.{mp4,webp}
 
 NVS 的三个例子依次显示 Source view、Camera pose 和 DriveRender。Long Horizon 的两个例子依次显示 DriveRender、Camera pose 和 Ground truth，后者是原相机的实拍视频。两节各显示五张示例卡，空位标为 unavailable。两侧视频以 4:3 居中裁剪。实拍视频的蓝框、DriveRender 视频的金框分别对应中央相机轨迹的颜色。
 
-两组播放器使用 `assets/driving-demos/` 中的成对视频和缩略图，左侧视频左下角的按钮同步控制两路视频的播放和暂停，循环与轨迹动画共用 DriveRender 视频的时间。视频来自制作素材第 02、03 节，每对保持同样的裁切、帧率和时长。轨迹示意使用素材中的相机运动信息。NVS 直接跟随相机，Long Horizon 开场先从上方显示两条完整轨迹，再平滑拉近到两个移动的相机线框。
+两组播放器使用 `assets/driving-demos/` 中的成对视频和缩略图，相机图底部的按钮和进度条同步控制两路视频与轨迹动画。蓝、金两根折线分别将两个相机线框连到对应的视频边框。视频来自制作素材第 02、03 节，每对保持同样的裁切、帧率和时长。轨迹示意使用素材中的相机运动信息。NVS 直接跟随相机，Long Horizon 开场先从上方显示两条完整轨迹，再平滑拉近到两个移动的相机线框。
 
 部署时从 `page` 分支根目录提供静态文件，保留 `.nojekyll` 和相对资源路径。GitHub Pages 的分支部署目录为 `/(root)`。
