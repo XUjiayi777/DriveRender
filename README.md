@@ -133,7 +133,7 @@ sha256sum assets/driverender-hero.{mp4,webp}
 
 - 看整段以及循环前后两秒。校对第一帧与海报、前景点遮挡方向、路面与竖面折缝。把开灯与关灯的同帧图放在一起，核对灯光从前灯附近露出、车身能遮住灯尖、车顶和后窗保持原貌。光晕应在车前水平梯形内清晰可见，远端自然淡出，竖面 RGB 上的车辆和行人仍保留原色与细节。
 - 桌面、940 px 断点两侧及窄手机各检查一次。标题作者可读且不遮挡主要演示对象，投影不过边，手机无横向溢出。首屏按钮、锚点定位和移动导航开合应仍按上述约定工作。
-- 开启系统“减少动态效果”并刷新，确认视频静止。恢复普通模式后检查静音内联播放。浏览器网络面板里应能加载带新哈希的海报和 MP4，两组驾驶示例的 RGB、相机轨迹、进度条和示例选择可同步工作。
+- 开启系统“减少动态效果”并刷新，确认视频静止。恢复普通模式后检查静音内联播放。浏览器网络面板里应能加载带新哈希的海报和 MP4，两组驾驶示例的 RGB、相机轨迹和示例选择可同步工作。
 
 ## RealityView 城市示例
 
@@ -149,8 +149,8 @@ sha256sum assets/driverender-hero.{mp4,webp}
 
 ## 驾驶示例
 
-NVS 的三个例子依次显示 Source view、Camera pose 和 DriveRender。Long Horizon 的两个例子依次显示 DriveRender、Camera pose 和 Ground truth，后者是原相机的实拍视频。两节各显示五张示例卡，空位标为 unavailable。蓝色虚线从源相机线框连到实拍视频，金色虚线从渲染相机线框连到 DriveRender 视频。
+NVS 的三个例子依次显示 Source view、Camera pose 和 DriveRender。Long Horizon 的两个例子依次显示 DriveRender、Camera pose 和 Ground truth，后者是原相机的实拍视频。两节各显示五张示例卡，空位标为 unavailable。两侧视频以 4:3 居中裁剪。实拍视频的蓝框、DriveRender 视频的金框分别对应中央相机轨迹的颜色。
 
-两组播放器使用 `assets/driving-demos/` 中的成对视频和缩略图，播放、暂停、拖动及循环共用 DriveRender 视频的时间。视频来自制作素材第 02、03 节，每对保持同样的裁切、帧率和时长。轨迹示意使用素材中的相机运动信息，以 DriveRender 相机为跟随中心。
+两组播放器使用 `assets/driving-demos/` 中的成对视频和缩略图，左侧视频左下角的按钮同步控制两路视频的播放和暂停，循环与轨迹动画共用 DriveRender 视频的时间。视频来自制作素材第 02、03 节，每对保持同样的裁切、帧率和时长。轨迹示意使用素材中的相机运动信息，以 DriveRender 相机为跟随中心。
 
 部署时从 `page` 分支根目录提供静态文件，保留 `.nojekyll` 和相对资源路径。GitHub Pages 的分支部署目录为 `/(root)`。

@@ -32,7 +32,6 @@
   };
   const sourceColor = '#2885b0';
   const renderColor = '#b57d20';
-  const overlays = new WeakMap();
 
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
   const point = (x, y, z) => ({ x, y, z });
@@ -154,12 +153,8 @@
     ctx.strokeStyle = color;
     ctx.lineWidth = width;
     ctx.globalAlpha = active ? .98 : .54;
-    if (!active) {
-      ctx.setLineDash([3, 3]);
-    }
     polygon(ctx, trail, project);
     ctx.stroke();
-    ctx.setLineDash([]);
     ctx.globalAlpha = 1;
   }
 
@@ -197,78 +192,12 @@
       ctx.fill();
     }
     ctx.globalAlpha = 1;
-    return corners.map(project);
-  }
-
-  function getOverlay(canvas) {
-    if (overlays.has(canvas)) return overlays.get(canvas);
-    const stage = canvas.closest('.driving-stage');
-    const svgNamespace = 'http://www.w3.org/2000/svg';
-    const svg = document.createElementNS(svgNamespace, 'svg');
-    svg.classList.add('pose-connections');
-    svg.setAttribute('aria-hidden', 'true');
-    svg.setAttribute('fill', 'none');
-    svg.setAttribute('stroke-width', '1.4');
-    svg.setAttribute('stroke-dasharray', '4 4');
-    svg.setAttribute('stroke-linecap', 'round');
-    svg.setAttribute('opacity', '.86');
-    const connections = [...stage.querySelectorAll('video[data-track]')].map(video => {
-      const track = video.dataset.track;
-      const path = document.createElementNS(svgNamespace, 'path');
-      path.setAttribute('stroke', track === 'source' ? sourceColor : renderColor);
-      path.dataset.track = track;
-      svg.append(path);
-      return { video, path, track };
-    });
-    stage.append(svg);
-    const overlay = { svg, connections };
-    overlays.set(canvas, overlay);
-    return overlay;
-  }
-
-  function connectVideos(canvas, canvasRect, cameraCorners) {
-    const { svg, connections } = getOverlay(canvas);
-    const bounds = svg.getBoundingClientRect();
-    for (const { video, path, track } of connections) {
-      const rect = video.getBoundingClientRect();
-      const corners = cameraCorners[track];
-      if (!rect.width || !rect.height || corners.some(p => !p)) {
-        path.removeAttribute('d');
-        continue;
-      }
-      // The four projected vertices retain their physical order on the camera's image plane.
-      const screen = corners.map(p => ({ x: p.x + canvasRect.left, y: p.y + canvasRect.top }));
-      const stacked = rect.bottom <= canvasRect.top || rect.top >= canvasRect.bottom;
-      const edge = stacked ? 'y' : 'x';
-      const order = stacked ? 'x' : 'y';
-      const before = stacked ? rect.top < canvasRect.top : rect.left < canvasRect.left;
-      const near = before ? -1 : 1;
-      // Select an actual edge of the projected rectangle, including at oblique viewing angles.
-      const pairs = stacked ? [[0, 3], [1, 2]] : [[0, 1], [3, 2]];
-      const edgeMid = ([a, b]) => (screen[a][edge] + screen[b][edge]) / 2;
-      const selected = near * (edgeMid(pairs[0]) - edgeMid(pairs[1])) >= 0 ? pairs[0] : pairs[1];
-      const starts = selected.map(i => screen[i]).sort((a, b) => a[order] - b[order]);
-      // Aim at the diagonal point on the rounded border, rather than its empty outer corner.
-      const radius = parseFloat(getComputedStyle(video).borderTopLeftRadius) || 0;
-      const inset = Math.min(radius, rect.width / 2, rect.height / 2) * (1 - Math.SQRT1_2) + 1;
-      let ends;
-      if (stacked) {
-        const y = before ? rect.bottom - inset : rect.top + inset;
-        ends = [{ x: rect.left + inset, y }, { x: rect.right - inset, y }];
-      } else {
-        const x = before ? rect.right - inset : rect.left + inset;
-        ends = [{ x, y: rect.top + inset }, { x, y: rect.bottom - inset }];
-      }
-      const coords = p => (p.x - bounds.left).toFixed(2) + ' ' + (p.y - bounds.top).toFixed(2);
-      path.setAttribute('d', starts.map((p, i) => 'M' + coords(p) + 'L' + coords(ends[i])).join(' '));
-    }
   }
 
   window.drawDrivingTrajectory = (canvas, id, timeSeconds, durationSeconds) => {
     const route = cases[id];
     if (!canvas || !route) return;
-    const canvasRect = canvas.getBoundingClientRect();
-    const { width, height } = canvasRect;
+    const { width, height } = canvas.getBoundingClientRect();
     if (width < 1 || height < 1) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
@@ -306,8 +235,7 @@
     }
     // Keep the wireframes readable in the narrow center column.
     const size = clamp(245 / width, 1, 3.2);
-    const sourceCorners = drawCamera(ctx, project, source, heading(sourcePath, progress), sourceColor, size * 1.18, .98);
-    const oursCorners = drawCamera(ctx, project, rendered, heading(renderPath, progress), renderColor, size, 1);
-    connectVideos(canvas, canvasRect, { source: sourceCorners, ours: oursCorners });
+    drawCamera(ctx, project, source, heading(sourcePath, progress), sourceColor, size * 1.18, .98);
+    drawCamera(ctx, project, rendered, heading(renderPath, progress), renderColor, size, 1);
   };
 })();

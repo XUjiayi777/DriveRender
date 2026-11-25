@@ -3,7 +3,6 @@
   'use strict';
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const mediaRoot = 'assets/driving-demos/';
-  const formatTime = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
 
   function setup(section) {
     const stage = section.querySelector('.driving-stage');
@@ -12,21 +11,13 @@
     const ours = stage.querySelector('video[data-track="ours"]');
     const clips = [ours, source];
     const play = section.querySelector('.demo-play');
-    const seek = section.querySelector('.demo-seek');
-    const clock = section.querySelector('.demo-time');
     const errorText = section.querySelector('.demo-error');
     const choices = [...section.querySelectorAll('[data-example]')];
-    const clipLength = section.id === 'viewpoints' ? 21 : 27.5;
     let example, visible = false, loaded = false, failed = false;
     let wantsPlay = !reducedMotion.matches, generation = 0, starting = false, frame = 0;
 
     function paint() {
-      const t = ours.currentTime;
-      const duration = Number.isFinite(ours.duration) ? ours.duration : clipLength;
-      seek.value = Math.round(t / duration * 1000);
-      clock.textContent = formatTime(t) + ' / ' + formatTime(duration);
-      seek.setAttribute('aria-valuetext', clock.textContent);
-      window.drawDrivingTrajectory(canvas, example, t, duration);
+      window.drawDrivingTrajectory(canvas, example, ours.currentTime, ours.duration);
     }
 
     function updateButton() {
@@ -87,7 +78,6 @@
       choices.forEach(choice => choice.setAttribute('aria-pressed', String(choice === button)));
       failed = loaded = false;
       errorText.hidden = true;
-      seek.disabled = true;
       if (shouldLoad) load();
       paint();
     }
@@ -103,17 +93,8 @@
       load();
       reconcile();
     });
-    seek.addEventListener('input', () => {
-      if (!Number.isFinite(ours.duration)) return;
-      const requestedTime = seek.valueAsNumber / 1000 * ours.duration;
-      clips.forEach(v => { v.currentTime = requestedTime; });
-      paint();
-    });
     clips.forEach(v => {
-      v.addEventListener('loadeddata', () => {
-        seek.disabled = !clips.every(clip => clip.readyState >= 2);
-        paint();
-      });
+      v.addEventListener('loadeddata', paint);
       v.addEventListener('canplay', reconcile);
       v.addEventListener('waiting', () => { if (!v.seeking && v.readyState < 3) pause(); });
       v.addEventListener('error', () => {
