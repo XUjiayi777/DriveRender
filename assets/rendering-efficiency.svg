@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="375" preserveAspectRatio="xMinYMin meet" viewBox="0 0 500 375" version="1.0" fill-rule="evenodd" role="img" aria-labelledby="plot-title plot-description">
+	<title id="plot-title">DriveRender video quality versus inference time on WOD</title><desc id="plot-description">Lower FVD and lower inference time are better. Each result covers 121 frames (12 seconds) on an NVIDIA H20, excluding VAE encoding and decoding. FreeVS: 188.42 seconds, FVD 168.74. StreetCrafter: 824.61 seconds, FVD 153.34. GEN3C: 1122 seconds, FVD 434.47. ReCamDriving: 1576.58 seconds, FVD 164.39. DriveRender 1.3B, 1 denoising step: 14.35 seconds, FVD 222.01. DriveRender 1.3B, 2 denoising steps: 25 seconds, FVD 159.86. DriveRender 1.3B, 4 denoising steps: 46.74 seconds, FVD 147.46. DriveRender 14B, 1 denoising step: 70.71 seconds, FVD 219.28. DriveRender 14B, 2 denoising steps: 137.37 seconds, FVD 183.70. DriveRender 14B, 4 denoising steps: 269.94 seconds, FVD 135.89.</desc><style>@media(max-width: 389px){ text.tick { font-size:14.5px !important; } text.value { font-size:15px !important; } }</style><clipPath id="clip">
+		<rect x="0" y="0" width="500" height="375" />
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-375)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="500" height="375" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;" />
+			<path d="M 37,52.75067 L 486,52.75067 Z" style="stroke: rgb(88%,89%,90%); stroke-linecap: butt; stroke-width: 0.85;" />
+			<text x="8.984000000000002" y="48.75067024128686" style="font-family: Helvetica, Arial, sans-serif; font-size: 12px;fill: rgb(32%,38%,41%); stroke:none;" transform="translate(0,97.50134) scale(1,-1)" class="tick">100</text>
+			<path d="M 37,89.211796 L 486,89.211796 Z" style="stroke: rgb(88%,89%,90%); stroke-linecap: butt; stroke-width: 0.85;" />
+			<text x="8.984000000000002" y="85.21179624664879" style="font-family: Helvetica, Arial, sans-serif; font-size: 12px;fill: rgb(32%,38%,41%); stroke:none;" transform="translate(0,170.42359) scale(1,-1)" class="tick">150</text>
+			<path d="M 37,125.672922 L 486,125.672922 Z" style="stroke: rgb(88%,89%,90%); stroke-linecap: butt; stroke-width: 0.85;" />
+			<text x="8.984000000000002" y="121.67292225201072" style="font-family: Helvetica, Arial, sans-serif; font-size: 12px;fill: rgb(32%,38%,41%); stroke:none;" transform="translate(0,243.34584) scale(1,-1)" class="tick">200</text>
+			<path d="M 37,162.134048 L 486,162.134048 Z" style="stroke: rgb(88%,89%,90%); stroke-linecap: butt; stroke-width: 0.85;" />
+			<text x="8.984000000000002" y="158.13404825737265" style="font-family: Helvetica, Arial, sans-serif; font-size: 12px;fill: rgb(32%,38%,41%); stroke:none;" transform="translate(0,316.26810) scale(1,-1)" class="tick">250</text>
+			<path d="M 37,198.595174 L 486,198.595174 Z" style="stroke: rgb(88%,89%,90%); stroke-linecap: butt; stroke-width: 0.85;" />
+			<text x="8.984000000000002" y="194.5951742627346" style="font-family: Helvetica, Arial, sans-serif; font-size: 12px;fill: rgb(32%,38%,41%); stroke:none;" transform="translate(0,389.19035) scale(1,-1)" class="tick">300</text>
+			<path d="M 37,235.0563 L 486,235.0563 Z" style="stroke: rgb(88%,89%,90%); stroke-linecap: butt; stroke-width: 0.85;" />
+			<text x="8.984000000000002" y="231.05630026809652" style="font-family: Helvetica, Arial, sans-serif; font-size: 12px;fill: rgb(32%,38%,41%); stroke:none;" transform="translate(0,462.11260) scale(1,-1)" class="tick">350</text>
+			<path d="M 37,271.517426 L 486,271.517426 Z" style="stroke: rgb(88%,89%,90%); stroke-linecap: butt; stroke-width: 0.85;" />
+			<text x="8.984000000000002" y="267.51742627345845" style="font-family: Helvetica, Arial, sans-serif; font-size: 12px;fill: rgb(32%,38%,41%); stroke:none;" transform="translate(0,535.03485) scale(1,-1)" class="tick">400</text>
+			<path d="M 37,307.978552 L 486,307.978552 Z" style="stroke: rgb(88%,89%,90%); stroke-linecap: butt; stroke-width: 0.85;" />
+			<text x="8.984000000000002" y="303.9785522788204" style="font-family: Helvetica, Arial, sans-serif; font-size: 12px;fill: rgb(32%,38%,41%); stroke:none;" transform="translate(0,607.95710) scale(1,-1)" class="tick">450</text>
+			<path d="M 37,44 L 486,44 Z" style="stroke: rgb(32%,38%,41%); stroke-linecap: butt; stroke-width: 1;" />
+			<path d="M 49.511316,44 L 49.511316,40 Z" style="stroke: rgb(32%,38%,41%); stroke-linecap: butt; stroke-width: 1;" />
+			<text x="42.83931630035519" y="27" style="font-family: Helvetica, Arial, sans-serif; font-size: 12px;fill: rgb(32%,38%,41%); stroke:none;" transform="translate(0,54.00000) scale(1,-1)" class="tick">10</text>
+			<path d="M 134.086608,44 L 134.086608,40 Z" style="stroke: rgb(32%,38%,41%); stroke-linecap: butt; stroke-width: 1;" />
+			<text x="127.4146077907661" y="27" style="font-family: Helvetica, Arial, sans-serif; font-size: 12px;fill: rgb(32%,38%,41%); stroke:none;" transform="translate(0,54.00000) scale(1,-1)" class="tick">30</text>
+			<path d="M 226.772947,44 L 226.772947,40 Z" style="stroke: rgb(32%,38%,41%); stroke-linecap: butt; stroke-width: 1;" />
+			<text x="216.76494665908646" y="27" style="font-family: Helvetica, Arial, sans-serif; font-size: 12px;fill: rgb(32%,38%,41%); stroke:none;" transform="translate(0,54.00000) scale(1,-1)" class="tick">100</text>
+			<path d="M 311.348238,44 L 311.348238,40 Z" style="stroke: rgb(32%,38%,41%); stroke-linecap: butt; stroke-width: 1;" />
+			<text x="301.3402381494974" y="27" style="font-family: Helvetica, Arial, sans-serif; font-size: 12px;fill: rgb(32%,38%,41%); stroke:none;" transform="translate(0,54.00000) scale(1,-1)" class="tick">300</text>
+			<path d="M 404.034577,44 L 404.034577,40 Z" style="stroke: rgb(32%,38%,41%); stroke-linecap: butt; stroke-width: 1;" />
+			<text x="389.0225770178178" y="27" style="font-family: Helvetica, Arial, sans-serif; font-size: 12px;fill: rgb(32%,38%,41%); stroke:none;" transform="translate(0,54.00000) scale(1,-1)" class="tick">1,000</text>
+			<path d="M 457.395645,44 L 457.395645,40 Z" style="stroke: rgb(32%,38%,41%); stroke-linecap: butt; stroke-width: 1;" />
+			<text x="442.38364483609695" y="27" style="font-family: Helvetica, Arial, sans-serif; font-size: 12px;fill: rgb(32%,38%,41%); stroke:none;" transform="translate(0,54.00000) scale(1,-1)" class="tick">2,000</text>
+			<text x="169.385" y="5" style="font-family: Helvetica, Arial, sans-serif; font-size: 15px;fill: rgb(12%,16%,18%); stroke:none;" transform="translate(0,10.00000) scale(1,-1)">Inference time (s, log scale)</text>
+			<text x="5" y="326" style="font-family: Helvetica, Arial, sans-serif; font-weight: 600; font-size: 15px;fill: rgb(12%,16%,18%); stroke:none;" transform="translate(0,652.00000) scale(1,-1)">FVD</text>
+			<path d="M 9,354 L 34,354 Z" style="stroke: rgb(14%,42%,50%); stroke-linecap: butt; stroke-width: 2;" />
+			<circle cx="21" cy="354" r="4.5" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.95; fill: rgb(14%,42%,50%); fill-rule: evenodd;" />
+			<text x="41" y="350" style="font-family: Helvetica, Arial, sans-serif; font-weight: 600; font-size: 14px;fill: rgb(12%,16%,18%); stroke:none;" transform="translate(0,700.00000) scale(1,-1)">DriveRender 1.3B</text>
+			<path d="M 181,354 L 206,354 Z" style="stroke: rgb(63%,40%,7%); stroke-linecap: butt; stroke-width: 2;" />
+			<polygon points="187.5 354, 193 359.5, 198.5 354, 193 348.5" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.95; fill: rgb(63%,40%,7%); fill-rule: evenodd;" />
+			<text x="213" y="350" style="font-family: Helvetica, Arial, sans-serif; font-weight: 600; font-size: 14px;fill: rgb(12%,16%,18%); stroke:none;" transform="translate(0,700.00000) scale(1,-1)">DriveRender 14B</text>
+			<rect x="360.6" y="347.6" width="12.800000000000011" height="12.800000000000011" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;" />
+			<rect x="363.1" y="350.1" width="7.800000000000011" height="7.800000000000011" style="stroke: rgb(28%,30%,32%); stroke-linecap: butt; stroke-width: 1.65; fill: rgb(100%,100%,100%); fill-rule: evenodd;" />
+			<text x="387" y="350" style="font-family: Helvetica, Arial, sans-serif; font-weight: 600; font-size: 14px;fill: rgb(12%,16%,18%); stroke:none;" transform="translate(0,700.00000) scale(1,-1)">Baselines</text>
+			<polyline points="77.31514 141.7231, 120.0508 96.40193, 168.2214 87.35957" style="stroke: rgb(14%,42%,50%); stroke-linecap: butt; stroke-width: 2.4; fill: None; fill-rule: evenodd;" />
+			<circle cx="77.3151400088918" cy="141.72310991957104" r="4.6" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.95; fill: rgb(14%,42%,50%); fill-rule: evenodd;" />
+			<text x="58.530140008891806" y="153.72310991957104" style="font-family: Helvetica, Arial, sans-serif; font-weight: 600; font-size: 13px;fill: rgb(14%,42%,50%); stroke:none;" transform="translate(0,307.44622) scale(1,-1)" class="value">1 step</text>
+			<circle cx="120.05081102252828" cy="96.40193029490618" r="4.6" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.95; fill: rgb(14%,42%,50%); fill-rule: evenodd;" />
+			<text x="97.65181102252828" y="77.40193029490618" style="font-family: Helvetica, Arial, sans-serif; font-weight: 600; font-size: 13px;fill: rgb(14%,42%,50%); stroke:none;" transform="translate(0,154.80386) scale(1,-1)" class="value">2 steps</text>
+			<circle cx="168.22142852323108" cy="87.35957104557642" r="4.6" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.95; fill: rgb(14%,42%,50%); fill-rule: evenodd;" />
+			<text x="145.82242852323108" y="99.35957104557642" style="font-family: Helvetica, Arial, sans-serif; font-weight: 600; font-size: 13px;fill: rgb(14%,42%,50%); stroke:none;" transform="translate(0,198.71914) scale(1,-1)" class="value">4 steps</text>
+			<polyline points="200.0917 139.7323, 251.2159 113.7866, 303.2201 78.92247" style="stroke: rgb(63%,40%,7%); stroke-linecap: butt; stroke-width: 2.4; fill: None; fill-rule: evenodd;" />
+			<polygon points="194.4917 139.7323, 200.0917 145.3323, 205.6917 139.7323, 200.0917 134.1323" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.95; fill: rgb(63%,40%,7%); fill-rule: evenodd;" />
+			<text x="181.30667446872425" y="151.7323324396783" style="font-family: Helvetica, Arial, sans-serif; font-weight: 600; font-size: 13px;fill: rgb(63%,40%,7%); stroke:none;" transform="translate(0,303.46466) scale(1,-1)" class="value">1 step</text>
+			<polygon points="245.6159 113.7866, 251.2159 119.3866, 256.8159 113.7866, 251.2159 108.1866" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.95; fill: rgb(63%,40%,7%); fill-rule: evenodd;" />
+			<text x="225.81688935567377" y="134.78659517426274" style="font-family: Helvetica, Arial, sans-serif; font-weight: 600; font-size: 13px;fill: rgb(63%,40%,7%); stroke:none;" transform="translate(0,269.57319) scale(1,-1)" class="value">2 steps</text>
+			<polygon points="297.6201 78.92247, 303.2201 84.52247, 308.8201 78.92247, 303.2201 73.32247" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.95; fill: rgb(63%,40%,7%); fill-rule: evenodd;" />
+			<text x="279.8210813709356" y="59.92246648793565" style="font-family: Helvetica, Arial, sans-serif; font-weight: 600; font-size: 13px;fill: rgb(63%,40%,7%); stroke:none;" transform="translate(0,119.84493) scale(1,-1)" class="value">4 steps</text>
+			<rect x="269.1424071387373" y="96.47742627345845" width="12.800000000000011" height="12.799999999999997" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;" />
+			<rect x="271.6424071387373" y="98.97742627345845" width="7.800000000000011" height="7.799999999999997" style="stroke: rgb(28%,30%,32%); stroke-linecap: butt; stroke-width: 1.65; fill: rgb(100%,100%,100%); fill-rule: evenodd;" />
+			<text x="279.5424071387373" y="121.87742627345845" style="font-family: Helvetica, Arial, sans-serif; font-weight: 600; font-size: 13px;fill: rgb(28%,30%,32%); stroke:none;" transform="translate(0,243.75485) scale(1,-1)" class="value">FreeVS</text>
+			<rect x="382.7886668060132" y="85.24739946380697" width="12.800000000000011" height="12.799999999999997" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;" />
+			<rect x="385.2886668060132" y="87.74739946380697" width="7.800000000000011" height="7.799999999999997" style="stroke: rgb(28%,30%,32%); stroke-linecap: butt; stroke-width: 1.65; fill: rgb(100%,100%,100%); fill-rule: evenodd;" />
+			<text x="345.4606668060132" y="69.64739946380698" style="font-family: Helvetica, Arial, sans-serif; font-weight: 600; font-size: 13px;fill: rgb(28%,30%,32%); stroke:none;" transform="translate(0,139.29480) scale(1,-1)" class="value">StreetCrafter</text>
+			<rect x="406.49639234177306" y="290.253726541555" width="12.800000000000011" height="12.800000000000011" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;" />
+			<rect x="408.99639234177306" y="292.753726541555" width="7.800000000000011" height="7.800000000000011" style="stroke: rgb(28%,30%,32%); stroke-linecap: butt; stroke-width: 1.65; fill: rgb(100%,100%,100%); fill-rule: evenodd;" />
+			<text x="390.50389234177305" y="307.653726541555" style="font-family: Helvetica, Arial, sans-serif; font-weight: 600; font-size: 13px;fill: rgb(28%,30%,32%); stroke:none;" transform="translate(0,615.30745) scale(1,-1)" class="value">GEN3C</text>
+			<rect x="432.6820398192463" y="93.30530831099195" width="12.800000000000011" height="12.799999999999997" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;" />
+			<rect x="435.1820398192463" y="95.80530831099195" width="7.800000000000011" height="7.799999999999997" style="stroke: rgb(28%,30%,32%); stroke-linecap: butt; stroke-width: 1.65; fill: rgb(100%,100%,100%); fill-rule: evenodd;" />
+			<text x="369.5120398192463" y="116.70530831099195" style="font-family: Helvetica, Arial, sans-serif; font-weight: 600; font-size: 13px;fill: rgb(28%,30%,32%); stroke:none;" transform="translate(0,233.41062) scale(1,-1)" class="value">ReCamDriving</text>
+		</g>
+	</g>
+</svg>

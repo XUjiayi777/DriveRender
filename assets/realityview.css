@@ -1,6 +1,8 @@
 .pill-reality { position: relative; background: #c8431d; color: #fff; }
 .pill-reality:hover { background: #a93113; color: #fff; text-decoration: none; }
 .pill-reality .rv-flame { position: absolute; top: -8px; right: -4px; width: 18px; height: 21px; }
+.rv-nav-label { position: relative; display: inline-block; padding-right: 12px; }
+.rv-nav-flame { position: absolute; top: -4px; right: -1px; width: 13px; height: 15px; pointer-events: none; }
 
 .rv-section { padding: clamp(64px, 7vw, 110px) 0; background: var(--bg-alt); color: var(--ink); }
 .rv-wrap { max-width: 1280px; margin: auto; padding-inline: clamp(18px, 4vw, 50px); }
@@ -15,11 +17,15 @@
 .rv-poster { position: absolute; inset: 0; }
 .rv-screen [hidden] { display: none; }
 .rv-screen .compare-tag { letter-spacing: 0; }
-.rv-screen .play { position: absolute; left: 12px; bottom: 12px; z-index: 5; }
+.rv-controls { position: absolute; left: 12px; bottom: 12px; z-index: 5; display: flex; align-items: center; gap: 7px; pointer-events: none; }
+.rv-controls .play, .rv-model-selector { pointer-events: auto; }
+.rv-model-selector { display: inline-flex; align-items: center; height: 34px; padding: 0 4px; background: var(--dark-ink); border-radius: 17px; cursor: default; }
+.rv-model-selector button { appearance: none; padding: 3px 7px; border: 0; background: transparent; color: #62666a; font: 600 12px/1 var(--font); opacity: 1; pointer-events: none; }
+.rv-model-selector button + button { border-left: 1px solid #cbd0d4; }
 #rv-play svg { width: 15px; height: 15px; fill: currentColor; }
 #rv-play .rv-pause-icon, #rv-play.is-playing .rv-play-icon { display: none; }
 #rv-play.is-playing .rv-pause-icon { display: block; }
-.rv-status { position: absolute; z-index: 5; bottom: 12px; left: 50%; transform: translateX(-50%); margin: 0; padding: 4px 12px; color: #fff; background: #202020dd; border-radius: 12px; font-size: 14px; text-align: center; }
+.rv-status { position: absolute; z-index: 5; bottom: 56px; left: 50%; transform: translateX(-50%); margin: 0; padding: 4px 12px; color: #fff; background: #202020dd; border-radius: 12px; font-size: 14px; text-align: center; pointer-events: none; }
 
 .rv-cities { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: start; gap: clamp(10px, 1.6vw, 22px); margin-top: clamp(22px, 2.6vw, 34px); }
 .rv-cities .thumb { color: var(--ink); }

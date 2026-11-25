@@ -86,6 +86,7 @@
   .driving-panel figcaption { margin-bottom: 2px; font-size: 13px; line-height: 17px; }
   .driving-stage > figure:nth-of-type(3) { display: flex; flex-direction: column-reverse; }
   .driving-stage > figure:nth-of-type(3) figcaption { margin: 2px 0 0; }
-  .pose-viewport { height: clamp(132px, 44cqi, 210px); }
+  .pose-viewport { height: auto; padding-bottom: 20px; }
+  .panel-pose canvas { height: clamp(132px, 44cqi, 210px); }
   .driving-examples .thumb-img { height: calc(var(--rv-thumb-width) * 10 / 16); }
 }

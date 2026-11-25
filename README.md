@@ -137,6 +137,8 @@ sha256sum assets/driverender-hero.{mp4,webp}
 
 ## RealityView 城市示例
 
+播放键右侧的 14B 和 1.3B 是模型结果占位按钮。当前 RGB 画面来自追车相机。
+
 第二节的三个例子来自 `fsd` 工作区的 `carla/preview-site/validation-clips.json`。选用固定的后追相机 6，位于自车后方 9 m、高 5 m，向下俯视 15°。每段取源帧 50–149，按原始 10 fps 播放 10 秒。右卡的上下两半编码在同一视频帧内，分别是同一目标相机的 RGB 和点云重投影，每层 832 × 480。对应源图位于 `carla/dataset/validation/<路段>/cam_6/chase/{frames_src,frames_pc}`。播放器从同一解码帧提取两层，按可拖动的竖直分界线分别显示 RGB 和 warp。下方六个示例框排列成一行，窄屏可横向滚动。前三个城市缩略图可同步切换两张卡片，选中项用边框标出；后三个框显示 `unavailable`。
 
 桌面左、右卡的宽度为 1:2。左卡媒体为 624 × 720，右卡每层为 832 × 480，使两张卡在保留完整画幅的同时等高。窄屏上下排列。左卡以自车为中心，从后斜视角起步，20 秒匀速环绕一圈。观察视角按 20 fps 更新，每个原始点云帧用于两个连续视角。车身几何来自同款 MINI 的 40 个 CARLA 深度视角，车身颜色取本路段同帧的相机 6–10。每圈重复两次 10 秒的源片段，播放器按环绕时间对 10 秒取余来对齐右卡。在右卡回到首帧时，左卡继续转过后半圈。追车相机的小线框固定在车后，随观察方向改变透视。两卡同步播放、暂停和切换城市。右卡左侧为 RGB，右侧为 warp，拖动分界线或使用方向键调整可见范围。
@@ -152,5 +154,9 @@ sha256sum assets/driverender-hero.{mp4,webp}
 NVS 的三个例子依次显示 Source view、Camera pose 和 DriveRender。Long Horizon 的两个例子依次显示 DriveRender、Camera pose 和 Ground truth，后者是原相机的实拍视频。两节各显示五张示例卡，空位标为 unavailable。两侧视频以 4:3 居中裁剪。实拍视频的蓝框、DriveRender 视频的金框分别对应中央相机轨迹的颜色。
 
 两组播放器使用 `assets/driving-demos/` 中的成对视频和缩略图，相机图底部的按钮和进度条同步控制两路视频与轨迹动画。蓝、金两根折线分别将两个相机线框连到对应的视频边框。视频来自制作素材第 02、03 节，每对保持同样的裁切、帧率和时长。轨迹示意使用素材中的相机运动信息。NVS 直接跟随相机，Long Horizon 开场先从上方显示两条完整轨迹，再平滑拉近到两个移动的相机线框。
+
+## 渲染质量与速度
+
+页面末尾的图表使用论文实验表 `tab:efficiency` 的十组推理时间和 FVD。对数横轴为秒数，实验设置为在一张 NVIDIA H20 上生成 121 帧，耗时不含 VAE 编解码。图表资源为 `assets/rendering-efficiency.svg`。
 
 部署时从 `page` 分支根目录提供静态文件，保留 `.nojekyll` 和相对资源路径。GitHub Pages 的分支部署目录为 `/(root)`。
