@@ -1,6 +1,6 @@
 # DriveRender 项目页
 
-`page` 是静态网站分支。首屏展示论文 *DriveRender: Geometry-Grounded Few-Step Generative Rendering for Driving Scenes* 和 CARLA 城市行车示意。第二节 RealityView 展示同一追车相机下的 RGB 与点云重投影。接下来的两节使用 DriveRender 补充视频的大视角变化和长时程生成示例。Abstract、Citation 和页脚仍沿用 ForcingBooster 模板。
+`page` 是静态网站分支。首屏展示论文 *DriveRender: Geometry-Grounded Few-Step Generative Rendering for Driving Scenes* 和 CARLA 城市行车示意。第二节 RealityView 展示同一追车相机下的 RGB 与点云重投影。接下来的两节使用 DriveRender 补充视频的大视角变化和长时程生成示例。Abstract 为 DriveRender 的论文摘要。Citation 和页脚仍沿用 ForcingBooster 模板。
 
 在本分支根目录执行以下命令，然后打开 `http://127.0.0.1:8000/`。浏览器直接加载 HTML、CSS、JavaScript 和预渲染媒体，预览时无需 CARLA 或 GPU。
 
@@ -10,7 +10,7 @@ python -m http.server 8000 --bind 127.0.0.1
 
 ## 首屏的画面和布局
 
-左侧是论文标题、12 位作者、单位上标及按钮，右侧是在车辆右后方跟拍的车身、街景点云和车前方的 RGB 投影。标题和署名是可选取的 HTML 文字。保持作者顺序、大小写和单位编号与论文一致。机构 1 为 The Hong Kong University of Science and Technology，机构 2 为 DeepRoute。首屏 Demo 按钮跳转到 `#demo`，末尾带 🔥 的橙红色 RealityView 按钮跳转到 `#realityview`。Code、Checkpoints、arXiv 使用原生禁用按钮。顶部 Viewpoints 和 Long Horizon 分别跳到两组驾驶示例，Overview 为禁用状态。`How it works` 已从导航和正文移除。
+左侧是论文标题、12 位作者、单位上标及按钮，右侧是在车辆右后方跟拍的车身、街景点云和车前方的 RGB 投影。标题和署名是可选取的 HTML 文字。保持作者顺序、大小写和单位编号与论文一致。机构 1 为 The Hong Kong University of Science and Technology，机构 2 为 DeepRoute。首屏 Demo 按钮跳转到 `#demo`，末尾带 🔥 的橙红色 RealityView 按钮跳转到 `#realityview`。Code、Checkpoints、arXiv 使用原生禁用按钮。顶栏 Overview 返回页首，红色的 RealityView 跳到点云对比，NVS 和 Long Horizon 分别跳到两组驾驶示例。`How it works` 已从导航和正文移除。
 
 - 桌面布局由 `assets/style.css` 的 `.hero-wrap`、`.hero-scene`、`.hero-wrap::after` 和 `.hero-head` 控制。从底到顶依次是右侧媒体、左白右透明的渐变和轻微背景模糊、标题作者及按钮。媒体层宽 78%，文字层宽 50%，两层可重叠。蒙版到页面宽度约 65% 处已透明，为投影面和车身留出清晰空间。
 - 视口宽度 ≤940 px 时改为上文下图，取消覆盖渐变，视频按 16:10 整幅居中显示。桌面使用 `object-fit: contain`。重要主体和投影远边应落在画布内。以浏览器实测的左右留白、手机上的文字换行和实际车身大小决定是否调整构图。
@@ -149,7 +149,7 @@ sha256sum assets/driverender-hero.{mp4,webp}
 
 ## 驾驶示例
 
-Viewpoints 的三个例子依次显示源视角、相机轨迹和 DriveRender。Long Horizon 的两个例子依次显示轨迹、DriveRender 和原相机的实拍参考。蓝色对应源相机，金色对应 DriveRender 相机。
+NVS 的三个例子依次显示 Source view、Camera pose 和 DriveRender。Long Horizon 的两个例子依次显示 DriveRender、Camera pose 和 Ground truth，后者是原相机的实拍视频。两节各显示五张示例卡，空位标为 unavailable。蓝色虚线从源相机线框连到实拍视频，金色虚线从渲染相机线框连到 DriveRender 视频。
 
 两组播放器使用 `assets/driving-demos/` 中的成对视频和缩略图，播放、暂停、拖动及循环共用 DriveRender 视频的时间。视频来自制作素材第 02、03 节，每对保持同样的裁切、帧率和时长。轨迹示意使用素材中的相机运动信息，以 DriveRender 相机为跟随中心。
 

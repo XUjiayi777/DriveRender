@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#fbfbfd">
   <title>DriveRender: Geometry-Grounded Few-Step Generative Rendering for Driving Scenes</title>
   <link rel="icon" href="assets/favicon.png?v=e366e0a75c70" type="image/png" sizes="64x64">
-  <link rel="stylesheet" href="assets/style.css?v=c0b16b9dc900">
+  <link rel="stylesheet" href="assets/style.css?v=95628f29a01f">
   <link rel="stylesheet" href="assets/realityview.css?v=973d36343162">
   <script src="assets/realityview.js?v=db293c5259ea" defer></script>
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="assets/driving-demos.css?v=ff9bc7053b99">
-  <script src="assets/driving-trajectory.js?v=27abab6acf07" defer></script>
+  <link rel="stylesheet" href="assets/driving-demos.css?v=8714f740bcdb">
+  <script src="assets/driving-trajectory.js?v=bc3598e9c35b" defer></script>
   <script src="assets/driving-demos.js?v=5a83c7260611" defer></script>
   <script src="assets/app.js?v=ac51b0b9dc01" defer></script>
 </head>
@@ -22,8 +22,9 @@
   <div class="nav-inner">
     <span class="nav-brand">DriveRender</span>
     <nav class="nav-links" id="nav-links" aria-label="Main navigation">
-      <span class="nav-unavailable" data-sections="top abstract" role="link" aria-disabled="true">Overview</span>
-      <a href="#viewpoints" data-sections="viewpoints">Viewpoints</a>
+      <a href="#top" data-sections="top">Overview</a>
+      <a class="nav-reality" href="#realityview" data-sections="realityview">RealityView</a>
+      <a href="#viewpoints" data-sections="viewpoints">NVS</a>
       <a href="#long-horizon" data-sections="long-horizon">Long Horizon</a>
     </nav>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Show sections"><span></span><span></span></button>
@@ -122,8 +123,8 @@
           <canvas role="img" title="Camera paths reconstructed from the supplemental video" aria-label="Reconstructed camera trajectories following the DriveRender camera"></canvas>
         </figure>
         <figure class="driving-panel panel-ours">
-          <figcaption>DriveRender (Ours)</figcaption>
-          <video data-track="ours" aria-label="DriveRender (Ours)" muted playsinline preload="none"></video>
+          <figcaption>DriveRender</figcaption>
+          <video data-track="ours" aria-label="DriveRender" muted playsinline preload="none"></video>
         </figure>
       </div>
       <div class="driving-transport" role="group" aria-label="Large Viewpoint Changes playback">
@@ -147,6 +148,8 @@
           <span class="thumb-img"><img src="assets/driving-demos/view-3.jpg" alt="" loading="lazy"></span>
           <span class="thumb-title">Urban intersection</span>
         </button>
+        <span class="thumb-img rv-unavailable">unavailable</span>
+        <span class="thumb-img rv-unavailable">unavailable</span>
       </div>
     </div>
   </section>
@@ -154,17 +157,17 @@
     <div class="rv-wrap">
       <h2 class="headline" id="long-horizon-title">Long Horizon Video Generation</h2>
       <div class="driving-stage">
+        <figure class="driving-panel panel-ours">
+          <figcaption>DriveRender</figcaption>
+          <video data-track="ours" aria-label="DriveRender" muted playsinline preload="none"></video>
+        </figure>
         <figure class="driving-panel panel-pose">
           <figcaption>Camera pose <span class="pose-key"><span>Source</span><span>Ours</span></span></figcaption>
           <canvas role="img" title="Camera paths reconstructed from the supplemental video" aria-label="Reconstructed camera trajectories following the DriveRender camera"></canvas>
         </figure>
-        <figure class="driving-panel panel-ours">
-          <figcaption>DriveRender (Ours)</figcaption>
-          <video data-track="ours" aria-label="DriveRender (Ours)" muted playsinline preload="none"></video>
-        </figure>
         <figure class="driving-panel panel-source">
-          <figcaption>Ground truth (source view)</figcaption>
-          <video data-track="source" aria-label="Ground truth (source view)" muted playsinline preload="none"></video>
+          <figcaption>Ground truth</figcaption>
+          <video data-track="source" aria-label="Ground truth" muted playsinline preload="none"></video>
         </figure>
       </div>
       <div class="driving-transport" role="group" aria-label="Long Horizon Video Generation playback">
@@ -184,6 +187,9 @@
           <span class="thumb-img"><img src="assets/driving-demos/long-2.jpg" alt="" loading="lazy"></span>
           <span class="thumb-title">Tree-lined avenue</span>
         </button>
+        <span class="thumb-img rv-unavailable">unavailable</span>
+        <span class="thumb-img rv-unavailable">unavailable</span>
+        <span class="thumb-img rv-unavailable">unavailable</span>
       </div>
     </div>
   </section>
@@ -192,19 +198,7 @@
 <section class="section abstract-section" id="abstract" aria-labelledby="abstract-title">
   <div class="wrap">
     <h2 class="headline reveal" id="abstract-title">Abstract</h2>
-    <p class="abstract-text reveal">Autoregressive video diffusion models have become a leading approach to real-time interactive video generation and video world modeling. However, existing methods typically allocate computation uniformly across space when generating the next video chunk, updating all patches with the same denoising schedule and number of function evaluations. This ignores the spatial heterogeneity of video content: static, simple, or recurring regions are often easier to denoise, while other regions require further refinement or additional context. A uniform budget thus leads to redundant computation on easy patches, whereas reducing the fixed step count can leave difficult patches insufficiently refined. We introduce ForcingBooster, a general framework that dynamically allocates denoising steps to individual patches: easy patches stop early to improve efficiency, while difficult patches receive more refinement steps. This design accelerates generation with negligible quality degradation. Our method is compatible with most existing few-step autoregressive diffusion models, requiring only a lightweight routing module with modest training. Experiments demonstrate that ForcingBooster reduces the total number of denoising steps applied across video patches by about 50% while maintaining visual quality comparable to the four-step baseline.</p>
-    <div class="kpis" aria-label="Acceleration highlights">
-      <div class="kpi reveal">
-        <p class="kpi-value"><span class="grad">50%</span></p>
-        <h3 class="kpi-label">Fewer denoising steps</h3>
-        <p class="kpi-note">On average, reduces the total number of denoising steps applied across video patches by about half.</p>
-      </div>
-      <div class="kpi reveal">
-        <p class="kpi-value"><span class="grad">1.68×</span></p>
-        <h3 class="kpi-label">Generator speedup</h3>
-        <p class="kpi-note">Faster generator inference than the four-step baseline.</p>
-      </div>
-    </div>
+    <p class="abstract-text reveal">Novel-view synthesis (NVS) empowers realistic simulation along alternative camera trajectories in autonomous driving. However, 3DGS approaches continue to struggle with per-scene parameter estimation and restricted visibility under large viewpoint variations. While video diffusion priors offer a promising alternative, the iterative denoising incurs substantial computational costs, and autoregressive generation can lead to accumulating appearance drift over long sequences. In this paper, we present <strong>DriveRender</strong>, a geometry-grounded generative rendering framework for efficient and continuous driving NVS. Our core insight is that explicit geometric conditioning from point-cloud projections strictly constrains scene structure, allowing aggressive denoising step reduction without sacrificing fidelity. Built upon a coverage-aware warping strategy and a staged distillation pipeline, our framework preserves long-horizon temporal coherence with minimal inference steps. Extensive experiments on diverse driving datasets demonstrate that DriveRender achieves high-quality, temporally consistent novel-trajectory synthesis in only 1–4 denoising steps, unlocking efficient data generation for autonomous driving simulation.</p>
   </div>
 </section>
 
