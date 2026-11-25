@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#fbfbfd">
   <title>DriveRender: Geometry-Grounded Few-Step Generative Rendering for Driving Scenes</title>
   <link rel="icon" href="assets/favicon.png?v=e366e0a75c70" type="image/png" sizes="64x64">
-  <link rel="stylesheet" href="assets/style.css?v=acfaff490a47">
-  <link rel="stylesheet" href="assets/realityview.css?v=6feea1829bc1">
+  <link rel="stylesheet" href="assets/style.css?v=cded08379e70">
+  <link rel="stylesheet" href="assets/realityview.css?v=b45a32d4f953">
   <script src="assets/realityview.js?v=db293c5259ea" defer></script>
   <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="assets/driving-demos.css?v=f90511f251be">
@@ -106,9 +106,10 @@
             <button class="play" id="rv-play" type="button" aria-label="Play" title="Play">
               <svg aria-hidden="true" viewBox="0 0 16 16"><path class="rv-play-icon" d="m5 2 9 6-9 6z"/><path class="rv-pause-icon" d="M4 2h3v12H4zm5 0h3v12H9z"/></svg>
             </button>
-            <div class="rv-model-selector" role="group" aria-label="Model sizes, results unavailable" title="Results for these model sizes are not available yet.">
-              <button type="button" disabled>14B</button>
-              <button type="button" disabled>1.3B</button>
+            <div class="rv-model-selector" role="radiogroup" aria-label="Model size" aria-describedby="rv-model-note" title="Model-specific results are not available yet.">
+              <label><input class="sr-only" type="radio" name="rv-model-size" value="14B" checked><span>14B</span></label>
+              <label><input class="sr-only" type="radio" name="rv-model-size" value="1.3B"><span>1.3B</span></label>
+              <span class="sr-only" id="rv-model-note">Model-specific results are not available yet. Both sizes show the same preview.</span>
             </div>
           </div>
           <p class="rv-status" role="status" hidden></p>
@@ -216,30 +217,12 @@
   </div>
 </section>
 
-<section class="section citation" id="citation" aria-labelledby="citation-title">
-  <div class="wrap">
-    <h2 class="headline reveal" id="citation-title">Citation</h2>
-    <div class="bib reveal">
-      <button class="copy" type="button" data-copy="#bibtex">Copy</button>
-      <pre><code id="bibtex">@misc{gu2026forcingboosteradaptivepatchwisedenoising,
-      title={ForcingBooster: Adaptive Patch-wise Denoising for Fast Autoregressive Video Diffusion},
-      author={Zekai Gu and Peng Wang and Jiahao Lu and Yongsen Mao and Cheng Lin and Yuan Liu},
-      year={2026},
-      eprint={2610.12625},
-      archivePrefix={arXiv},
-      primaryClass={cs.CV},
-      url={https://arxiv.org/abs/2610.12625},
-}</code></pre>
-    </div>
-  </div>
-</section>
-
 <section class="rv-section efficiency-section" id="efficiency" aria-labelledby="efficiency-title">
   <div class="rv-wrap">
     <h2 class="headline" id="efficiency-title">Rendering Quality and Speed</h2>
     <div class="efficiency-layout">
       <figure>
-        <img src="assets/rendering-efficiency.svg?v=6fbf71437aa4" width="500" height="375" loading="lazy" alt="Inference time versus Fréchet Video Distance for four baselines and two DriveRender models at one, two and four denoising steps. Both DriveRender models reach lower FVD with more steps.">
+        <img src="assets/rendering-efficiency.svg?v=270457f610fc" width="500" height="375" loading="lazy" alt="Inference time versus Fréchet Video Distance for four baselines and two DriveRender models at one, two and four denoising steps. Both DriveRender models reach lower FVD with more steps.">
         <figcaption>121 frames (12 seconds) from the Waymo Open Dataset on one NVIDIA H20 GPU. Inference time excludes VAE encoding and decoding.</figcaption>
       </figure>
       <div class="efficiency-copy">
@@ -247,6 +230,24 @@
         <p>Points farther left render faster. Lower Fréchet Video Distance (FVD) indicates a closer match to the distribution of real videos.</p>
         <p>With two steps, the 1.3-billion-parameter model renders the sequence in <strong>25 seconds</strong> at an FVD of 159.86. With four steps, the 14-billion-parameter model reaches the lowest FVD shown, <strong>135.89</strong>, in 269.94 seconds.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="section citation" id="citation" aria-labelledby="citation-title">
+  <div class="wrap">
+    <h2 class="headline reveal" id="citation-title">Citation</h2>
+    <p class="repository-citation">Code repository · <a href="https://github.com/XUjiayi777/DriveRender#citation">XUjiayi777/DriveRender</a></p>
+    <div class="bib reveal">
+      <button class="copy" type="button" data-copy="#bibtex">Copy</button>
+      <pre><code id="bibtex">@misc{driverender_repo,
+  author = {Jiayi Xu and Zekai Gu and Yingshuang Zou and Jiahao Lu and
+           Li Ziang and Tianyu Liu and Haiping Wang and Wei Wu and
+           Sai-Kit Yeung and Maosheng Ye and Tongyi Cao and Yuan Liu},
+  title = {{DriveRender}: Geometry-Grounded Few-Step Generative Rendering for Driving Scenes},
+  howpublished = {GitHub repository},
+  url = {https://github.com/XUjiayi777/DriveRender}
+}</code></pre>
     </div>
     <p class="back-to-top"><a class="text-link" href="#top">Back to top <span aria-hidden="true">↑</span></a></p>
   </div>
@@ -256,7 +257,7 @@
 
 <footer class="footer">
   <div class="wrap footer-inner">
-    <p><strong>ForcingBooster</strong> · Adaptive Patch-wise Denoising for Fast Autoregressive Video Diffusion</p>
+    <p><strong>DriveRender</strong> · Geometry-Grounded Few-Step Generative Rendering for Driving Scenes</p>
     <p class="footer-links"><a href="#viewpoints">Driving demos</a></p>
   </div>
 </footer>

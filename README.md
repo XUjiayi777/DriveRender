@@ -1,6 +1,6 @@
 # DriveRender 项目页
 
-`page` 是静态网站分支。首屏展示论文 *DriveRender: Geometry-Grounded Few-Step Generative Rendering for Driving Scenes* 和 CARLA 城市行车示意。第二节 RealityView 展示同一追车相机下的 RGB 与点云重投影。接下来的两节使用 DriveRender 补充视频的大视角变化和长时程生成示例。Abstract 为 DriveRender 的论文摘要。Citation 和页脚仍沿用 ForcingBooster 模板。
+`page` 是静态网站分支。首屏展示论文 *DriveRender: Geometry-Grounded Few-Step Generative Rendering for Driving Scenes* 和 CARLA 城市行车示意。第二节 RealityView 展示同一追车相机下的 RGB 与点云重投影。接下来的两节使用 DriveRender 补充视频的大视角变化和长时程生成示例。Abstract 为 DriveRender 的论文摘要。末节 Citation 提供 DriveRender 代码仓库的 BibTeX 和 GitHub 引用入口。
 
 在本分支根目录执行以下命令，然后打开 `http://127.0.0.1:8000/`。浏览器直接加载 HTML、CSS、JavaScript 和预渲染媒体，预览时无需 CARLA 或 GPU。
 
@@ -137,7 +137,7 @@ sha256sum assets/driverender-hero.{mp4,webp}
 
 ## RealityView 城市示例
 
-播放键右侧的 14B 和 1.3B 是模型结果占位按钮。当前 RGB 画面来自追车相机。
+播放键右侧可选择 14B 或 1.3B，默认高亮 14B。两组模型结果尚未提供，当前 RGB 画面来自追车相机。
 
 第二节的三个例子来自 `fsd` 工作区的 `carla/preview-site/validation-clips.json`。选用固定的后追相机 6，位于自车后方 9 m、高 5 m，向下俯视 15°。每段取源帧 50–149，按原始 10 fps 播放 10 秒。右卡的上下两半编码在同一视频帧内，分别是同一目标相机的 RGB 和点云重投影，每层 832 × 480。对应源图位于 `carla/dataset/validation/<路段>/cam_6/chase/{frames_src,frames_pc}`。播放器从同一解码帧提取两层，按可拖动的竖直分界线分别显示 RGB 和 warp。下方六个示例框排列成一行，窄屏可横向滚动。前三个城市缩略图可同步切换两张卡片，选中项用边框标出；后三个框显示 `unavailable`。
 
@@ -157,6 +157,6 @@ NVS 的三个例子依次显示 Source view、Camera pose 和 DriveRender。Long
 
 ## 渲染质量与速度
 
-页面末尾的图表使用论文实验表 `tab:efficiency` 的十组推理时间和 FVD。对数横轴为秒数，实验设置为在一张 NVIDIA H20 上生成 121 帧，耗时不含 VAE 编解码。图表资源为 `assets/rendering-efficiency.svg`。
+Citation 前面的图表使用论文实验表 `tab:efficiency` 的十组推理时间和 FVD。对数横轴为秒数，实验设置为在一张 NVIDIA H20 上生成 121 帧，耗时不含 VAE 编解码。图表资源为 `assets/rendering-efficiency.svg`。
 
 部署时从 `page` 分支根目录提供静态文件，保留 `.nojekyll` 和相对资源路径。GitHub Pages 的分支部署目录为 `/(root)`。

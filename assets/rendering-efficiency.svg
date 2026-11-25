@@ -35,8 +35,8 @@
 			<text x="389.0225770178178" y="27" style="font-family: Helvetica, Arial, sans-serif; font-size: 12px;fill: rgb(32%,38%,41%); stroke:none;" transform="translate(0,54.00000) scale(1,-1)" class="tick">1,000</text>
 			<path d="M 457.395645,44 L 457.395645,40 Z" style="stroke: rgb(32%,38%,41%); stroke-linecap: butt; stroke-width: 1;" />
 			<text x="442.38364483609695" y="27" style="font-family: Helvetica, Arial, sans-serif; font-size: 12px;fill: rgb(32%,38%,41%); stroke:none;" transform="translate(0,54.00000) scale(1,-1)" class="tick">2,000</text>
-			<text x="169.385" y="5" style="font-family: Helvetica, Arial, sans-serif; font-size: 15px;fill: rgb(12%,16%,18%); stroke:none;" transform="translate(0,10.00000) scale(1,-1)">Inference time (s, log scale)</text>
-			<text x="5" y="326" style="font-family: Helvetica, Arial, sans-serif; font-weight: 600; font-size: 15px;fill: rgb(12%,16%,18%); stroke:none;" transform="translate(0,652.00000) scale(1,-1)">FVD</text>
+			<text x="261.5" text-anchor="middle" y="5" style="font-family: Helvetica, Arial, sans-serif; font-size: 15px;fill: rgb(12%,16%,18%); stroke:none;" transform="translate(0,10.00000) scale(1,-1)">Inference time ↓ (s, log scale)</text>
+			<text x="5" y="326" style="font-family: Helvetica, Arial, sans-serif; font-weight: 600; font-size: 15px;fill: rgb(12%,16%,18%); stroke:none;" transform="translate(0,652.00000) scale(1,-1)">FVD ↓</text>
 			<path d="M 9,354 L 34,354 Z" style="stroke: rgb(14%,42%,50%); stroke-linecap: butt; stroke-width: 2;" />
 			<circle cx="21" cy="354" r="4.5" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.95; fill: rgb(14%,42%,50%); fill-rule: evenodd;" />
 			<text x="41" y="350" style="font-family: Helvetica, Arial, sans-serif; font-weight: 600; font-size: 14px;fill: rgb(12%,16%,18%); stroke:none;" transform="translate(0,700.00000) scale(1,-1)">DriveRender 1.3B</text>
