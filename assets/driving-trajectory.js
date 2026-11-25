@@ -32,8 +32,10 @@
   };
   const sourceColor = '#2885b0';
   const renderColor = '#b57d20';
+  const overviewBounds = new WeakMap();
 
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+  const mix = (a, b, t) => a + (b - a) * t;
   const point = (x, y, z) => ({ x, y, z });
   const add = (a, b) => point(a.x + b.x, a.y + b.y, a.z + b.z);
   const subtract = (a, b) => point(a.x - b.x, a.y - b.y, a.z - b.z);
@@ -68,21 +70,53 @@
     return normalize(subtract(path(Math.min(1, progress + interval)), path(Math.max(0, progress - interval))));
   }
 
-  function makeFollowProjection(ours, direction, width, height) {
-    const side = normal(direction);
-    const eye = add(ours, add(scale(direction, -23), add(scale(side, 27), point(0, 22, 0))));
-    const aim = add(ours, add(scale(direction, 3.5), point(0, .35, 0)));
-    const forward = normalize(subtract(aim, eye));
-    const cameraRight = normalize(cross(point(0, 1, 0), forward));
+  function getOverviewBounds(route, sourcePath, renderPath) {
+    if (overviewBounds.has(route)) return overviewBounds.get(route);
+    const bothPaths = [...sampleTrail(sourcePath, 0, 1), ...sampleTrail(renderPath, 0, 1)];
+    const xs = bothPaths.map(p => p.x);
+    const zs = bothPaths.map(p => p.z);
+    const bounds = { left: Math.min(...xs), right: Math.max(...xs), near: Math.min(...zs), far: Math.max(...zs) };
+    overviewBounds.set(route, bounds);
+    return bounds;
+  }
+
+  function makeProjection(ours, direction, width, height, bounds, follow, wireSize) {
+    // Use the same chase-camera pose as before, with 1.5 times its focal length.
+    const focal = 1.5 * Math.min(width * .92, height * 1.84);
+    const offset = add(scale(direction, -26.5), add(scale(normal(direction), 27), point(0, 21.65, 0)));
+    let aim = add(ours, add(scale(direction, 3.5), point(0, .35, 0)));
+    let yaw = Math.atan2(offset.x, offset.z);
+    let elevation = Math.atan2(offset.y, Math.hypot(offset.x, offset.z));
+    let distance = Math.hypot(offset.x, offset.y, offset.z);
+    if (bounds) {
+      // In the top view the driving direction runs left to right. Fit both complete
+      // routes, including space for the moving wireframes at their endpoints.
+      const padding = 3 * wireSize;
+      const pixelsPerUnit = Math.min(
+        width * .90 / (bounds.far - bounds.near + 2 * padding),
+        height * .84 / (bounds.right - bounds.left + 2 * padding),
+      );
+      const overviewDistance = focal / pixelsPerUnit + 1.25 + wireSize;
+      const middle = point((bounds.left + bounds.right) / 2, 0, (bounds.near + bounds.far) / 2);
+      aim = add(middle, scale(subtract(aim, middle), follow));
+      const topYaw = Math.PI / 2;
+      yaw = topYaw + follow * Math.atan2(Math.sin(yaw - topYaw), Math.cos(yaw - topYaw));
+      elevation = mix(Math.PI / 2, elevation, follow);
+      distance = Math.exp(mix(Math.log(overviewDistance), Math.log(distance), follow));
+    }
+    const bearing = point(Math.sin(yaw), 0, Math.cos(yaw));
+    const forward = add(scale(bearing, -Math.cos(elevation)), point(0, -Math.sin(elevation), 0));
+    const eye = subtract(aim, scale(forward, distance));
+    // Define right from the bearing so that even the exact overhead view has a stable frame.
+    const cameraRight = point(-bearing.z, 0, bearing.x);
     const cameraUp = cross(forward, cameraRight);
-    const focal = Math.min(width * .92, height * 1.84);
     return (p) => {
       const relative = subtract(p, eye);
       const depth = dot(relative, forward);
       if (depth < 1) return null;
       return {
-        x: width * .46 + focal * dot(relative, cameraRight) / depth,
-        y: height * .53 - focal * dot(relative, cameraUp) / depth,
+        x: width * mix(.5, .46, follow) + focal * dot(relative, cameraRight) / depth,
+        y: height * mix(.5, .53, follow) - focal * dot(relative, cameraUp) / depth,
       };
     };
   }
@@ -103,11 +137,11 @@
     if (close) ctx.closePath();
   }
 
-  function drawGrid(ctx, project, focus) {
+  function drawGrid(ctx, project, focus, length, follow) {
     const step = 4;
     const middle = Math.round(focus.x / step) * step;
-    const near = Math.floor((focus.z - 22) / step) * step;
-    const far = Math.ceil((focus.z + 45) / step) * step;
+    const near = Math.floor(mix(-12, focus.z - 22, follow) / step) * step;
+    const far = Math.ceil(mix(length + 12, focus.z + 45, follow) / step) * step;
     ctx.strokeStyle = '#92999e';
     ctx.lineWidth = .8;
     for (let i = -7; i <= 7; i++) {
@@ -214,17 +248,22 @@
     ctx.lineCap = 'round';
 
     const duration = Number.isFinite(durationSeconds) && durationSeconds > 0 ? durationSeconds : route.seconds;
-    const progress = clamp((Number.isFinite(timeSeconds) ? timeSeconds : 0) / duration, 0, 1);
+    const time = clamp(Number.isFinite(timeSeconds) ? timeSeconds : 0, 0, duration);
+    const progress = time / duration;
     const sourcePath = (p) => centerline(route, p);
     const renderPath = (p) => add(sourcePath(p), scale(normal(heading(sourcePath, p)), sampleOffset(route, p)));
     const source = sourcePath(progress);
     const rendered = renderPath(progress);
     const look = heading(renderPath, progress, .055);
-    const project = makeFollowProjection(rendered, look, width, height);
-    drawGrid(ctx, project, rendered);
+    const transition = canvas.hasAttribute('data-overview-intro') ? clamp((time - 1.2) / 3, 0, 1) : 1;
+    const follow = transition * transition * (3 - 2 * transition);
+    const bounds = follow < 1 ? getOverviewBounds(route, sourcePath, renderPath) : null;
+    const size = clamp(245 / width, 1, 3.2);
+    const project = makeProjection(rendered, look, width, height, bounds, follow, size);
+    drawGrid(ctx, project, rendered, route.length, follow);
 
-    const start = Math.max(0, progress - 24 / route.length);
-    const end = Math.min(1, progress + 36 / route.length);
+    const start = mix(0, Math.max(0, progress - 24 / route.length), follow);
+    const end = mix(1, Math.min(1, progress + 36 / route.length), follow);
     if (end > progress) {
       drawTrail(ctx, project, sampleTrail(sourcePath, progress, end), sourceColor, false, 1.75);
       drawTrail(ctx, project, sampleTrail(renderPath, progress, end), renderColor, false, 1.3);
@@ -233,8 +272,6 @@
       drawTrail(ctx, project, sampleTrail(sourcePath, start, progress), sourceColor, true, 2.55);
       drawTrail(ctx, project, sampleTrail(renderPath, start, progress), renderColor, true, 1.85);
     }
-    // Keep the wireframes readable in the narrow center column.
-    const size = clamp(245 / width, 1, 3.2);
     drawCamera(ctx, project, source, heading(sourcePath, progress), sourceColor, size * 1.18, .98);
     drawCamera(ctx, project, rendered, heading(renderPath, progress), renderColor, size, 1);
   };

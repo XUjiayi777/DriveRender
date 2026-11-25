@@ -2,33 +2,27 @@
 
 .driving-section .rv-wrap {
   container-type: inline-size;
-  --base-stage-gap: clamp(10px, 1.4vw, 22px);
-  --stage-gap: calc(var(--base-stage-gap) * 1.2);
-  --rv-stage-gap: clamp(20px, 2.8vw, 40px);
+  --stage-gap: clamp(12px, 1.68vw, 26.4px);
   --example-gap: clamp(10px, 1.6vw, 22px);
-  --caption-height: calc(14px * 1.47 + 10px);
 }
 
 .driving-stage {
-  /* RealityView's 416 × 480 left video takes one third of its two-column row. */
-  --reference-height: calc((100cqi - var(--rv-stage-gap)) * 480 / 1248 + var(--caption-height));
-  --pose-width: calc((100cqi - 2 * var(--base-stage-gap)) * .86 / 2.86 * .52);
+  --pose-width: 30cqi;
   --rgb-width: calc((100cqi - 2 * var(--stage-gap) - var(--pose-width)) / 2);
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--pose-width) minmax(0, 1fr);
   gap: var(--stage-gap);
   align-items: center;
-  height: var(--reference-height);
 }
 
 .driving-panel { position: relative; min-width: 0; margin: 0; }
 .driving-panel figcaption { margin: 0 0 10px; color: var(--ink-2); font-size: 14px; font-weight: 600; }
 .driving-panel video { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center; border: 2px solid #51a6cf; border-radius: var(--radius-sm); background: transparent; }
 .driving-panel.panel-ours video { border-color: #dca746; }
-.panel-pose figcaption { text-align: center; }
+.panel-pose figcaption { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 2px 10px; text-align: center; }
 .panel-pose canvas { display: block; width: 100%; height: calc(var(--rgb-width) * 3 / 4); background: transparent; }
-.pose-key { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); display: inline-flex; gap: 8px; white-space: nowrap; font-size: 11px; font-weight: 500; }
+.pose-key { display: inline-flex; gap: 8px; white-space: nowrap; font-size: 11px; font-weight: 500; }
 .pose-key span { display: inline-flex; align-items: center; gap: 3px; }
 .pose-key span::before { content: ''; width: 9px; height: 3px; background: #51a6cf; border-radius: 2px; }
 .pose-key span:last-child::before { background: #dca746; }
@@ -57,22 +51,15 @@
 
 @media (max-width: 620px) {
   .driving-stage {
-    /* RealityView now stacks two equally tall 832 × 480 images and captions. */
-    --reference-height: calc(100cqi * 960 / 832 + 2 * var(--caption-height) + 20px);
-    --mobile-pose-height: clamp(64px, 18cqi, 92px);
     --stage-gap: 9.6px;
-    --mobile-rgb-height: calc((var(--reference-height) - 2 * 23px - 2 * var(--stage-gap) - var(--mobile-pose-height)) / 2);
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto auto;
     justify-items: center;
   }
-  .driving-panel { width: min(100%, var(--mobile-rgb-height) * 4 / 3); }
-  .driving-panel figcaption { margin-bottom: 5px; font-size: 13px; line-height: 18px; }
+  .driving-panel { width: 59%; }
+  .driving-panel figcaption { margin-bottom: 2px; font-size: 13px; line-height: 17px; }
   .driving-stage > figure:nth-of-type(3) { display: flex; flex-direction: column-reverse; }
-  .driving-stage > figure:nth-of-type(3) figcaption { margin: 5px 0 0; }
-  .panel-pose { width: 52%; }
-  .panel-pose canvas { width: 100%; height: var(--mobile-pose-height); }
-  .panel-pose figcaption { position: absolute; inset: 0 calc(50% - 46cqi); display: flex; align-items: center; justify-content: space-between; margin: 0; white-space: nowrap; }
-  .panel-pose .pose-key { position: static; flex-direction: column; align-items: flex-start; gap: 0; transform: none; }
+  .driving-stage > figure:nth-of-type(3) figcaption { margin: 2px 0 0; }
+  .panel-pose { width: 96%; }
+  .panel-pose canvas { height: clamp(100px, 27cqi, 136px); }
   .driving-examples .thumb-img { height: calc(var(--rv-thumb-width) * 10 / 16); }
 }
