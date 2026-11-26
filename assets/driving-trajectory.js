@@ -44,9 +44,23 @@
   function poseVector(route, track, progress, component = 0) {
     const samples = route.displayPoses?.[track] || route.poses[track];
     // The last camera pose holds for the final video frame's full duration.
-    const position = clamp(progress * route.seconds * route.fps, 0, samples.length - 1);
-    const index = Math.min(Math.floor(position), samples.length - 2);
-    const fraction = position - index;
+    const seconds = clamp(progress * route.seconds, 0, route.seconds);
+    const times = route.timestamps;
+    let index, fraction;
+    if (times) {
+      // Native camera frames are irregularly spaced: locate by actual media time.
+      let lo = 0, hi = times.length - 1;
+      while (lo + 1 < hi) {
+        const mid = Math.floor((lo + hi) / 2);
+        if (times[mid] <= seconds) lo = mid; else hi = mid;
+      }
+      index = Math.min(lo, samples.length - 2);
+      fraction = clamp((seconds - times[index]) / (times[index + 1] - times[index]), 0, 1);
+    } else {
+      const position = clamp(seconds * route.fps, 0, samples.length - 1);
+      index = Math.min(Math.floor(position), samples.length - 2);
+      fraction = position - index;
+    }
     const a = samples[index], b = samples[index + 1];
     if (route.smoothInterpolation) {
       const before = samples[Math.max(0, index - 1)];
@@ -54,8 +68,11 @@
       const u = fraction;
       return point(...[0, 1, 2].map(axis => {
         const j = component + axis;
-        const m0 = index === 0 ? b[j] - a[j] : (b[j] - before[j]) / 2;
-        const m1 = index + 2 >= samples.length ? b[j] - a[j] : (after[j] - a[j]) / 2;
+        const interval = times ? times[index + 1] - times[index] : 1;
+        const previousSpan = times ? times[index + 1] - times[Math.max(0, index - 1)] : 2;
+        const nextSpan = times ? times[Math.min(times.length - 1, index + 2)] - times[index] : 2;
+        const m0 = index === 0 ? b[j] - a[j] : (b[j] - before[j]) * interval / previousSpan;
+        const m1 = index + 2 >= samples.length ? b[j] - a[j] : (after[j] - a[j]) * interval / nextSpan;
         return (2*u*u*u-3*u*u+1)*a[j] + (u*u*u-2*u*u+u)*m0
           + (-2*u*u*u+3*u*u)*b[j] + (u*u*u-u*u)*m1;
       }));

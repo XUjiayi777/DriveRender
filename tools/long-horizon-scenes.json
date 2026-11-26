@@ -2,11 +2,11 @@
   "dataset": "nuScenes official validation",
   "section": "long-horizon",
   "inference": "14B DMD, 4 steps; full continuous drive with rolling self history; smooth complete lane changes and steering orientation",
-  "continuity": "Each example uses unique chronological frames from one recording log; multi-segment examples join adjacent segments; no repeated or slowed footage.",
-  "camera_poses": "Exact per-frame source and target poses retained. Boulevard and the three new source visualizations use a cubic smoothing spline and continuous interpolation; new inference target paths are also smoothed before rendering.",
+  "continuity": "Unique native CAM_FRONT sample_data.next records, exact per-camera ego poses and original sensor timestamps. Source and generated media preserve irregular frame intervals; every decoded video frame is unique.",
+  "camera_poses": "Exact source and target poses retained. Smooth target trajectories evaluated at native timestamps; camera visualization interpolates on the same actual-time axis.",
   "examples": [
     {
-      "id": "long-nuscenes-urban-flyover-cut",
+      "id": "long-nuscenes-urban-flyover-cut-native",
       "title": "City avenue lane change",
       "source_scenes": [
         409,
@@ -16,46 +16,45 @@
         "scene-0519",
         "scene-0520"
       ],
-      "frames": 319,
-      "fps": 10.012420434079539,
-      "duration_s": 31.860427965470898,
-      "distance_m": 228.350341796875,
+      "frames": 377,
+      "nominal_average_fps": 11.84251968503937,
+      "duration_s": 31.849999999999998,
+      "timing": "Variable frame durations from native CAM_FRONT timestamps; no repeated or interpolated image frames",
+      "unique_camera_tokens": 377,
+      "unique_image_hashes": 377,
+      "duplicate_source_frames": 0,
+      "maximum_media_pts_error_s": 0.0,
+      "distance_m": 228.3506506181734,
       "joins": [
         {
           "from_scene": 409,
           "to_scene": 410,
-          "gap_s": 0.0498049259185791
+          "gap_s": 0.05
         }
       ],
-      "run": "results_infer/nuscenes_lanehold_revision_20261126/urban_flyover",
+      "run": "results_infer/nuscenes_native_long_14b4_20261126/urban_flyover",
       "lateral_right_m": 3.5,
-      "camera_trajectory_sha256": "3dfd7e611198ebc3b5e1e5e1dc998c653c0fc34c3eb9e0df99eb8e48e6126b4f",
-      "geometry_checks": {
-        "annotation": true,
-        "measured_lidar": true,
-        "prepared_render_points": true,
-        "interpolated_samples": 3981
-      },
+      "camera_trajectory_sha256": "b177caa716e8a3d9da8b4f540f4e1b2cd752a0d594cb89c7196fdbeb89976849",
       "trajectory_mode": "full_right_lane_change_then_hold",
       "lane_change_seconds": [
         8,
         16
       ],
       "return_seconds": null,
-      "lane_change_validation": {
-        "peak_lateral_displacement_m": 3.500002384185791,
-        "final_lateral_displacement_m": 3.5000014305114746,
-        "frames_in_adjacent_lane": 181,
-        "time_in_adjacent_lane_s": 18.077546902038346,
-        "trajectory_mode": "full_right_lane_change_then_hold"
+      "geometry_checks": {
+        "annotation": true,
+        "measured_lidar": true,
+        "prepared_render_points": true,
+        "interpolated_samples": 3761
       },
-      "display_last_frame": 318,
-      "full_generation_frames": 399,
-      "trim_reason": "End at the user-selected screenshot, approximately 31.8 seconds; pause on the final frame.",
-      "display_camera_poses_sha256": "30342356ccf0d4aa896ae3ad17c99bb7252e3cf4f81c03395317a90cb11189fc"
+      "media_sha256": {
+        "source": "b2835af6be7e923a5214d721e0f9ab3e2111cfc9cc88be2fc94f1f63675bd436",
+        "ours": "6b4674526634788bffbe47a5e2b1861c67fffaa98a329112e268dcde552864aa"
+      },
+      "trim_reason": "Ends at exactly the original camera token selected by the user; stop at end."
     },
     {
-      "id": "long-nuscenes-green-boulevard",
+      "id": "long-nuscenes-green-boulevard-native",
       "title": "Boulevard lane change",
       "source_scenes": [
         616,
@@ -65,26 +64,25 @@
         "scene-0796",
         "scene-0797"
       ],
-      "frames": 392,
-      "fps": 9.961730673789083,
-      "duration_s": 39.35059206443064,
-      "distance_m": 327.6014748689324,
+      "frames": 465,
+      "nominal_average_fps": 11.821656050955413,
+      "duration_s": 39.35,
+      "timing": "Variable frame durations from native CAM_FRONT timestamps; no repeated or interpolated image frames",
+      "unique_camera_tokens": 465,
+      "unique_image_hashes": 465,
+      "duplicate_source_frames": 0,
+      "maximum_media_pts_error_s": 0.0,
+      "distance_m": 327.60269737960334,
       "joins": [
         {
           "from_scene": 616,
           "to_scene": 617,
-          "gap_s": 0.10008597373962402
+          "gap_s": 0.100004
         }
       ],
-      "run": "results_infer/nuscenes_lanechange_long_14b4_20261126/green_boulevard",
+      "run": "results_infer/nuscenes_native_long_14b4_20261126/green_boulevard",
       "lateral_right_m": 3.2,
-      "camera_trajectory_sha256": "9ad3537f67840664dd6afe332cfd30eafe8055b4a58e4ac6890a35d9c3e3facc",
-      "geometry_checks": {
-        "annotation": true,
-        "measured_lidar": true,
-        "prepared_render_points": true,
-        "interpolated_samples": 3911
-      },
+      "camera_trajectory_sha256": "86d870525fd0259a38dd7c2a9e97be48ffbe36e1fc8ce42eb7baa183db1d0a8a",
       "trajectory_mode": "full_right_lane_change_then_return",
       "lane_change_seconds": [
         0,
@@ -94,22 +92,19 @@
         7,
         11
       ],
-      "lane_change_validation": {
-        "peak_lateral_displacement_m": 3.200000524520874,
-        "final_lateral_displacement_m": 0,
-        "frames_in_adjacent_lane": 46,
-        "time_in_adjacent_lane_s": 4.617671517764821,
-        "trajectory_mode": "full_right_lane_change_then_return"
+      "geometry_checks": {
+        "annotation": true,
+        "measured_lidar": true,
+        "prepared_render_points": true,
+        "interpolated_samples": 4641
       },
-      "pose_display_smoothing": {
-        "method": "cubic smoothing spline",
-        "lambda": 0.1,
-        "sourcePositionMaxDeviationM": 0.7758250876190457,
-        "exactPosesRetained": true
+      "media_sha256": {
+        "source": "042b8995e55ca769f72572ac91d952d016505e1a2ac1391e0edae7e820a2c3ac",
+        "ours": "fcc8248e303ac551d09601ccb87053e31408a902c9b8f45a98cdb7698eb8eccb"
       }
     },
     {
-      "id": "long-nuscenes-city-frontage",
+      "id": "long-nuscenes-city-frontage-native",
       "title": "City frontage lane change",
       "source_scenes": [
         80
@@ -117,14 +112,19 @@
       "source_names": [
         "scene-0098"
       ],
-      "frames": 191,
-      "fps": 9.921613529905802,
-      "duration_s": 19.25090101769096,
-      "distance_m": 207.67348359723297,
+      "frames": 228,
+      "nominal_average_fps": 11.85378590078329,
+      "duration_s": 19.25,
+      "timing": "Variable frame durations from native CAM_FRONT timestamps; no repeated or interpolated image frames",
+      "unique_camera_tokens": 228,
+      "unique_image_hashes": 228,
+      "duplicate_source_frames": 0,
+      "maximum_media_pts_error_s": 0.0,
+      "distance_m": 207.67383589091605,
       "joins": [],
-      "run": "results_infer/nuscenes_extra_long_14b4_20261126/city_frontage",
+      "run": "results_infer/nuscenes_native_long_14b4_20261126/city_frontage",
       "lateral_right_m": -3.2,
-      "camera_trajectory_sha256": "3f59b96c90830acab960d6b9f6b4f7756d3865c1eedf004df5f0d7218bb4ab4e",
+      "camera_trajectory_sha256": "961a366dcad9d978fb275fdb9c025dcaf16c6a7c26eb9e266aa60d61480dc1f8",
       "trajectory_mode": "full_left_lane_change_then_hold",
       "lane_change_seconds": [
         4,
@@ -135,20 +135,15 @@
         "annotation": true,
         "measured_lidar": true,
         "prepared_render_points": true,
-        "interpolated_samples": 1901
-      },
-      "lane_change_validation": {
-        "peak_absolute_lateral_displacement_m": 3.2139909267425537,
-        "final_lateral_displacement_m": -3.1911087036132812,
-        "frames_at_least_three_m_from_source": 88
+        "interpolated_samples": 2271
       },
       "media_sha256": {
-        "source": "4df6c04f14614dca81be7cdf821c6544bbad4caaff5b29c4784d8699d722fd97",
-        "ours": "f31c2df26b2ded6efde6dc57e9b1c5f8dbb5204b8a8705f8d70d675ca1b2f022"
+        "source": "45c6874e9ebf2feaa5ba1a6ba9969c82b6bfc012a5b968f0f0885de2e27b6657",
+        "ours": "235774ee18e2e1ec75fc4dbd7c16671a07a42ba97ccf03a90953e1936746cbfa"
       }
     },
     {
-      "id": "long-nuscenes-civic-avenue",
+      "id": "long-nuscenes-civic-avenue-native",
       "title": "Civic district lane change",
       "source_scenes": [
         729,
@@ -158,20 +153,25 @@
         "scene-0962",
         "scene-0963"
       ],
-      "frames": 396,
-      "fps": 10.000093980054777,
-      "duration_s": 39.59962784248062,
-      "distance_m": 167.78064150885535,
+      "frames": 469,
+      "nominal_average_fps": 11.848101265822784,
+      "duration_s": 39.6,
+      "timing": "Variable frame durations from native CAM_FRONT timestamps; no repeated or interpolated image frames",
+      "unique_camera_tokens": 469,
+      "unique_image_hashes": 469,
+      "duplicate_source_frames": 0,
+      "maximum_media_pts_error_s": 0.0,
+      "distance_m": 167.7816503674798,
       "joins": [
         {
           "from_scene": 729,
           "to_scene": 730,
-          "gap_s": 0.05033302307128906
+          "gap_s": 0.049986
         }
       ],
-      "run": "results_infer/nuscenes_extra_long_14b4_20261126/civic_avenue",
+      "run": "results_infer/nuscenes_native_long_14b4_20261126/civic_avenue",
       "lateral_right_m": 3.2,
-      "camera_trajectory_sha256": "8f2a08011491a6642da861d04dcb8162fe85b6a481abc7d30270ab60463f9941",
+      "camera_trajectory_sha256": "7381b9f8148363a91fcdbe39a254a5df52a0ae35a37903f6b234a87989e2a5b6",
       "trajectory_mode": "full_right_lane_change_then_return",
       "lane_change_seconds": [
         2,
@@ -185,55 +185,50 @@
         "annotation": true,
         "measured_lidar": true,
         "prepared_render_points": true,
-        "interpolated_samples": 3951
-      },
-      "lane_change_validation": {
-        "peak_absolute_lateral_displacement_m": 3.2139477729797363,
-        "final_lateral_displacement_m": 0.0011942393612116575,
-        "frames_at_least_three_m_from_source": 85
+        "interpolated_samples": 4681
       },
       "media_sha256": {
-        "source": "73a7cfcde45598336a157ce0478fd681faf789ee051e065d61056a2f81c8993c",
-        "ours": "06db193a8005b4a07027dc382e7555e501e20c9da5c608e212100110b451720e"
+        "source": "e08a34282525cfcf5a2a0f31c036d3d299637978b0ff04640b05cb7375e583c5",
+        "ours": "af596459d489e7ea799d01c13fa90b906a8cef475ef232d93eef56ca8c52902f"
       }
     },
     {
-      "id": "long-nuscenes-tree-avenue",
-      "title": "Shaded avenue lane change",
+      "id": "long-nuscenes-office-avenue-native",
+      "title": "Office district lane change",
       "source_scenes": [
-        621
+        75
       ],
       "source_names": [
-        "scene-0802"
+        "scene-0093"
       ],
-      "frames": 199,
-      "fps": 10.02527337137874,
-      "duration_s": 19.849832780433424,
-      "distance_m": 224.3479888157409,
+      "frames": 229,
+      "nominal_average_fps": 11.93717277486911,
+      "duration_s": 19.200000000000003,
+      "timing": "Variable frame durations from native CAM_FRONT timestamps; no repeated or interpolated image frames",
+      "unique_camera_tokens": 229,
+      "unique_image_hashes": 229,
+      "duplicate_source_frames": 0,
+      "maximum_media_pts_error_s": 0.0,
+      "distance_m": 164.02230591951002,
       "joins": [],
-      "run": "results_infer/nuscenes_extra_long_14b4_20261126/tree_avenue",
-      "lateral_right_m": 3.2,
-      "camera_trajectory_sha256": "356dbb259b3b988bdc9fb1b1452a1b85df23bd5675e7b5ae61c7b53fb78f3ac4",
-      "trajectory_mode": "full_right_lane_change_then_hold",
+      "run": "results_infer/nuscenes_native_long_14b4_20261126/office_avenue",
+      "lateral_right_m": -3.2,
+      "camera_trajectory_sha256": "85d719bb4ffecd0b9956053b7970f302edf3cf4af1cf7af4729531d5141e18c2",
+      "trajectory_mode": "full_left_lane_change_then_hold",
       "lane_change_seconds": [
-        2,
-        8
+        4,
+        12
       ],
       "return_seconds": null,
       "geometry_checks": {
         "annotation": true,
         "measured_lidar": true,
         "prepared_render_points": true,
-        "interpolated_samples": 1981
-      },
-      "lane_change_validation": {
-        "peak_absolute_lateral_displacement_m": 3.222072124481201,
-        "final_lateral_displacement_m": 3.222072124481201,
-        "frames_at_least_three_m_from_source": 131
+        "interpolated_samples": 2281
       },
       "media_sha256": {
-        "source": "9f17d5a9b76bb5cfef729338b124c55bea3577d723fdbd0a732b469b1a8c202f",
-        "ours": "3ea8da76828c7316a5c34201ebeac98865d197f18d6cf77bfde30caef405f072"
+        "source": "1f1d4325645e3974075b55dc574722f091d8f984d8ad4952ed55f1125faf1649",
+        "ours": "20f0ec56b1eb34f24143feb8558b357b53c00a70f5360f8c8e72b4d73ae69cca"
       }
     }
   ]

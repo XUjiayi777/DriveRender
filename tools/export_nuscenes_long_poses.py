@@ -9,14 +9,17 @@ CASES = {'urban_flyover': 'long-nuscenes-urban-flyover-cut',
          'green_boulevard': 'long-nuscenes-green-boulevard',
          'city_frontage': 'long-nuscenes-city-frontage',
          'civic_avenue': 'long-nuscenes-civic-avenue',
-         'tree_avenue': 'long-nuscenes-tree-avenue'}
+         'office_avenue': 'long-nuscenes-office-avenue'}
 
 
 def export(root, destination):
     routes={}
     for name,example in CASES.items():
+        example += '-native'
         out=root/name
         settings=json.loads((out/'settings.json').read_text())
+        info=json.loads((out/'input/provenance.json').read_text())
+        time=np.asarray(info['timestamps_s'])
         with np.load(out/'cameras.npz') as d:
             source=d['cam_c2w_src_world'].astype(float)
             target=d['cam_c2w_world'].astype(float)
@@ -30,12 +33,12 @@ def export(root, destination):
         def samples(poses):
             return np.round(np.concatenate([(poses[:,:3,3]-origin)@basis.T,
                 poses[:,:3,2]@basis.T],axis=1),5).tolist()
-        routes[example]=dict(seconds=len(source)/settings['fps'],fps=settings['fps'],
+        routes[example]=dict(seconds=info['duration_s'],fps=settings['fps'],timestamps=time.tolist(),
             length=round(float(np.linalg.norm(np.diff(source[:,:3,3],axis=0),axis=1).sum()),3),
             poses=dict(source=samples(source),ours=samples(target)))
-        if name != 'urban_flyover':
+        if True:
             # Retain exact input poses; smooth only the displayed source frustum.
-            display=source.copy();time=np.arange(len(source))/settings['fps']
+            display=source.copy()
             for axis in range(3):
                 display[:,axis,3]=make_smoothing_spline(time,source[:,axis,3],lam=.1)(time)
                 display[:,axis,2]=make_smoothing_spline(time,source[:,axis,2],lam=.1)(time)
@@ -44,7 +47,7 @@ def export(root, destination):
             routes[example]['displaySmoothing']={'method':'cubic smoothing spline','lambda':.1,'sourcePositionMaxDeviationM':float(np.linalg.norm(display[:,:3,3]-source[:,:3,3],axis=1).max()),'exactPosesRetained':True}
             routes[example]['smoothInterpolation']=True
     destination.write_text('// Generated from the metric cameras used for the nuScenes long-horizon renders.\n'
-        '// Samples: [x, y, z, forwardX, forwardY, forwardZ]; each route stores its actual FPS.\n'
+        '// Samples: [x, y, z, forwardX, forwardY, forwardZ]; each route stores actual per-frame sensor timestamps.\n'
         'window.nuscenesLongDrivingPoses = '+json.dumps(routes,separators=(',',':'))+';\n')
 
 
