@@ -1,0 +1,12 @@
+{
+  "dataset": "Waymo validation",
+  "section": "viewpoints",
+  "original_examples_provenance": "Original supplemental video rows 1–3, matched to edit_driverender_three_cases.py and verified against the source videos.",
+  "examples": [
+    {"id": "view-1", "scene": "152", "title": "Palm-lined boulevard"},
+    {"id": "view-2", "scene": "117", "title": "Hillside boulevard"},
+    {"id": "view-3", "scene": "051", "title": "Urban intersection"},
+    {"id": "view-waymo022-smooth", "scene": "022", "title": "Downtown tram corridor", "inference": "Full scene, 198 frames at 10 fps, 14B DMD 4 steps; smoothed camera translation and orientation", "run": "results_infer/waymo022_smooth_fullscene_14b4_20261126/022"},
+    {"id": "view-waymo050", "scene": "050", "title": "Palm-lined suburban road"}
+  ]
+}

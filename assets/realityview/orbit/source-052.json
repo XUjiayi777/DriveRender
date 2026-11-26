@@ -1,0 +1,74 @@
+{
+  "scene": "052",
+  "fps": 10,
+  "frames": 190,
+  "source_frame_start": 0,
+  "condition_metadata": "results_infer/realityview_two_orbits_cfg1_20261126/scene_052/conditions/052/metadata.jsonl",
+  "gt": "/mnt/public-data-a1/shared/public/data-gen/data/vista4d_driving/waymo_processed/validation/052/images",
+  "gt_video": "waymo052-gt-all.mp4",
+  "gt_cameras": [
+    {
+      "id": 1,
+      "label": "Front left"
+    },
+    {
+      "id": 0,
+      "label": "Front"
+    },
+    {
+      "id": 2,
+      "label": "Front right"
+    },
+    {
+      "id": 3,
+      "label": "Side left"
+    },
+    {
+      "id": 4,
+      "label": "Side right"
+    }
+  ],
+  "camera_path": {
+    "camera_radius_m": 10.0,
+    "camera_height_m": 7.0,
+    "camera_path": "high_right_high",
+    "camera_low_height_m": 4.0,
+    "camera_mid_azimuth_deg": 270.0,
+    "camera_azimuth_start_deg": 180.0,
+    "camera_azimuth_end_deg": 180.0,
+    "camera_pitch_down_deg": null,
+    "camera_interpolation": "quintic smoothstep, always looking at ego-local (0,0,0.8)"
+  },
+  "models": {
+    "waymo052-14b4": {
+      "generated": "results_infer/realityview_two_orbits_cfg1_20261126/scene_052/14b_m4/generated.mp4",
+      "checkpoint": "logs_distillation/14b/s3_dmd_14b_480p_1k_warmup100/checkpoints/step-400.safetensors",
+      "steps": 4,
+      "prompt": "Photorealistic aerial chase footage of one dark sedan on a broad suburban asphalt road. An airborne camera looks down at the sedan from seven meters above the road, descends to four meters at the right side, and rises back to seven meters, stays ten meters away, and arcs smoothly from directly behind to the right side and back behind. The dark sedan is fully contained inside the frame with visible road around every side of it. Between the viewer and the sedan there is only open dark gray road. The bottom quarter of every image shows textured asphalt, road cracks, soft road shadows and lane lines. This asphalt continues seamlessly through the left corner, the center and the right corner of the bottom image boundary. It is an open, unobstructed bird's-eye view of the road and the sedan. Soft evening light, pale blue sky, roadside trees, suburban houses, curved lane markings and sidewalks.",
+      "negative_prompt": "",
+      "cfg_scale": 1,
+      "seed": 0,
+      "bytes": 8414960
+    },
+    "waymo052-14b1": {
+      "generated": "results_infer/realityview_two_orbits_cfg1_20261126/scene_052/14b_m1/generated.mp4",
+      "checkpoint": "logs_distillation/14b/s3_m1_dmd_14b_480p_1k_warmup100/checkpoints/step-400.safetensors",
+      "steps": 1,
+      "prompt": "Photorealistic aerial chase footage of one dark sedan on a broad suburban asphalt road. An airborne camera looks down at the sedan from seven meters above the road, descends to four meters at the right side, and rises back to seven meters, stays ten meters away, and arcs smoothly from directly behind to the right side and back behind. The dark sedan is fully contained inside the frame with visible road around every side of it. Between the viewer and the sedan there is only open dark gray road. The bottom quarter of every image shows textured asphalt, road cracks, soft road shadows and lane lines. This asphalt continues seamlessly through the left corner, the center and the right corner of the bottom image boundary. It is an open, unobstructed bird's-eye view of the road and the sedan. Soft evening light, pale blue sky, roadside trees, suburban houses, curved lane markings and sidewalks.",
+      "negative_prompt": "",
+      "cfg_scale": 1,
+      "seed": 0,
+      "bytes": 8994755
+    },
+    "waymo052-13b4": {
+      "generated": "results_infer/realityview_two_orbits_cfg1_20261126/scene_052/13b_m4/generated.mp4",
+      "checkpoint": "logs_distillation/1.3b/s3_dmd_2k/checkpoints/step-2000.safetensors",
+      "steps": 4,
+      "prompt": "Photorealistic aerial chase footage of one dark sedan on a broad suburban asphalt road. An airborne camera looks down at the sedan from seven meters above the road, descends to four meters at the right side, and rises back to seven meters, stays ten meters away, and arcs smoothly from directly behind to the right side and back behind. The dark sedan is fully contained inside the frame with visible road around every side of it. Between the viewer and the sedan there is only open dark gray road. The bottom quarter of every image shows textured asphalt, road cracks, soft road shadows and lane lines. This asphalt continues seamlessly through the left corner, the center and the right corner of the bottom image boundary. It is an open, unobstructed bird's-eye view of the road and the sedan. Soft evening light, pale blue sky, roadside trees, suburban houses, curved lane markings and sidewalks.",
+      "negative_prompt": "",
+      "cfg_scale": 1,
+      "seed": 0,
+      "bytes": 9462047
+    }
+  }
+}

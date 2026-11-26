@@ -8,11 +8,17 @@
   <link rel="icon" href="assets/favicon.png?v=e366e0a75c70" type="image/png" sizes="64x64">
   <link rel="stylesheet" href="assets/style.css?v=cded08379e70">
   <link rel="stylesheet" href="assets/realityview.css?v=b45a32d4f953">
+  <!-- CARLA point cloud and warp temporarily disabled.
   <script src="assets/realityview.js?v=db293c5259ea" defer></script>
+  -->
+  <link rel="stylesheet" href="assets/orbitview.css?v=00bc92763500">
+  <script src="assets/orbitview.js?v=5219e2276b86" defer></script>
   <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="assets/driving-demos.css?v=f90511f251be">
-  <script src="assets/driving-trajectory.js?v=9cf9966840f2" defer></script>
-  <script src="assets/driving-demos.js?v=129b7a967840" defer></script>
+  <script src="assets/driving-waymo-poses.js?v=smooth022-fullscene" defer></script>
+  <script src="assets/driving-nuscenes-long-poses.js?v=nuscenes-five-scenes" defer></script>
+  <script src="assets/driving-trajectory.js?v=nuscenes-five-scenes" defer></script>
+  <script src="assets/driving-demos.js?v=lanehold-stop-end" defer></script>
   <script src="assets/app.js?v=ac51b0b9dc01" defer></script>
 </head>
 <body>
@@ -71,8 +77,7 @@
       </div>
       <div class="hero-actions">
         <a class="pill pill-primary" href="#demo">Demo <span aria-hidden="true">↓</span></a>
-        <button class="pill pill-secondary" type="button" disabled>Code</button>
-        <button class="pill pill-secondary" type="button" disabled>Checkpoints</button>
+        <button class="pill pill-secondary" type="button" disabled>Code (Coming soon)</button>
         <button class="pill pill-secondary" type="button" disabled>arXiv</button>
         <a class="pill pill-reality" href="#realityview">RealityView <svg class="rv-flame" aria-hidden="true" viewBox="0 0 24 28">
           <path fill="#f45119" stroke="#fff" stroke-width="1.3" stroke-linejoin="round" d="M13.8 1c1.6 7.2-4.2 8.4-3.5 13.1-1.9-.9-2.8-2.9-2.7-5.2C4.4 11.8 2 15.2 2 19c0 4.9 4.3 8 9.9 8 6 0 10.1-3.8 10.1-9.4 0-3.6-1.9-7.5-4-10 .2 3-.6 4.7-1.7 5.6C17 8.5 16.5 4.1 13.8 1Z"/>
@@ -86,6 +91,112 @@
 <section class="rv-section" id="realityview" aria-labelledby="rv-title">
   <div class="rv-wrap">
     <h2 id="rv-title" class="headline case-heading">RealityView</h2>
+    <!-- RealityView mode selector temporarily disabled with CARLA.
+    <div class="rv-view-selector" role="group" aria-label="RealityView examples">
+      <button id="rv-mode-waymo" type="button" data-reality-mode="waymo" aria-pressed="true" aria-controls="rv-orbit">Real-world orbit</button>
+      <button id="rv-mode-carla" type="button" data-reality-mode="carla" aria-pressed="false" aria-controls="rv-simulation">Point cloud &amp; warp <span>CARLA</span></button>
+    </div>
+    -->
+    <div class="rv-orbit" id="rv-orbit" aria-labelledby="rv-orbit-title">
+      <div class="rv-orbit-head">
+        <div>
+          <h3 id="rv-orbit-title">Novel views around the ego vehicle</h3>
+          <p class="rv-orbit-intro">Choose a drive and orbit, then compare model sizes and sampling steps along the same camera path, alongside synchronized observed views.</p>
+        </div>
+        <div class="rv-orbit-cases" role="group" aria-label="Select generation model">
+          <button type="button" data-orbit-model="14b4" aria-pressed="true">14B <span>4 steps</span></button>
+          <button type="button" data-orbit-model="14b1" aria-pressed="false">14B <span>1 step</span></button>
+          <button type="button" data-orbit-model="13b4" aria-pressed="false">1.3B <span>4 steps</span></button>
+          <button type="button" data-orbit-model="13b2" aria-pressed="false">1.3B <span>2 steps</span></button>
+        </div>
+      </div>
+      <div class="rv-orbit-cases rv-orbit-scenes" role="group" aria-label="Select driving scenery">
+        <button type="button" data-orbit-scene="152" aria-pressed="true">Tree-lined avenue <span>Leafy trees and a broad suburban road</span></button>
+        <button type="button" data-orbit-scene="001" aria-pressed="false">Sunlit residential street <span>Tiled-roof homes and palm trees</span></button>
+        <button type="button" data-orbit-scene="183" aria-pressed="false">Sunny boulevard <span>Wide lanes, palm trees and daytime traffic</span></button>
+      </div>
+      <div class="rv-orbit-stage">
+        <figure class="rv-orbit-generated">
+          <figcaption><strong>RealityView</strong></figcaption>
+          <video id="rv-orbit-generated" muted playsinline loop preload="metadata" poster="assets/realityview/orbit/waymo152-14b4.webp" aria-label="Generated Waymo 152 orbit from the 14B four-step model"></video>
+        </figure>
+        <figure class="rv-orbit-gt">
+          <figcaption><strong>Onboard Camera Views</strong></figcaption>
+          <video id="rv-orbit-gt" muted playsinline loop preload="metadata" poster="assets/realityview/orbit/waymo152-gt-all.webp" hidden aria-hidden="true"></video>
+          <div class="rv-camera-rig" role="group" aria-label="Five synchronized camera views around the vehicle, with the front of the vehicle pointing up">
+            <div class="rv-camera-tile rv-camera-front-left">
+              <canvas width="416" height="196" data-gt-camera="1" role="img" aria-label="Front left camera"></canvas>
+              <span>Front left</span>
+            </div>
+            <div class="rv-camera-tile rv-camera-front">
+              <canvas width="416" height="196" data-gt-camera="0" role="img" aria-label="Front camera"></canvas>
+              <span>Front</span>
+            </div>
+            <div class="rv-camera-tile rv-camera-front-right">
+              <canvas width="416" height="196" data-gt-camera="2" role="img" aria-label="Front right camera"></canvas>
+              <span>Front right</span>
+            </div>
+            <div class="rv-camera-tile rv-camera-side-left">
+              <canvas width="416" height="196" data-gt-camera="3" role="img" aria-label="Side left camera"></canvas>
+              <span>Side left</span>
+            </div>
+            <svg class="rv-ego-car" viewBox="0 0 200 240" role="img" aria-label="Top view of the black sedan with five cameras facing front left, front, front right, left and right">
+              <defs>
+                <linearGradient id="rv-car-body" x1="0" x2="1">
+                  <stop stop-color="#141719"/><stop offset=".22" stop-color="#353b40"/>
+                  <stop offset=".5" stop-color="#20262b"/><stop offset=".78" stop-color="#30363b"/>
+                  <stop offset="1" stop-color="#0b0e10"/>
+                </linearGradient>
+                <linearGradient id="rv-car-glass" x1="0" y1="0" x2="1" y2="1">
+                  <stop stop-color="#52636b"/><stop offset="1" stop-color="#182329"/>
+                </linearGradient>
+              </defs>
+              <g fill="#df8c67" fill-opacity=".12" stroke="#cb7048" stroke-opacity=".5" stroke-width="1.2">
+                <path d="M100 51 82 7H118Z"/>
+                <path d="M78 66 24 39 50 14Z"/>
+                <path d="M122 66 150 14 176 39Z"/>
+                <path d="M67 107 7 87V127Z"/>
+                <path d="M133 107 193 87V127Z"/>
+              </g>
+              <ellipse cx="101" cy="140" rx="44" ry="86" fill="#192c3b" opacity=".09"/>
+              <g fill="#101315">
+                <rect x="60" y="76" width="10" height="31" rx="4"/>
+                <rect x="130" y="76" width="10" height="31" rx="4"/>
+                <rect x="60" y="163" width="10" height="31" rx="4"/>
+                <rect x="130" y="163" width="10" height="31" rx="4"/>
+              </g>
+              <path d="M67 78Q68 48 82 45Q100 39 118 45Q132 48 133 78L134 181Q134 207 122 214Q100 224 78 214Q66 207 66 181Z" fill="url(#rv-car-body)" stroke="#535b60" stroke-width="1.5"/>
+              <path d="M76 88Q100 78 124 88L120 116H80Z" fill="url(#rv-car-glass)" stroke="#69777e"/>
+              <path d="M80 169H120L125 193Q100 201 75 193Z" fill="url(#rv-car-glass)"/>
+              <path d="M75 104 77 167 71 179 71 120Z M125 104 129 120 129 179 123 167Z" fill="#1e2d34"/>
+              <rect x="81" y="119" width="38" height="47" rx="9" fill="#20262a" stroke="#434b50"/>
+              <path d="M77 62Q100 54 123 62M77 72Q100 65 123 72M78 205Q100 211 122 205" fill="none" stroke="#4d565c" stroke-width="1.2"/>
+              <path d="M70 64 81 58 81 67 71 72 M119 58 130 64 129 72 119 67" fill="#fff9db" stroke="#c9c4aa"/>
+              <path d="M70 199 80 204M120 204 130 199" stroke="#b65347" stroke-width="4" stroke-linecap="round"/>
+              <path d="M66 109 56 115V121H66M134 109 144 115V121H134" fill="#20272c" stroke="#535b60"/>
+              <g fill="#c45b32" stroke="#fff" stroke-width="2">
+                <circle cx="100" cy="51" r="4.5"/><circle cx="78" cy="66" r="4.5"/>
+                <circle cx="122" cy="66" r="4.5"/><circle cx="67" cy="107" r="4.5"/>
+                <circle cx="133" cy="107" r="4.5"/>
+              </g>
+            </svg>
+            <div class="rv-camera-tile rv-camera-side-right">
+              <canvas width="416" height="196" data-gt-camera="4" role="img" aria-label="Side right camera"></canvas>
+              <span>Side right</span>
+            </div>
+          </div>
+        </figure>
+      </div>
+      <div class="rv-orbit-controls">
+        <button type="button" id="rv-orbit-play" aria-label="Play generated video and observed views">Play</button>
+        <input type="range" id="rv-orbit-time" min="0" max="19" step="0.1" value="0" aria-label="Seek generated video and observed views">
+        <output id="rv-orbit-clock" for="rv-orbit-time">0:00 / 0:19</output>
+      </div>
+      <p class="rv-orbit-status" role="status" hidden></p>
+      <button type="button" id="rv-orbit-retry" class="rv-orbit-retry" hidden>Retry video</button>
+    </div>
+    <!-- CARLA point cloud and warp temporarily disabled.
+    <div id="rv-simulation" aria-labelledby="rv-mode-carla" hidden>
     <p class="case-caption">The orbiting view shows the vehicle and the chase camera within the scene point cloud. Drag the divider to compare the chase camera’s RGB image with the points projected into that same view.</p>
     <div class="rv-stage">
       <figure class="rv-cloud">
@@ -106,17 +217,14 @@
             <button class="play" id="rv-play" type="button" aria-label="Play" title="Play">
               <svg aria-hidden="true" viewBox="0 0 16 16"><path class="rv-play-icon" d="m5 2 9 6-9 6z"/><path class="rv-pause-icon" d="M4 2h3v12H4zm5 0h3v12H9z"/></svg>
             </button>
-            <div class="rv-model-selector" role="radiogroup" aria-label="Model size" aria-describedby="rv-model-note" title="Model-specific results are not available yet.">
-              <label><input class="sr-only" type="radio" name="rv-model-size" value="14B" checked><span>14B</span></label>
-              <label><input class="sr-only" type="radio" name="rv-model-size" value="1.3B"><span>1.3B</span></label>
-              <span class="sr-only" id="rv-model-note">Model-specific results are not available yet. Both sizes show the same preview.</span>
-            </div>
           </div>
           <p class="rv-status" role="status" hidden></p>
         </div>
       </figure>
     </div>
     <div class="rv-cities" role="group" aria-label="City examples"></div>
+    </div>
+    -->
   </div>
 </section>
 
@@ -133,7 +241,7 @@
         <figure class="driving-panel panel-pose">
           <figcaption>Camera pose <span class="pose-key"><span>Source</span><span>Ours</span></span></figcaption>
           <div class="pose-viewport">
-            <canvas role="img" title="Camera paths reconstructed from the supplemental video" aria-label="Reconstructed camera trajectories following the DriveRender camera"></canvas>
+            <canvas role="img" title="Source and generated camera trajectories" aria-label="Camera positions and viewing directions following the DriveRender camera"></canvas>
             <div class="pose-controls" role="group" aria-label="Large Viewpoint Changes playback">
               <button type="button" class="play demo-play" aria-label="Play" title="Play">
                 <svg viewBox="0 0 16 16" aria-hidden="true"><path class="start" d="M4 2v12l10-6z"/><path class="stop" d="M3 2h4v12H3zm6 0h4v12H9z"/></svg>
@@ -161,15 +269,21 @@
           <span class="thumb-img"><img src="assets/driving-demos/view-3.jpg" alt="" loading="lazy"></span>
           <span class="thumb-title">Urban intersection</span>
         </button>
-        <span class="thumb-img rv-unavailable">unavailable</span>
-        <span class="thumb-img rv-unavailable">unavailable</span>
+        <button type="button" class="thumb" data-example="view-waymo022-smooth" aria-pressed="false">
+          <span class="thumb-img"><img src="assets/driving-demos/view-waymo022-smooth.jpg" alt="" loading="lazy"></span>
+          <span class="thumb-title">Downtown tram corridor</span>
+        </button>
+        <button type="button" class="thumb" data-example="view-waymo050" aria-pressed="false">
+          <span class="thumb-img"><img src="assets/driving-demos/view-waymo050.jpg" alt="" loading="lazy"></span>
+          <span class="thumb-title">Palm-lined suburban road</span>
+        </button>
       </div>
     </div>
   </section>
   <section class="rv-section driving-section" id="long-horizon" aria-labelledby="long-horizon-title">
     <div class="rv-wrap">
       <h2 class="headline case-heading" id="long-horizon-title">Long Horizon Video Generation</h2>
-      <p class="case-caption">DriveRender generates the drive one segment at a time. Compare its output on the left with the source-camera recording on the right, and watch whether road markings and roadside details stay consistent over time.</p>
+      <p class="case-caption">Explore five continuous nuScenes drives with smooth, full-lane changes. Compare DriveRender with the source-camera recording and follow the synchronized camera paths.</p>
       <div class="driving-stage">
         <figure class="driving-panel panel-ours">
           <figcaption>DriveRender</figcaption>
@@ -178,7 +292,7 @@
         <figure class="driving-panel panel-pose">
           <figcaption>Camera pose <span class="pose-key"><span>Source</span><span>Ours</span></span></figcaption>
           <div class="pose-viewport">
-            <canvas data-overview-intro role="img" title="Camera paths reconstructed from the supplemental video" aria-label="Overhead view of both complete camera paths, zooming in to follow the source and DriveRender cameras"></canvas>
+            <canvas data-overview-intro role="img" title="Camera paths from full-scene inference; source paths are smoothed for display" aria-label="Overhead view of both complete camera paths, zooming in to follow the source and DriveRender cameras"></canvas>
             <div class="pose-controls" role="group" aria-label="Long Horizon Video Generation playback">
               <button type="button" class="play demo-play" aria-label="Play" title="Play">
                 <svg viewBox="0 0 16 16" aria-hidden="true"><path class="start" d="M4 2v12l10-6z"/><path class="stop" d="M3 2h4v12H3zm6 0h4v12H9z"/></svg>
@@ -188,23 +302,32 @@
           </div>
         </figure>
         <figure class="driving-panel panel-source">
-          <figcaption>Ground truth</figcaption>
-          <video data-track="source" aria-label="Ground truth" muted playsinline preload="none"></video>
+          <figcaption>Source view</figcaption>
+          <video data-track="source" aria-label="Source view" muted playsinline preload="none"></video>
         </figure>
       </div>
       <p class="demo-error" role="status" hidden></p>
       <div class="rv-cities driving-examples" role="group" aria-label="Choose a Long Horizon Video Generation example">
-        <button type="button" class="thumb" data-example="long-1" aria-pressed="true">
-          <span class="thumb-img"><img src="assets/driving-demos/long-1.jpg" alt="" loading="lazy"></span>
-          <span class="thumb-title">Wooded road</span>
+        <button type="button" class="thumb" data-example="long-nuscenes-urban-flyover-cut" data-stop-at-end aria-pressed="true">
+          <span class="thumb-img"><img src="assets/driving-demos/long-nuscenes-urban-flyover-cut.jpg" alt="" loading="lazy"></span>
+          <span class="thumb-title">City avenue lane change</span>
         </button>
-        <button type="button" class="thumb" data-example="long-2" aria-pressed="false">
-          <span class="thumb-img"><img src="assets/driving-demos/long-2.jpg" alt="" loading="lazy"></span>
-          <span class="thumb-title">Tree-lined avenue</span>
+        <button type="button" class="thumb" data-example="long-nuscenes-green-boulevard" aria-pressed="false">
+          <span class="thumb-img"><img src="assets/driving-demos/long-nuscenes-green-boulevard.jpg" alt="" loading="lazy"></span>
+          <span class="thumb-title">Boulevard lane change</span>
         </button>
-        <span class="thumb-img rv-unavailable">unavailable</span>
-        <span class="thumb-img rv-unavailable">unavailable</span>
-        <span class="thumb-img rv-unavailable">unavailable</span>
+        <button type="button" class="thumb" data-example="long-nuscenes-city-frontage" aria-pressed="false">
+          <span class="thumb-img"><img src="assets/driving-demos/long-nuscenes-city-frontage.jpg" alt="" loading="lazy"></span>
+          <span class="thumb-title">City frontage lane change</span>
+        </button>
+        <button type="button" class="thumb" data-example="long-nuscenes-civic-avenue" aria-pressed="false">
+          <span class="thumb-img"><img src="assets/driving-demos/long-nuscenes-civic-avenue.jpg" alt="" loading="lazy"></span>
+          <span class="thumb-title">Civic district lane change</span>
+        </button>
+        <button type="button" class="thumb" data-example="long-nuscenes-tree-avenue" aria-pressed="false">
+          <span class="thumb-img"><img src="assets/driving-demos/long-nuscenes-tree-avenue.jpg" alt="" loading="lazy"></span>
+          <span class="thumb-title">Shaded avenue lane change</span>
+        </button>
       </div>
     </div>
   </section>
@@ -222,13 +345,12 @@
     <h2 class="headline" id="efficiency-title">Rendering Quality and Speed</h2>
     <div class="efficiency-layout">
       <figure>
-        <img src="assets/rendering-efficiency.svg?v=270457f610fc" width="500" height="375" loading="lazy" alt="Inference time versus Fréchet Video Distance for four baselines and two DriveRender models at one, two and four denoising steps. Both DriveRender models reach lower FVD with more steps.">
-        <figcaption>121 frames (12 seconds) from the Waymo Open Dataset on one NVIDIA H20 GPU. Inference time excludes VAE encoding and decoding.</figcaption>
+        <img src="assets/rendering-efficiency.svg?v=cd2eb170ebc5" width="500" height="375" loading="lazy" alt="Inference time versus Fréchet Video Distance for four baselines and two DriveRender models at one, two and four denoising steps. Both DriveRender models reach lower FVD with more steps.">
       </figure>
       <div class="efficiency-copy">
         <p>DriveRender uses projected point clouds to guide scene geometry and reference frames to preserve appearance. With this guidance, progressive distillation reduces rendering to one, two or four denoising steps per generation window.</p>
         <p>Points farther left render faster. Lower Fréchet Video Distance (FVD) indicates a closer match to the distribution of real videos.</p>
-        <p>With two steps, the 1.3-billion-parameter model renders the sequence in <strong>25 seconds</strong> at an FVD of 159.86. With four steps, the 14-billion-parameter model reaches the lowest FVD shown, <strong>135.89</strong>, in 269.94 seconds.</p>
+        <p>Increasing denoising steps consistently lowers FVD for both models, trading longer inference time for better video quality. The 1.3B model favors faster rendering, while the 14B model delivers better video quality.</p>
       </div>
     </div>
   </div>
@@ -258,7 +380,6 @@
 <footer class="footer">
   <div class="wrap footer-inner">
     <p><strong>DriveRender</strong> · Geometry-Grounded Few-Step Generative Rendering for Driving Scenes</p>
-    <p class="footer-links"><a href="#viewpoints">Driving demos</a></p>
   </div>
 </footer>
 <noscript><p class="noscript">Enable JavaScript to play the synchronized driving examples.</p></noscript>

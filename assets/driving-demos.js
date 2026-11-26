@@ -153,6 +153,13 @@
     });
     ours.addEventListener('seeked', paint);
     ours.addEventListener('ended', () => {
+      if (choices.find(choice => choice.dataset.example === example).hasAttribute('data-stop-at-end')) {
+        wantsPlay = false;
+        pause();
+        source.currentTime = ours.duration;
+        paint();
+        return;
+      }
       if (!wantsPlay || scrubbing) return;
       pause();
       seekPair(0);

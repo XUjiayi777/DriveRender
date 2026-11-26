@@ -1,0 +1,68 @@
+{
+  "scene": "122",
+  "fps": 10,
+  "frames": 190,
+  "source_frame_start": 0,
+  "condition_metadata": "results_infer/realityview_night_prompt_refined_20261126/scene_122/conditions/122/metadata.jsonl",
+  "gt": "/mnt/public-data-a1/shared/public/data-gen/data/vista4d_driving/waymo_processed/validation/122/images",
+  "gt_video": "waymo122-gt-all.mp4",
+  "gt_cameras": [
+    {
+      "id": 1,
+      "label": "Front left"
+    },
+    {
+      "id": 0,
+      "label": "Front"
+    },
+    {
+      "id": 2,
+      "label": "Front right"
+    },
+    {
+      "id": 3,
+      "label": "Side left"
+    },
+    {
+      "id": 4,
+      "label": "Side right"
+    }
+  ],
+  "camera_path": {
+    "camera_radius_m": 10.0,
+    "camera_height_m": 7.0,
+    "camera_path": "high_right_high",
+    "camera_low_height_m": 4.0,
+    "camera_mid_azimuth_deg": 270.0,
+    "camera_azimuth_start_deg": 180.0,
+    "camera_azimuth_end_deg": 180.0,
+    "camera_pitch_down_deg": null,
+    "camera_interpolation": "quintic smoothstep, always looking at ego-local (0,0,0.8)"
+  },
+  "models": {
+    "waymo122-14b4": {
+      "generated": "results_infer/realityview_night_prompt_refined_20261126/scene_122/14b_m4/generated.mp4",
+      "checkpoint": "logs_distillation/14b/s3_dmd_14b_480p_1k_warmup100/checkpoints/step-400.safetensors",
+      "steps": 4,
+      "prompt": "Photorealistic aerial chase footage of one dark sedan on a wide multi-lane asphalt avenue at night. An airborne camera looks down at the sedan from seven meters above the road, stays ten meters away, descends to four meters while arcing to the right side, and rises back to seven meters behind the sedan. The dark sedan is fully contained inside the frame with visible road around every side of it. Between the viewer and the sedan there is only open dark gray road. The bottom quarter of every image shows visible textured asphalt, road cracks, soft shadows from streetlights and continuous lane lines. This asphalt continues seamlessly through the left corner, the center and the right corner of the bottom image boundary. It is an open, unobstructed bird's-eye view of the road and the sedan. A dark night sky, low roadside buildings, sidewalks and a broad avenue illuminated by rows of streetlights, warm headlights, red taillights and distant traffic signals. The continuous foreground asphalt has the same realistic nighttime exposure and streetlight illumination as the observed road. Distant sky remains dark, with natural low-light colors.",
+      "negative_prompt": "",
+      "cfg_scale": 1,
+      "seed": 0,
+      "bytes": 9690946
+    },
+    "waymo122-13b4": {
+      "generated": "results_infer/realityview_night_prompt_refined_20261126/scene_122/13b_m4/generated.mp4",
+      "checkpoint": "logs_distillation/1.3b/s3_dmd_2k/checkpoints/step-2000.safetensors",
+      "steps": 4,
+      "prompt": "Photorealistic aerial chase footage of one dark sedan on a wide multi-lane asphalt avenue at night. An airborne camera looks down at the sedan from seven meters above the road, stays ten meters away, descends to four meters while arcing to the right side, and rises back to seven meters behind the sedan. The dark sedan is fully contained inside the frame with visible road around every side of it. Between the viewer and the sedan there is only open dark gray road. The bottom quarter of every image shows visible textured asphalt, road cracks, soft shadows from streetlights and continuous lane lines. This asphalt continues seamlessly through the left corner, the center and the right corner of the bottom image boundary. It is an open, unobstructed bird's-eye view of the road and the sedan. A dark night sky, low roadside buildings, sidewalks and a broad avenue illuminated by rows of streetlights, warm headlights, red taillights and distant traffic signals. The continuous foreground asphalt has the same realistic nighttime exposure and streetlight illumination as the observed road. Distant sky remains dark, with natural low-light colors.",
+      "negative_prompt": "",
+      "cfg_scale": 1,
+      "seed": 0,
+      "bytes": 11440461
+    }
+  },
+  "source_time_of_day": "Night",
+  "selection_reason": "Wide multi-lane avenue with streetlights and nighttime traffic, visually distinct from the two daytime scenes.",
+  "prompt_selection": "Retain the selected explicit foreground asphalt, bottom-quarter texture, and left/center/right bottom-boundary continuity descriptions; match streetlight illumination and nighttime exposure.",
+  "prompt_sha256": "2cba25dbf1441b337de80776bc84e94e955b2365db7f560e780fb6829dc109d2"
+}

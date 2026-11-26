@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  // The clean clips show planar trajectory previews and lateral offsets, without
+  // The original clean clips show planar trajectory previews and lateral offsets, without
   // camera matrices. The centerlines below follow the visible blue curves in
   // the previews. Forward distance and elevation use display units.
   const leftOutAndBack = [
@@ -16,19 +16,13 @@
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, .3, 1, 2, 2.7,
     3.1, 3.2, 3.2, 3.2, 3.2, 3.2, 3.2,
   ];
-  // Values read from the long-horizon clean preview at one-second intervals.
-  // The final video overlays half these values on the same trajectory graphic.
-  const longOffset = [
-    0, 0, 0, 0, .1, .6, 1.6, 2.8, 3.7, 4, 4, 4, 4, 4, 4, 4, 3.9, 3.4,
-    2.4, 1.2, .3, 0, 0, 0, 0, 0, 0, 0, 0,
-  ];
   const straight = [0, 0];
   const cases = {
     'view-1': { seconds: 21, sampleSeconds: .75, length: 65, center: straight, offset: leftOutAndBack, lateralScale: -1 },
     'view-2': { seconds: 21, sampleSeconds: .75, length: 61, center: [0, .5, 1.8, 3.9, 6.4, 7.9, 8.5, 8.8], offset: leftTwice, lateralScale: -1 },
     'view-3': { seconds: 21, sampleSeconds: .75, length: 63, center: straight, offset: rightAtEnd, lateralScale: 1 },
-    'long-1': { seconds: 27.5, sampleSeconds: 1, length: 77, center: [0, .2, -1.2, -2.4, -1.6, .7, 2.2, 2.8, 1.2], offset: longOffset, lateralScale: -.8 },
-    'long-2': { seconds: 27.5, sampleSeconds: 1, length: 82, center: straight, offset: longOffset, lateralScale: -.8 },
+    ...window.waymoDrivingPoses,
+    ...window.nuscenesLongDrivingPoses,
   };
   const sourceColor = '#2885b0';
   const renderColor = '#b57d20';
@@ -44,8 +38,30 @@
   const scale = (a, k) => point(a.x * k, a.y * k, a.z * k);
   const dot = (a, b) => a.x * b.x + a.y * b.y + a.z * b.z;
   const cross = (a, b) => point(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
-  const normalize = (a) => scale(a, 1 / Math.hypot(a.x, a.y, a.z));
+  const normalize = (a) => scale(a, 1 / (Math.hypot(a.x, a.y, a.z) || 1));
   const normal = (direction) => point(direction.z, 0, -direction.x);
+
+  function poseVector(route, track, progress, component = 0) {
+    const samples = route.displayPoses?.[track] || route.poses[track];
+    // The last camera pose holds for the final video frame's full duration.
+    const position = clamp(progress * route.seconds * route.fps, 0, samples.length - 1);
+    const index = Math.min(Math.floor(position), samples.length - 2);
+    const fraction = position - index;
+    const a = samples[index], b = samples[index + 1];
+    if (route.smoothInterpolation) {
+      const before = samples[Math.max(0, index - 1)];
+      const after = samples[Math.min(samples.length - 1, index + 2)];
+      const u = fraction;
+      return point(...[0, 1, 2].map(axis => {
+        const j = component + axis;
+        const m0 = index === 0 ? b[j] - a[j] : (b[j] - before[j]) / 2;
+        const m1 = index + 2 >= samples.length ? b[j] - a[j] : (after[j] - a[j]) / 2;
+        return (2*u*u*u-3*u*u+1)*a[j] + (u*u*u-2*u*u+u)*m0
+          + (-2*u*u*u+3*u*u)*b[j] + (u*u*u-u*u)*m1;
+      }));
+    }
+    return point(...[0, 1, 2].map(axis => mix(a[component + axis], b[component + axis], fraction)));
+  }
 
   function sampleOffset(route, progress) {
     const samples = route.offset;
@@ -368,11 +384,14 @@
     const duration = Number.isFinite(durationSeconds) && durationSeconds > 0 ? durationSeconds : route.seconds;
     const time = clamp(Number.isFinite(timeSeconds) ? timeSeconds : 0, 0, duration);
     const progress = time / duration;
-    const sourcePath = (p) => centerline(route, p);
-    const renderPath = (p) => add(sourcePath(p), scale(normal(heading(sourcePath, p)), sampleOffset(route, p)));
+    const sourcePath = (p) => route.poses ? poseVector(route, 'source', p) : centerline(route, p);
+    const renderPath = (p) => route.poses ? poseVector(route, 'ours', p)
+      : add(sourcePath(p), scale(normal(heading(sourcePath, p)), sampleOffset(route, p)));
+    const sourceDirection = (p) => route.poses ? normalize(poseVector(route, 'source', p, 3)) : heading(sourcePath, p);
+    const renderDirection = (p) => route.poses ? normalize(poseVector(route, 'ours', p, 3)) : heading(renderPath, p);
     const source = sourcePath(progress);
     const rendered = renderPath(progress);
-    const look = heading(renderPath, progress, .055);
+    const look = route.poses ? renderDirection(progress) : heading(renderPath, progress, .055);
     const transition = canvas.hasAttribute('data-overview-intro') ? clamp((time - 1.2) / 3, 0, 1) : 1;
     const follow = transition * transition * (3 - 2 * transition);
     const bounds = follow < 1 ? getOverviewBounds(route, sourcePath, renderPath) : null;
@@ -397,8 +416,8 @@
       drawTrail(ctx, project, sampleTrail(sourcePath, start, progress), trails.source, true, 2.55);
       drawTrail(ctx, project, sampleTrail(renderPath, start, progress), trails.ours, true, 1.85);
     }
-    const sourceOrigin = drawCamera(ctx, project, source, heading(sourcePath, progress), sourceColor, size * 1.18, .98);
-    const oursOrigin = drawCamera(ctx, project, rendered, heading(renderPath, progress), renderColor, size, 1);
+    const sourceOrigin = drawCamera(ctx, project, source, sourceDirection(progress), sourceColor, size * 1.18, .98);
+    const oursOrigin = drawCamera(ctx, project, rendered, renderDirection(progress), renderColor, size, 1);
     const layer = getConnectionLayer(canvas);
     if (layer) {
       layer.origins = { source: sourceOrigin, ours: oursOrigin };

@@ -135,9 +135,9 @@ sha256sum assets/driverender-hero.{mp4,webp}
 - 桌面、940 px 断点两侧及窄手机各检查一次。标题作者可读且不遮挡主要演示对象，投影不过边，手机无横向溢出。首屏按钮、锚点定位和移动导航开合应仍按上述约定工作。
 - 开启系统“减少动态效果”并刷新，确认视频静止。恢复普通模式后检查静音内联播放。浏览器网络面板里应能加载带新哈希的海报和 MP4，两组驾驶示例的 RGB、相机轨迹和示例选择可同步工作。
 
-## RealityView 城市示例
+## RealityView
 
-播放键右侧可选择 14B 或 1.3B，默认高亮 14B。两组模型结果尚未提供，当前 RGB 画面来自追车相机。
+RealityView 默认展示 Waymo 152 的真实道路 orbit；顶部按钮可切换到 CARLA 的 RGB 与点云投影预览。
 
 第二节的三个例子来自 `fsd` 工作区的 `carla/preview-site/validation-clips.json`。选用固定的后追相机 6，位于自车后方 9 m、高 5 m，向下俯视 15°。每段取源帧 50–149，按原始 10 fps 播放 10 秒。右卡的上下两半编码在同一视频帧内，分别是同一目标相机的 RGB 和点云重投影，每层 832 × 480。对应源图位于 `carla/dataset/validation/<路段>/cam_6/chase/{frames_src,frames_pc}`。播放器从同一解码帧提取两层，按可拖动的竖直分界线分别显示 RGB 和 warp。下方六个示例框排列成一行，窄屏可横向滚动。前三个城市缩略图可同步切换两张卡片，选中项用边框标出；后三个框显示 `unavailable`。
 
@@ -148,6 +148,19 @@ sha256sum assets/driverender-hero.{mp4,webp}
 | Eixample | ClearNoon | `validation-Eixample-0001-33e0e8dc3e124f07ed45daf8` |
 | Town02 | CloudyNoon | `validation-Town02_Opt-0001-f62709c9c0edd22fff35cc0a` |
 | Town10HD | WetSunset | `validation-Town10HD_Opt-0001-622b4b95a3e6815691c0daa7` |
+
+### Waymo orbit 与多视角 GT
+
+Real-world orbit 固定使用 Waymo 152、源帧 0–189 和同一套 `rear_right_rear` 相机位姿。可在 14B DMD 四步、14B DMD 一步、1.3B DMD 四步之间切换；切换时保留当前时间和播放状态。三组推理均使用相同正向提示词、CFG=1、空负向提示词及 seed=0；提示词描述外部相机跟拍完整的深色轿车、画面底部无遮挡的连续路面。左侧是生成的新视角，右侧将前左、正前、前右、侧左、侧右五路原始相机画面拼在同一个视频中。两路视频均为 10 fps、19 秒，并用同一个播放与进度控制；播放器在播放期间校正时间偏差。
+
+页面资源位于 `assets/realityview/orbit/`，`source.json` 记录模型、输入路径与帧数。源素材在 Vista4Driving 工作区；从 `page` 分支根目录运行以下命令可重新导出：
+
+```sh
+python tools/realityview/export_waymo152_orbit.py \
+  --vista-root /mnt/public-data-a1/user/jiayixu/projects/Vista4Driving \
+  --ffmpeg-bin /mnt/public-data-a1/user/jiayixu/anaconda3/envs/vista4d/bin/ffmpeg
+```
+
 
 ## 驾驶示例
 
