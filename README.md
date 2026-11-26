@@ -14,8 +14,8 @@ python -m http.server 8000 --bind 127.0.0.1
 
 - `assets/driverender-teaser.mp4` 为 1280 × 626、24 fps、10 秒、无音轨的 H.264 MP4，启用 fast-start。`assets/driverender-teaser.webp` 为同一场景的首帧。
 - 动画使用 `Vista4Driving/paper/teaser_tjunction149_gold/scene.npz` 的实测外围点云和 `frustum_surface.glb` 的 RGB 投影面，车模来自 vinish.dev 的 Executive Sedan（CC BY 4.0，修改银色车漆、灯光和摆放），页脚保留署名。源码与导出说明位于 `tools/teaser/`。
-- 桌面 `.hero-head` 占 48%，`.hero-scene` 占右侧 56%。视口宽度 ≤940 px 时上文下图，媒体按原始比例显示。标识随画面缩放。
-- 首屏静音自动循环，左下角可暂停/播放。开启系统“减少动态效果”时默认暂停；离开首屏或切到其他标签页时暂停，返回时遵循用户此前的暂停选择。
+- 桌面恢复原首屏的融合布局：底层为当前场景动画，中间是 `.hero-wrap::after` 的左白右透明渐变和 2.5 px 毛玻璃模糊，最上层为标题、作者和按钮。`.hero-head` 占 48%，`.hero-scene` 占 64%，并保留轻微左移。按当前宽幅场景的车身位置调整蒙版，在页面宽度约 59% 处完全透明。视口宽度 ≤940 px 时上文下图，关闭覆盖渐变，媒体按原始比例显示。标识随画面缩放。
+- 首屏静音自动循环，右上角可暂停/播放。开启系统“减少动态效果”时默认暂停；离开首屏或切到其他标签页时暂停，返回时遵循用户此前的暂停选择。
 - 原 CARLA 视频与生成工具仍保留，下面的采集文档描述此前视频的制作过程。
 
 ## 选例与采集

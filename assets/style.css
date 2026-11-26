@@ -90,14 +90,28 @@ sup { font-size: .62em; line-height: 0; }
 .hero-scene {
   position: absolute;
   inset: 0 clamp(12px, 2vw, 32px) 0 auto;
-  width: 56%;
+  width: 64%;
   display: grid;
   align-items: center;
+}
+.hero-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(2.5px);
+  backdrop-filter: blur(2.5px);
+  -webkit-mask-image: linear-gradient(90deg, #000 34%, rgb(0 0 0 / .84) 40%, rgb(0 0 0 / .3) 49%, transparent 59%);
+  mask-image: linear-gradient(90deg, #000 34%, rgb(0 0 0 / .84) 40%, rgb(0 0 0 / .3) 49%, transparent 59%);
+  background: linear-gradient(90deg,
+    #fff 0%, rgb(255 255 255 / .97) 20%, rgb(255 255 255 / .87) 30%,
+    rgb(255 255 255 / .73) 37%, rgb(255 255 255 / .56) 42%,
+    rgb(255 255 255 / .32) 48%, rgb(255 255 255 / .12) 54%, transparent 59%);
 }
 .hero-teaser { position: relative; width: 100%; margin: 0; }
 .hero-teaser-scene { width: 100%; height: auto; aspect-ratio: 1280 / 626; }
 .hero-motion-toggle {
-  position: absolute; z-index: 2; left: 8%; bottom: 5%; width: 40px; height: 40px;
+  position: absolute; z-index: 2; right: 3%; top: 5%; width: 40px; height: 40px;
   display: grid; place-items: center; padding: 0; border: 1px solid rgb(255 255 255 / .65);
   border-radius: 50%; color: #fff; background: rgb(23 41 54 / .65); cursor: pointer;
 }
@@ -305,6 +319,7 @@ sup { font-size: .62em; line-height: 0; }
 /* ---------- responsive ---------- */
 @media (max-width: 940px) {
   .hero-wrap { min-height: 0; grid-template-columns: minmax(0, 1fr); }
+  .hero-wrap::after { display: none; }
   .hero-head { grid-row: 1; width: 100%; padding: 42px clamp(20px, 5vw, 40px) 0; }
   .hero-sub { max-width: 30ch; }
   .hero-scene { position: relative; inset: auto; grid-row: 2; width: 100%; margin-top: 10px; }
