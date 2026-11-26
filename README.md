@@ -1,6 +1,6 @@
 # DriveRender 项目页
 
-`page` 是静态网站分支。首屏展示论文 *DriveRender: Geometry-Grounded Few-Step Generative Rendering for Driving Scenes* 和真实街景点云 teaser。首屏之后的 Demo Video 提供完整演示视频，随后 RealityView 展示同一追车相机下的 RGB 与点云重投影。接下来的两节使用 DriveRender 补充视频的大视角变化和长时程生成示例。Abstract 为 DriveRender 的论文摘要。末节 Citation 提供 DriveRender 代码仓库的 BibTeX 和 GitHub 引用入口。
+`page` 是静态网站分支。首屏展示论文 *DriveRender: Geometry-Grounded Few-Step Generative Rendering for Driving Scenes* 和真实街景点云 teaser。第二节 RealityView 展示同一追车相机下的 RGB 与点云重投影。接下来的两节使用 DriveRender 补充视频的大视角变化和长时程生成示例。Abstract 为 DriveRender 的论文摘要。末节 Citation 提供 DriveRender 代码仓库的 BibTeX 和 GitHub 引用入口。
 
 在本分支根目录执行以下命令，然后打开 `http://127.0.0.1:8000/`。浏览器直接加载 HTML、CSS、JavaScript 和预渲染媒体，预览时无需 CARLA 或 GPU。
 
@@ -136,12 +136,6 @@ sha256sum assets/driverender-hero.{mp4,webp}
 - 看整段以及循环前后两秒。校对第一帧与海报、前景点遮挡方向、路面与竖面折缝。把开灯与关灯的同帧图放在一起，核对灯光从前灯附近露出、车身能遮住灯尖、车顶和后窗保持原貌。光晕应在车前水平梯形内清晰可见，远端自然淡出，竖面 RGB 上的车辆和行人仍保留原色与细节。
 - 桌面、940 px 断点两侧及窄手机各检查一次。标题作者可读且不遮挡主要演示对象，投影不过边，手机无横向溢出。首屏按钮、锚点定位和移动导航开合应仍按上述约定工作。
 - 开启系统“减少动态效果”并刷新，确认视频静止。恢复普通模式后检查静音内联播放。浏览器网络面板里应能加载带新哈希的海报和 MP4，两组驾驶示例的 RGB、相机轨迹和示例选择可同步工作。
-
-## 完整 Demo 视频
-
-首屏之后的 `#demo-video` 区块播放 `assets/DriveRender.mp4`，直接复制自 Vista4Driving 工作区根目录的 `DriveRender.mp4`。视频为 1920 × 1080、121.3 秒的 H.264 MP4，已包含 fast-start 元数据。播放器使用原生播放、进度与全屏控件，`preload="none"` 避免打开网页时下载完整视频。`assets/demo-video-poster.jpg` 为视频第 1 秒的预览帧。
-
-首屏 Demo 按钮和主分支 README 的 Demo Video 链接均指向 `https://xujiayi777.github.io/DriveRender/#demo-video`。
 
 ## RealityView
 
