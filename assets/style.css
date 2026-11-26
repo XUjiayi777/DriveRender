@@ -89,7 +89,7 @@ sup { font-size: .62em; line-height: 0; }
 }
 .hero-scene {
   position: absolute;
-  inset: 0 0 0 auto;
+  inset: 0 clamp(12px, 2vw, 32px) 0 auto;
   width: 56%;
   display: grid;
   align-items: center;
