@@ -6,7 +6,7 @@
   "camera_poses": "Exact source and target poses retained. Smooth target trajectories evaluated at native timestamps; camera visualization interpolates on the same actual-time axis.",
   "examples": [
     {
-      "id": "long-nuscenes-urban-flyover-cut-native",
+      "id": "long-nuscenes-urban-flyover-cut-native-qwen40",
       "title": "City avenue lane change",
       "source_scenes": [
         409,
@@ -32,7 +32,7 @@
           "gap_s": 0.05
         }
       ],
-      "run": "results_infer/nuscenes_native_long_14b4_20261126/urban_flyover",
+      "run": "results_infer/nuscenes_qwen40_long_14b4_20261126/urban_flyover",
       "lateral_right_m": 3.5,
       "camera_trajectory_sha256": "b177caa716e8a3d9da8b4f540f4e1b2cd752a0d594cb89c7196fdbeb89976849",
       "trajectory_mode": "full_right_lane_change_then_hold",
@@ -49,12 +49,17 @@
       },
       "media_sha256": {
         "source": "b2835af6be7e923a5214d721e0f9ab3e2111cfc9cc88be2fc94f1f63675bd436",
-        "ours": "6b4674526634788bffbe47a5e2b1861c67fffaa98a329112e268dcde552864aa"
+        "ours": "8466e7a9495b57754146b2773647cb96e9de48dfc5dec4d869d741fab294c5a0"
       },
-      "trim_reason": "Ends at exactly the original camera token selected by the user; stop at end."
+      "trim_reason": "Ends at exactly the original camera token selected by the user; stop at end.",
+      "caption_model": "Qwen/Qwen3-VL-8B-Instruct",
+      "caption_words": 43,
+      "prompt": "The camera advances forward, smoothly shifts right into an adjacent lane, then continues straight. It passes under a concrete overpass, alongside parked cars, a black metal fence, and tall buildings under bright daylight. A white van and a police SUV are visible ahead.",
+      "caption_source_frames": 16,
+      "caption_manually_edited": false
     },
     {
-      "id": "long-nuscenes-green-boulevard-native",
+      "id": "long-nuscenes-green-boulevard-native-qwen40",
       "title": "Boulevard lane change",
       "source_scenes": [
         616,
@@ -80,7 +85,7 @@
           "gap_s": 0.100004
         }
       ],
-      "run": "results_infer/nuscenes_native_long_14b4_20261126/green_boulevard",
+      "run": "results_infer/nuscenes_qwen40_long_14b4_20261126/green_boulevard",
       "lateral_right_m": 3.2,
       "camera_trajectory_sha256": "86d870525fd0259a38dd7c2a9e97be48ffbe36e1fc8ce42eb7baa183db1d0a8a",
       "trajectory_mode": "full_right_lane_change_then_return",
@@ -100,11 +105,16 @@
       },
       "media_sha256": {
         "source": "042b8995e55ca769f72572ac91d952d016505e1a2ac1391e0edae7e820a2c3ac",
-        "ours": "fcc8248e303ac551d09601ccb87053e31408a902c9b8f45a98cdb7698eb8eccb"
-      }
+        "ours": "dfe02a801c53e53c4aa74056f6b480a70c5eeca60bc9c6801bae19eeb61565e8"
+      },
+      "caption_model": "Qwen/Qwen3-VL-8B-Instruct",
+      "caption_words": 43,
+      "prompt": "The camera advances forward, smoothly shifts right into an adjacent lane, then returns to the original lane. It follows a tree-lined road with white lane markings, passing pedestrians, vehicles, and buildings under clear daylight. A blue car and silver van are visible ahead.",
+      "caption_source_frames": 16,
+      "caption_manually_edited": false
     },
     {
-      "id": "long-nuscenes-city-frontage-native",
+      "id": "long-nuscenes-city-frontage-native-qwen40",
       "title": "City frontage lane change",
       "source_scenes": [
         80
@@ -122,7 +132,7 @@
       "maximum_media_pts_error_s": 0.0,
       "distance_m": 207.67383589091605,
       "joins": [],
-      "run": "results_infer/nuscenes_native_long_14b4_20261126/city_frontage",
+      "run": "results_infer/nuscenes_qwen40_long_14b4_20261126/city_frontage",
       "lateral_right_m": -3.2,
       "camera_trajectory_sha256": "961a366dcad9d978fb275fdb9c025dcaf16c6a7c26eb9e266aa60d61480dc1f8",
       "trajectory_mode": "full_left_lane_change_then_hold",
@@ -139,11 +149,16 @@
       },
       "media_sha256": {
         "source": "45c6874e9ebf2feaa5ba1a6ba9969c82b6bfc012a5b968f0f0885de2e27b6657",
-        "ours": "235774ee18e2e1ec75fc4dbd7c16671a07a42ba97ccf03a90953e1936746cbfa"
-      }
+        "ours": "28335e8e418d73a202ac6d8b68d6ab3f6c558faeae527b50f0bd34a43235eb1a"
+      },
+      "caption_model": "Qwen/Qwen3-VL-8B-Instruct",
+      "caption_words": 40,
+      "prompt": "A car moves forward, smoothly shifts left into an adjacent lane, then continues straight. It passes parked cars, traffic lights, pedestrians, and a modern building with vertical slats under an overcast sky. Road markings guide its path through urban traffic.",
+      "caption_source_frames": 16,
+      "caption_manually_edited": false
     },
     {
-      "id": "long-nuscenes-civic-avenue-native",
+      "id": "long-nuscenes-civic-avenue-native-qwen40",
       "title": "Civic district lane change",
       "source_scenes": [
         729,
@@ -169,7 +184,7 @@
           "gap_s": 0.049986
         }
       ],
-      "run": "results_infer/nuscenes_native_long_14b4_20261126/civic_avenue",
+      "run": "results_infer/nuscenes_qwen40_long_14b4_20261126/civic_avenue",
       "lateral_right_m": 3.2,
       "camera_trajectory_sha256": "7381b9f8148363a91fcdbe39a254a5df52a0ae35a37903f6b234a87989e2a5b6",
       "trajectory_mode": "full_right_lane_change_then_return",
@@ -189,11 +204,16 @@
       },
       "media_sha256": {
         "source": "e08a34282525cfcf5a2a0f31c036d3d299637978b0ff04640b05cb7375e583c5",
-        "ours": "af596459d489e7ea799d01c13fa90b906a8cef475ef232d93eef56ca8c52902f"
-      }
+        "ours": "ba10a3fe259cdd5ddc6aecd0599abba2124ce532bef1372646d237fc736e0d06"
+      },
+      "caption_model": "Qwen/Qwen3-VL-8B-Instruct",
+      "caption_words": 40,
+      "prompt": "The camera advances forward, smoothly shifts right into an adjacent lane, then returns to the original lane. It passes under traffic lights, alongside modern buildings, past trees, and observes other vehicles and pedestrians on a multi-lane road under overcast skies.",
+      "caption_source_frames": 16,
+      "caption_manually_edited": false
     },
     {
-      "id": "long-nuscenes-office-avenue-native",
+      "id": "long-nuscenes-office-avenue-native-qwen40",
       "title": "Office district lane change",
       "source_scenes": [
         75
@@ -211,7 +231,7 @@
       "maximum_media_pts_error_s": 0.0,
       "distance_m": 164.02230591951002,
       "joins": [],
-      "run": "results_infer/nuscenes_native_long_14b4_20261126/office_avenue",
+      "run": "results_infer/nuscenes_qwen40_long_14b4_20261126/office_avenue",
       "lateral_right_m": -3.2,
       "camera_trajectory_sha256": "85d719bb4ffecd0b9956053b7970f302edf3cf4af1cf7af4729531d5141e18c2",
       "trajectory_mode": "full_left_lane_change_then_hold",
@@ -228,8 +248,14 @@
       },
       "media_sha256": {
         "source": "1f1d4325645e3974075b55dc574722f091d8f984d8ad4952ed55f1125faf1649",
-        "ours": "20f0ec56b1eb34f24143feb8558b357b53c00a70f5360f8c8e72b4d73ae69cca"
-      }
+        "ours": "01b43d3711098f50c4bbba7b8f396ea9ddd33fd947ce633bbe08ed69b1e763f7"
+      },
+      "caption_model": "Qwen/Qwen3-VL-8B-Instruct",
+      "caption_words": 40,
+      "prompt": "The camera advances through an urban intersection, smoothly shifts left into an adjacent lane, then continues straight. Visible are traffic lights, multi-lane roads, buildings, parked cars, a bus, and a fire hydrant. Overcast skies cast diffuse light across the scene.",
+      "caption_source_frames": 16,
+      "caption_manually_edited": false
     }
-  ]
+  ],
+  "captioning": "Per-scene Qwen3-VL-8B-Instruct caption, 38-45 English words; 16 original images with native timestamps and actual prescribed trajectory; model output used verbatim."
 }
