@@ -33,6 +33,30 @@
   }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
   $$('.reveal').forEach(el => reveal.observe(el));
 
+  const scene = $('#drive-scene'), motionToggle = $('.hero-motion-toggle');
+  if (scene && motionToggle) {
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let userPaused = reducedMotion.matches, inView = true;
+    const reflectMotion = () => {
+      motionToggle.classList.toggle('is-paused', scene.paused);
+      motionToggle.setAttribute('aria-label', scene.paused ? 'Play teaser animation' : 'Pause teaser animation');
+    };
+    const updateMotion = () => {
+      if (userPaused || !inView || document.hidden) scene.pause();
+      else scene.play().catch(reflectMotion);
+    };
+    scene.autoplay = !reducedMotion.matches;
+    motionToggle.hidden = false;
+    motionToggle.addEventListener('click', () => { userPaused = !scene.paused; updateMotion(); });
+    scene.addEventListener('play', reflectMotion);
+    scene.addEventListener('pause', reflectMotion);
+    scene.addEventListener('error', () => { motionToggle.hidden = true; });
+    reducedMotion.addEventListener('change', () => { userPaused = reducedMotion.matches; updateMotion(); });
+    new IntersectionObserver(entries => { inView = entries[0].isIntersecting; updateMotion(); }).observe(scene);
+    document.addEventListener('visibilitychange', updateMotion);
+    updateMotion(); reflectMotion();
+  }
+
   $$('.copy').forEach(btn => btn.addEventListener('click', async () => {
     const text = $(btn.dataset.copy).textContent;
     try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; }

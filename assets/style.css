@@ -95,7 +95,16 @@ sup { font-size: .62em; line-height: 0; }
   align-items: center;
 }
 .hero-teaser { position: relative; width: 100%; margin: 0; }
-.hero-teaser-scene { width: 100%; height: auto; }
+.hero-teaser-scene { width: 100%; height: auto; aspect-ratio: 1280 / 626; }
+.hero-motion-toggle {
+  position: absolute; z-index: 2; left: 8%; bottom: 5%; width: 40px; height: 40px;
+  display: grid; place-items: center; padding: 0; border: 1px solid rgb(255 255 255 / .65);
+  border-radius: 50%; color: #fff; background: rgb(23 41 54 / .65); cursor: pointer;
+}
+.hero-motion-toggle[hidden] { display: none; }
+.hero-motion-toggle:hover { background: rgb(23 41 54 / .85); }
+.hero-motion-toggle .hero-play-icon, .hero-motion-toggle.is-paused .hero-pause-icon { display: none; }
+.hero-motion-toggle.is-paused .hero-play-icon { display: block; }
 .hero-teaser-brand {
   position: absolute;
   right: 3%;

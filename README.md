@@ -10,12 +10,13 @@ python -m http.server 8000 --bind 127.0.0.1
 
 ## 首屏的画面和布局
 
-左侧保留论文标题、12 位作者、单位及按钮；右侧显示白底静态 teaser：银色轿车、稀疏街景点云、金色相机视锥和住宅 RGB 场景，右下角为 DriveRender 标识。标题和署名仍为可选取的 HTML 文字。
+左侧保留论文标题、12 位作者、单位及按钮；右侧显示白底循环动画：银色轿车、稀疏街景点云、金色相机视锥和住宅 RGB 场景，右下角为 DriveRender 标识。视角在真实三维场景中轻缓环绕，视锥内的光束和点云扫描连续变化，10 秒后平滑回到起点。动画是说明性场景展示。
 
-- `assets/driverender-teaser.webp` 由 `Vista4Driving/paper/teaser_tjunction149_gold/pointcloud_car_realistic_v1.png` 转码，保留参考图的完整构图。`assets/driverender-logo.webp` 来自 `paper/driverender_brand/driverender_logo_v1.png`，保留透明背景。相机视锥与车辆属于说明性视觉素材。
-- 桌面 `.hero-head` 占 48%，`.hero-scene` 占右侧 56%。teaser 不使用覆盖渐变或背景模糊，保留车身、点云和投影面的清晰度。
-- 视口宽度 ≤940 px 时上文下图，图片按原始比例显示。标识由 HTML/CSS 定位在右下角，随图片等比例缩放。
-- 首屏图片优先加载，无需自动播放。原 CARLA 视频与生成工具仍保留，下面的采集文档描述此前视频的制作过程。
+- `assets/driverender-teaser.mp4` 为 1280 × 626、24 fps、10 秒、无音轨的 H.264 MP4，启用 fast-start。`assets/driverender-teaser.webp` 为同一场景的首帧。
+- 动画使用 `Vista4Driving/paper/teaser_tjunction149_gold/scene.npz` 的实测外围点云和 `frustum_surface.glb` 的 RGB 投影面，车模来自 vinish.dev 的 Executive Sedan（CC BY 4.0，修改银色车漆、灯光和摆放），页脚保留署名。源码与导出说明位于 `tools/teaser/`。
+- 桌面 `.hero-head` 占 48%，`.hero-scene` 占右侧 56%。视口宽度 ≤940 px 时上文下图，媒体按原始比例显示。标识随画面缩放。
+- 首屏静音自动循环，左下角可暂停/播放。开启系统“减少动态效果”时默认暂停；离开首屏或切到其他标签页时暂停，返回时遵循用户此前的暂停选择。
+- 原 CARLA 视频与生成工具仍保留，下面的采集文档描述此前视频的制作过程。
 
 ## 选例与采集
 

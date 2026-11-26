@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#fbfbfd">
   <title>DriveRender: Geometry-Grounded Few-Step Generative Rendering for Driving Scenes</title>
   <link rel="icon" href="assets/favicon.png?v=e366e0a75c70" type="image/png" sizes="64x64">
-  <link rel="stylesheet" href="assets/style.css?v=e3351b9085b0">
+  <link rel="stylesheet" href="assets/style.css?v=c2010e012978">
   <link rel="stylesheet" href="assets/realityview.css?v=b45a32d4f953">
   <!-- CARLA point cloud and warp temporarily disabled.
   <script src="assets/realityview.js?v=db293c5259ea" defer></script>
@@ -19,7 +19,7 @@
   <script src="assets/driving-nuscenes-long-poses.js?v=nuscenes-native-timestamps" defer></script>
   <script src="assets/driving-trajectory.js?v=nuscenes-native-timestamps" defer></script>
   <script src="assets/driving-demos.js?v=lanehold-stop-end" defer></script>
-  <script src="assets/app.js?v=5694a20eab97" defer></script>
+  <script src="assets/app.js?v=aae0fcc3062b" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -46,9 +46,15 @@
   <div class="hero-wrap">
     <div class="hero-scene">
       <figure class="hero-teaser" aria-label="DriveRender teaser">
-        <img class="hero-teaser-scene" src="assets/driverender-teaser.webp"
-             width="1794" height="877" fetchpriority="high" decoding="async"
-             alt="A silver sedan in a sparse street point cloud, with a golden camera frustum revealing a sunlit residential scene.">
+        <video class="hero-teaser-scene" id="drive-scene" autoplay muted playsinline loop preload="metadata"
+               width="1280" height="626" poster="assets/driverender-teaser.webp?v=a99e763ec9de"
+               aria-label="An animated orbit around a silver sedan, a measured street point cloud, and a glowing golden camera frustum showing a residential scene.">
+          <source src="assets/driverender-teaser.mp4?v=2fa46cf1c7a6" type="video/mp4">
+          <img src="assets/driverender-teaser.webp?v=a99e763ec9de" width="1280" height="626" alt="DriveRender silver sedan and golden camera frustum in a street point cloud.">
+        </video>
+        <button class="hero-motion-toggle" type="button" aria-label="Pause teaser animation" aria-controls="drive-scene" hidden>
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="hero-pause-icon" d="M5 4h3v12H5zm7 0h3v12h-3z"/><path class="hero-play-icon" d="m6 3 11 7-11 7z"/></svg>
+        </button>
         <div class="hero-teaser-brand">
           <img src="assets/driverender-logo.webp" width="2172" height="724" alt="DriveRender" decoding="async">
         </div>
@@ -383,6 +389,7 @@
 <footer class="footer">
   <div class="wrap footer-inner">
     <p><strong>DriveRender</strong> · Geometry-Grounded Few-Step Generative Rendering for Driving Scenes</p>
+    <p>Teaser car: <a href="https://vinish.dev/free-3d-models/">Executive Sedan by vinish.dev</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Modified paint and lighting.</p>
   </div>
 </footer>
 <noscript><p class="noscript">Enable JavaScript to play the synchronized driving examples.</p></noscript>
