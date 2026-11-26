@@ -1,6 +1,6 @@
 # DriveRender 项目页
 
-`page` 是静态网站分支。首屏展示论文 *DriveRender: Geometry-Grounded Few-Step Generative Rendering for Driving Scenes* 和真实街景点云 teaser。第二节 RealityView 展示同一追车相机下的 RGB 与点云重投影。接下来的两节使用 DriveRender 补充视频的大视角变化和长时程生成示例。Abstract 为 DriveRender 的论文摘要。末节 Citation 提供 DriveRender 代码仓库的 BibTeX 和 GitHub 引用入口。
+`page` 是静态网站分支。首屏展示论文 *DriveRender: Geometry-Grounded Few-Step Generative Rendering for Driving Scenes* 和真实街景点云 teaser。首屏之后的 Demo Video 提供完整演示视频，随后 RealityView 展示同一追车相机下的 RGB 与点云重投影。接下来的两节使用 DriveRender 补充视频的大视角变化和长时程生成示例。Abstract 为 DriveRender 的论文摘要。末节 Citation 提供 DriveRender 代码仓库的 BibTeX 和 GitHub 引用入口。
 
 在本分支根目录执行以下命令，然后打开 `http://127.0.0.1:8000/`。浏览器直接加载 HTML、CSS、JavaScript 和预渲染媒体，预览时无需 CARLA 或 GPU。
 
@@ -137,11 +137,17 @@ sha256sum assets/driverender-hero.{mp4,webp}
 - 桌面、940 px 断点两侧及窄手机各检查一次。标题作者可读且不遮挡主要演示对象，投影不过边，手机无横向溢出。首屏按钮、锚点定位和移动导航开合应仍按上述约定工作。
 - 开启系统“减少动态效果”并刷新，确认视频静止。恢复普通模式后检查静音内联播放。浏览器网络面板里应能加载带新哈希的海报和 MP4，两组驾驶示例的 RGB、相机轨迹和示例选择可同步工作。
 
+## 完整 Demo 视频
+
+首屏之后的 `#demo-video` 区块播放 `assets/DriveRender.mp4`，直接复制自 Vista4Driving 工作区根目录的 `DriveRender.mp4`。视频为 1920 × 1080、121.3 秒的 H.264 MP4，已包含 fast-start 元数据。播放器使用原生播放、进度与全屏控件，`preload="none"` 避免打开网页时下载完整视频。`assets/demo-video-poster.jpg` 为视频第 1 秒的预览帧。
+
+首屏 Demo 按钮和主分支 README 的 Demo Video 链接均指向 `https://xujiayi777.github.io/DriveRender/#demo-video`。
+
 ## RealityView
 
 RealityView 默认展示 Waymo 152 的真实道路 orbit；顶部按钮可切换到 CARLA 的 RGB 与点云投影预览。
 
-第二节的三个例子来自 `fsd` 工作区的 `carla/preview-site/validation-clips.json`。选用固定的后追相机 6，位于自车后方 9 m、高 5 m，向下俯视 15°。每段取源帧 50–149，按原始 10 fps 播放 10 秒。右卡的上下两半编码在同一视频帧内，分别是同一目标相机的 RGB 和点云重投影，每层 832 × 480。对应源图位于 `carla/dataset/validation/<路段>/cam_6/chase/{frames_src,frames_pc}`。播放器从同一解码帧提取两层，按可拖动的竖直分界线分别显示 RGB 和 warp。下方六个示例框排列成一行，窄屏可横向滚动。前三个城市缩略图可同步切换两张卡片，选中项用边框标出；后三个框显示 `unavailable`。
+RealityView 的三个 CARLA 例子来自 `fsd` 工作区的 `carla/preview-site/validation-clips.json`。选用固定的后追相机 6，位于自车后方 9 m、高 5 m，向下俯视 15°。每段取源帧 50–149，按原始 10 fps 播放 10 秒。右卡的上下两半编码在同一视频帧内，分别是同一目标相机的 RGB 和点云重投影，每层 832 × 480。对应源图位于 `carla/dataset/validation/<路段>/cam_6/chase/{frames_src,frames_pc}`。播放器从同一解码帧提取两层，按可拖动的竖直分界线分别显示 RGB 和 warp。下方六个示例框排列成一行，窄屏可横向滚动。前三个城市缩略图可同步切换两张卡片，选中项用边框标出；后三个框显示 `unavailable`。
 
 桌面左、右卡的宽度为 1:2。左卡媒体为 624 × 720，右卡每层为 832 × 480，使两张卡在保留完整画幅的同时等高。窄屏上下排列。左卡以自车为中心，从后斜视角起步，20 秒匀速环绕一圈。观察视角按 20 fps 更新，每个原始点云帧用于两个连续视角。车身几何来自同款 MINI 的 40 个 CARLA 深度视角，车身颜色取本路段同帧的相机 6–10。每圈重复两次 10 秒的源片段，播放器按环绕时间对 10 秒取余来对齐右卡。在右卡回到首帧时，左卡继续转过后半圈。追车相机的小线框固定在车后，随观察方向改变透视。两卡同步播放、暂停和切换城市。右卡左侧为 RGB，右侧为 warp，拖动分界线或使用方向键调整可见范围。
 
