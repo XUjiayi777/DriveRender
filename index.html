@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#fbfbfd">
   <title>DriveRender: Geometry-Grounded Few-Step Generative Rendering for Driving Scenes</title>
   <link rel="icon" href="assets/favicon.png?v=e366e0a75c70" type="image/png" sizes="64x64">
-  <link rel="stylesheet" href="assets/style.css?v=cded08379e70">
+  <link rel="stylesheet" href="assets/style.css?v=e3351b9085b0">
   <link rel="stylesheet" href="assets/realityview.css?v=b45a32d4f953">
   <!-- CARLA point cloud and warp temporarily disabled.
   <script src="assets/realityview.js?v=db293c5259ea" defer></script>
@@ -19,7 +19,7 @@
   <script src="assets/driving-nuscenes-long-poses.js?v=nuscenes-native-timestamps" defer></script>
   <script src="assets/driving-trajectory.js?v=nuscenes-native-timestamps" defer></script>
   <script src="assets/driving-demos.js?v=lanehold-stop-end" defer></script>
-  <script src="assets/app.js?v=ac51b0b9dc01" defer></script>
+  <script src="assets/app.js?v=5694a20eab97" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -45,11 +45,14 @@
 <section class="hero" id="top" aria-labelledby="project-title">
   <div class="hero-wrap">
     <div class="hero-scene">
-      <video id="drive-scene" autoplay muted playsinline loop preload="metadata"
-             poster="assets/driverender-hero.webp?v=88137d955b23"
-             aria-label="A city drive viewed from behind the ego vehicle. Two headlight beams illuminate the road portion of the folded front-camera image. Nearby vehicles in the surrounding point cloud pass in front of the projection.">
-        <source src="assets/driverender-hero.mp4?v=59097c3dabc0" type="video/mp4">
-      </video>
+      <figure class="hero-teaser" aria-label="DriveRender teaser">
+        <img class="hero-teaser-scene" src="assets/driverender-teaser.webp"
+             width="1794" height="877" fetchpriority="high" decoding="async"
+             alt="A silver sedan in a sparse street point cloud, with a golden camera frustum revealing a sunlit residential scene.">
+        <div class="hero-teaser-brand">
+          <img src="assets/driverender-logo.webp" width="2172" height="724" alt="DriveRender" decoding="async">
+        </div>
+      </figure>
     </div>
     <div class="hero-head">
       <h1 class="hero-title" id="project-title">

@@ -33,16 +33,6 @@
   }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
   $$('.reveal').forEach(el => reveal.observe(el));
 
-  const scene = $('#drive-scene');
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const updateSceneMotion = () => {
-    scene.autoplay = !reducedMotion.matches;
-    if (reducedMotion.matches) scene.pause();
-    else scene.play().catch(() => {});
-  };
-  reducedMotion.addEventListener('change', updateSceneMotion);
-  updateSceneMotion();
-
   $$('.copy').forEach(btn => btn.addEventListener('click', async () => {
     const text = $(btn.dataset.copy).textContent;
     try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; }

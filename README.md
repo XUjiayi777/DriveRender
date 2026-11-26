@@ -1,6 +1,6 @@
 # DriveRender 项目页
 
-`page` 是静态网站分支。首屏展示论文 *DriveRender: Geometry-Grounded Few-Step Generative Rendering for Driving Scenes* 和 CARLA 城市行车示意。第二节 RealityView 展示同一追车相机下的 RGB 与点云重投影。接下来的两节使用 DriveRender 补充视频的大视角变化和长时程生成示例。Abstract 为 DriveRender 的论文摘要。末节 Citation 提供 DriveRender 代码仓库的 BibTeX 和 GitHub 引用入口。
+`page` 是静态网站分支。首屏展示论文 *DriveRender: Geometry-Grounded Few-Step Generative Rendering for Driving Scenes* 和真实街景点云 teaser。第二节 RealityView 展示同一追车相机下的 RGB 与点云重投影。接下来的两节使用 DriveRender 补充视频的大视角变化和长时程生成示例。Abstract 为 DriveRender 的论文摘要。末节 Citation 提供 DriveRender 代码仓库的 BibTeX 和 GitHub 引用入口。
 
 在本分支根目录执行以下命令，然后打开 `http://127.0.0.1:8000/`。浏览器直接加载 HTML、CSS、JavaScript 和预渲染媒体，预览时无需 CARLA 或 GPU。
 
@@ -10,11 +10,12 @@ python -m http.server 8000 --bind 127.0.0.1
 
 ## 首屏的画面和布局
 
-左侧是论文标题、12 位作者、单位上标及按钮，右侧是在车辆右后方跟拍的车身、街景点云和车前方的 RGB 投影。标题和署名是可选取的 HTML 文字。保持作者顺序、大小写和单位编号与论文一致。机构 1 为 The Hong Kong University of Science and Technology，机构 2 为 DeepRoute。首屏 Demo 按钮跳转到 `#demo`，末尾带 🔥 的橙红色 RealityView 按钮跳转到 `#realityview`。Code、Checkpoints、arXiv 使用原生禁用按钮。顶栏 Overview 返回页首，红色的 RealityView 跳到点云对比，NVS 和 Long Horizon 分别跳到两组驾驶示例。`How it works` 已从导航和正文移除。
+左侧保留论文标题、12 位作者、单位及按钮；右侧显示白底静态 teaser：银色轿车、稀疏街景点云、金色相机视锥和住宅 RGB 场景，右下角为 DriveRender 标识。标题和署名仍为可选取的 HTML 文字。
 
-- 桌面布局由 `assets/style.css` 的 `.hero-wrap`、`.hero-scene`、`.hero-wrap::after` 和 `.hero-head` 控制。从底到顶依次是右侧媒体、左白右透明的渐变和轻微背景模糊、标题作者及按钮。媒体层宽 78%，文字层宽 50%，两层可重叠。蒙版到页面宽度约 65% 处已透明，为投影面和车身留出清晰空间。
-- 视口宽度 ≤940 px 时改为上文下图，取消覆盖渐变，视频按 16:10 整幅居中显示。桌面使用 `object-fit: contain`。重要主体和投影远边应落在画布内。以浏览器实测的左右留白、手机上的文字换行和实际车身大小决定是否调整构图。
-- `index.html` 的 `#drive-scene` 提供海报、静音、内联、自动播放和循环。系统开启“减少动态效果”时，`assets/app.js` 暂停首屏视频。项目文字、按钮和页面跳转属于 HTML 层，成片只含驾驶示意。
+- `assets/driverender-teaser.webp` 由 `Vista4Driving/paper/teaser_tjunction149_gold/pointcloud_car_realistic_v1.png` 转码，保留参考图的完整构图。`assets/driverender-logo.webp` 来自 `paper/driverender_brand/driverender_logo_v1.png`，保留透明背景。相机视锥与车辆属于说明性视觉素材。
+- 桌面 `.hero-head` 占 48%，`.hero-scene` 占右侧 56%。teaser 不使用覆盖渐变或背景模糊，保留车身、点云和投影面的清晰度。
+- 视口宽度 ≤940 px 时上文下图，图片按原始比例显示。标识由 HTML/CSS 定位在右下角，随图片等比例缩放。
+- 首屏图片优先加载，无需自动播放。原 CARLA 视频与生成工具仍保留，下面的采集文档描述此前视频的制作过程。
 
 ## 选例与采集
 
