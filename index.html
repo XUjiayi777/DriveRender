@@ -95,6 +95,13 @@
 </section>
 
 
+<section class="section abstract-section" id="abstract" aria-labelledby="abstract-title">
+  <div class="wrap">
+    <h2 class="headline reveal" id="abstract-title">Abstract</h2>
+    <p class="abstract-text reveal">Novel-view synthesis (NVS) empowers realistic simulation along alternative camera trajectories in autonomous driving. However, 3DGS approaches continue to struggle with per-scene parameter estimation and restricted visibility under large viewpoint variations. While video diffusion priors offer a promising alternative, the iterative denoising incurs substantial computational costs, and autoregressive generation can lead to accumulating appearance drift over long sequences. In this paper, we present <strong>DriveRender</strong>, a geometry-grounded generative rendering framework for efficient and continuous driving NVS. Our core insight is that explicit geometric conditioning from point-cloud projections strictly constrains scene structure, allowing aggressive denoising step reduction without sacrificing fidelity. Built upon a coverage-aware warping strategy and a staged distillation pipeline, our framework preserves long-horizon temporal coherence with minimal inference steps. Extensive experiments on diverse driving datasets demonstrate that DriveRender achieves high-quality, temporally consistent novel-trajectory synthesis in only 1–4 denoising steps, unlocking efficient data generation for autonomous driving simulation.</p>
+  </div>
+</section>
+
 <div id="demo">
   <section class="rv-section driving-section" id="viewpoints" aria-labelledby="viewpoints-title">
     <div class="rv-wrap">
@@ -201,13 +208,6 @@
   </section>
   -->
 </div>
-
-<section class="section abstract-section" id="abstract" aria-labelledby="abstract-title">
-  <div class="wrap">
-    <h2 class="headline reveal" id="abstract-title">Abstract</h2>
-    <p class="abstract-text reveal">Novel-view synthesis (NVS) empowers realistic simulation along alternative camera trajectories in autonomous driving. However, 3DGS approaches continue to struggle with per-scene parameter estimation and restricted visibility under large viewpoint variations. While video diffusion priors offer a promising alternative, the iterative denoising incurs substantial computational costs, and autoregressive generation can lead to accumulating appearance drift over long sequences. In this paper, we present <strong>DriveRender</strong>, a geometry-grounded generative rendering framework for efficient and continuous driving NVS. Our core insight is that explicit geometric conditioning from point-cloud projections strictly constrains scene structure, allowing aggressive denoising step reduction without sacrificing fidelity. Built upon a coverage-aware warping strategy and a staged distillation pipeline, our framework preserves long-horizon temporal coherence with minimal inference steps. Extensive experiments on diverse driving datasets demonstrate that DriveRender achieves high-quality, temporally consistent novel-trajectory synthesis in only 1–4 denoising steps, unlocking efficient data generation for autonomous driving simulation.</p>
-  </div>
-</section>
 
 <section class="rv-section efficiency-section" id="efficiency" aria-labelledby="efficiency-title">
   <div class="rv-wrap">
