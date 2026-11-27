@@ -16,10 +16,16 @@
   const base = 'assets/realityview/orbit/';
   const mediaVersion = '?v=orbit-playback-v2';
   const scenes = {
-    '152': 'Tree-lined avenue',
-    '183': 'Sunny boulevard',
+    '152': { label: 'Tree-lined avenue', duration: 19 },
+    '183': { label: 'Sunny boulevard', duration: 19, version: '?v=day-gmos-20261126-v1' },
+    '122': {
+      label: 'Night avenue', duration: 16,
+      generated: 'waymo122-14b4-left-16s', input: 'waymo122-gt-all-16s',
+      version: '?v=left-orbit-20261127',
+    },
   };
   let active = '';
+  let activeDuration = 19;
   let wantsPlay = false;
   let frameRequest = null;
   let scrubbing = false;
@@ -133,7 +139,7 @@
   }
 
   function updateClock() {
-    const duration = Number.isFinite(generated.duration) ? generated.duration : 19;
+    const duration = Number.isFinite(generated.duration) ? generated.duration : activeDuration;
     if (generated.readyState >= 2) pendingTime = generated.currentTime;
     if (!scrubbing) seek.value = String(Math.min(generated.currentTime, Number(seek.max)));
     clock.value = `${timeLabel(generated.currentTime)} / ${timeLabel(duration)}`;
@@ -222,27 +228,32 @@
   }
 
   function selectCase(scene) {
-    const sceneMediaVersion = scene === '183' ? '?v=day-gmos-20261126-v1' : mediaVersion;
-    const slug = `waymo${scene}-14b4`;
-    if (active === slug || !scenes[scene]) return;
-    const time = active ? (generated.readyState >= 1 ? generated.currentTime : pendingTime) : 0;
+    const selected = scenes[scene];
+    if (!selected) return;
+    const sceneMediaVersion = selected.version || mediaVersion;
+    const slug = selected.generated || `waymo${scene}-14b4`;
+    const input = selected.input || `waymo${scene}-gt-all`;
+    if (active === slug) return;
+    const time = Math.min(active ? (generated.readyState >= 1 ? generated.currentTime : pendingTime) : 0,
+      selected.duration - .1);
     const resume = wantsPlay || pendingResume || recoverPlayback;
     pauseTogether();
     revision++;
     active = slug;
+    activeDuration = selected.duration;
     sceneButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.orbitScene === scene)));
-    generated.setAttribute('aria-label', `Generated novel views of ${scenes[scene].toLowerCase()}`);
+    generated.setAttribute('aria-label', `Generated novel views of ${selected.label.toLowerCase()}`);
     generated.poster = `${base}${slug}.webp${sceneMediaVersion}`;
     pendingTime = time;
     pendingResume = resume;
-    gt.poster = `${base}waymo${scene}-gt-all.webp${sceneMediaVersion}`;
+    gt.poster = `${base}${input}.webp${sceneMediaVersion}`;
     gtPoster.src = gt.poster;
-    gt.setAttribute('aria-label', `Synchronized input camera views of ${scenes[scene].toLowerCase()}`);
-    loadMedia(gt, `${base}waymo${scene}-gt-all.mp4${sceneMediaVersion}`);
+    gt.setAttribute('aria-label', `Synchronized input camera views of ${selected.label.toLowerCase()}`);
+    loadMedia(gt, `${base}${input}.mp4${sceneMediaVersion}`);
     loadMedia(generated, `${base}${slug}.mp4${sceneMediaVersion}`);
     seek.value = String(time);
-    seek.max = '18.9';
-    clock.value = `${timeLabel(time)} / 0:19.0`;
+    seek.max = String(selected.duration - .1);
+    clock.value = `${timeLabel(time)} / ${timeLabel(selected.duration)}`;
     mediaStatus();
   }
 
@@ -270,7 +281,7 @@
     pendingTime = time;
     generated.currentTime = time;
     gt.currentTime = time;
-    clock.value = `${timeLabel(time)} / ${timeLabel(generated.duration || 19)}`;
+    clock.value = `${timeLabel(time)} / ${timeLabel(generated.duration || activeDuration)}`;
   });
   generated.addEventListener('loadedmetadata', () => {
     seek.max = String(Math.max(0, generated.duration - .1));

@@ -1,0 +1,87 @@
+{
+  "scene": "122",
+  "label": "Night avenue",
+  "fps": 10,
+  "frames": 160,
+  "duration_seconds": 16,
+  "source_frame_start": 0,
+  "trajectory_frames": 190,
+  "trajectory_duration_seconds": 19,
+  "export_operation": "First 160 frames at original 10 fps; original trajectory timing retained",
+  "condition_metadata": "/mnt/public-data-a1/user/jiayixu/projects/DriveRender/output/realityview_waymo122_left_20261127/scene_122/conditions/122/metadata.jsonl",
+  "gt": "/mnt/public-data-a1/shared/public/data-gen/data/vista4d_driving/waymo_processed/validation/122/images",
+  "gt_video": "waymo122-gt-all-16s.mp4",
+  "gt_source_video": "waymo122-gt-all.mp4",
+  "gt_cameras": [
+    {
+      "id": 1,
+      "label": "Front left"
+    },
+    {
+      "id": 0,
+      "label": "Front"
+    },
+    {
+      "id": 2,
+      "label": "Front right"
+    },
+    {
+      "id": 3,
+      "label": "Side left"
+    },
+    {
+      "id": 4,
+      "label": "Side right"
+    }
+  ],
+  "camera_path": {
+    "camera_radius_m": 10.0,
+    "camera_height_m": 7.0,
+    "camera_path": "high_left_high",
+    "camera_low_height_m": 4.0,
+    "camera_mid_azimuth_deg": 90.0,
+    "camera_azimuth_start_deg": 180.0,
+    "camera_azimuth_end_deg": 180.0,
+    "camera_pitch_down_deg": null,
+    "camera_interpolation": "quintic smoothstep, always looking at ego-local (0,0,0.8)"
+  },
+  "model": {
+    "video": "waymo122-14b4-left-16s.mp4",
+    "generated": "/mnt/public-data-a1/user/jiayixu/projects/DriveRender/output/realityview_waymo122_left_20261127/waymo122-14b4-left-16s.mp4",
+    "checkpoint": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/logs_distillation/14b/s3_dmd_14b_480p_1k_warmup100/checkpoints/step-400.safetensors",
+    "steps": 4,
+    "cfg_scale": 1,
+    "seed": 0,
+    "prompt": "Photorealistic aerial chase footage of one dark sedan on a wide multi-lane asphalt avenue at night. An airborne camera looks down at the sedan from seven meters above the road, stays ten meters away, descends to four meters while arcing to the left side, and rises back to seven meters behind the sedan. The dark sedan is fully contained inside the frame with visible road around every side of it. Between the viewer and the sedan there is only open dark gray road. The bottom quarter of every image shows visible textured asphalt, road cracks, soft shadows from streetlights and continuous lane lines. This asphalt continues seamlessly through the left corner, the center and the right corner of the bottom image boundary. It is an open, unobstructed bird's-eye view of the road and the sedan. A dark night sky, low roadside buildings, sidewalks and a broad avenue illuminated by rows of streetlights, warm headlights, red taillights and distant traffic signals. The continuous foreground asphalt has the same realistic nighttime exposure and streetlight illumination as the observed road. Distant sky remains dark, with natural low-light colors."
+  },
+  "trajectory_audit": {
+    "frames": 190,
+    "fps": 10,
+    "trajectory_unchanged_timing": true,
+    "left_midpoint_m": [
+      3.8513881463586586e-05,
+      10.000156113992489,
+      3.999979313815402
+    ],
+    "position_at_export_end_m": [
+      -9.572036599504372,
+      2.8942388384075457,
+      6.439208723514298
+    ],
+    "full_orbit_end_m": [
+      -10.000011026353604,
+      -0.0003071964620176004,
+      6.9999827945416655
+    ]
+  },
+  "assets": {
+    "waymo122-14b4-left-16s.mp4": {
+      "bytes": 7394481,
+      "sha256": "ff04d1ec6c53b28aaf9befb4c7efc8600d31dc0ad797af282e666c9da98b9e1d"
+    },
+    "waymo122-gt-all-16s.mp4": {
+      "bytes": 6857906,
+      "sha256": "00697705c1a53fa326b3a6df8c3414dbb20d2adf755f76e2be559ddc126bcc95"
+    }
+  }
+}

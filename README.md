@@ -26,7 +26,7 @@ The site loads HTML, CSS, JavaScript, and pre-rendered media. Previewing require
 | RealityView inputs and generated views | `assets/realityview/`; export scripts in `tools/realityview/` |
 | Quality and speed chart | `assets/rendering-efficiency.svg` |
 
-Large Viewpoint Changes opens with **Dusk intersection**. Long Horizon Video Generation is currently hidden; restore its navigation link and remove the section's `hidden` attribute to show it. RealityView presents five input cameras alongside 14B DMD four-step results, with an optional CARLA projection preview.
+Large Viewpoint Changes opens with **Dusk intersection**. Long Horizon Video Generation is currently hidden; restore its navigation link and remove the section's `hidden` attribute to show it. RealityView presents five input cameras alongside 14B DMD four-step results, with an optional CARLA projection preview. Its **Night avenue** case uses the first 16 seconds of a leftward orbit at the original speed, with matching 16-second input views; the two daytime cases remain 19 seconds. Media provenance and trajectory details are recorded in [source-122-left-16s.json](assets/realityview/orbit/source-122-left-16s.json).
 
 ## Maintenance
 
