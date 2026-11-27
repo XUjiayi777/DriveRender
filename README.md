@@ -1,6 +1,6 @@
 # DriveRender 项目页
 
-`page` 是静态网站分支。首屏展示论文 *DriveRender: Geometry-Grounded Few-Step Generative Rendering for Driving Scenes* 和真实街景点云 teaser，接着展示 Abstract、大视角变化示例、渲染质量与速度、RealityView，最后为 Citation。RealityView 位于 Citation 之前：左侧 Onboard Camera Views 展示五路原始相机画面，右侧固定展示 14B DMD 四步生成结果，不提供模型切换。
+`page` 是静态网站分支。首屏展示论文 *DriveRender: Geometry-Grounded Few-Step Generative Rendering for Driving Scenes* 和真实街景点云 teaser，接着展示 Abstract、大视角变化示例、渲染质量与速度、RealityView，最后为 Citation。RealityView 位于 Citation 之前：左侧 Input 展示五路原始相机画面，右侧固定展示 14B DMD 四步生成结果，不提供模型切换。
 
 在本分支根目录执行以下命令，然后打开 `http://127.0.0.1:8000/`。浏览器直接加载 HTML、CSS、JavaScript 和预渲染媒体，预览时无需 CARLA 或 GPU。
 
@@ -13,7 +13,7 @@ python -m http.server 8000 --bind 127.0.0.1
 左侧保留论文标题、12 位作者、单位及按钮；右侧显示白底循环动画：银色轿车、稀疏街景点云、金色相机视锥和住宅 RGB 场景。视角在真实三维场景中轻缓环绕，视锥内的光束和点云扫描连续变化，10 秒后平滑回到起点。动画是说明性场景展示。
 
 - `assets/driverender-teaser.mp4` 为 1280 × 626、24 fps、10 秒、无音轨的 H.264 MP4，启用 fast-start。`assets/driverender-teaser.webp` 为同一场景的首帧。
-- 动画使用 `Vista4Driving/paper/teaser_tjunction149_gold/scene.npz` 的实测外围点云和 `frustum_surface.glb` 的 RGB 投影面，车模来自 vinish.dev 的 Executive Sedan（CC BY 4.0，修改银色车漆、灯光和摆放），页脚保留署名。源码与导出说明位于 `tools/teaser/`。
+- 动画使用 `Vista4Driving/paper/teaser_tjunction149_gold/scene.npz` 的实测外围点云和 `frustum_surface.glb` 的 RGB 投影面，车模来自 vinish.dev 的 Executive Sedan（CC BY 4.0，修改银色车漆、灯光和摆放），署名与许可信息保留在本仓库文档中。源码与导出说明位于 `tools/teaser/`。
 - 桌面恢复原首屏的融合布局：底层为当前场景动画，中间是 `.hero-wrap::after` 的左白右透明渐变和 2.5 px 毛玻璃模糊，最上层为标题、作者和按钮。`.hero-head` 占 48%，`.hero-scene` 占 64%，并保留轻微左移。按当前宽幅场景的车身位置调整蒙版，在页面宽度约 59% 处完全透明。视口宽度 ≤940 px 时上文下图，关闭覆盖渐变，媒体按原始比例显示。
 - 首屏静音自动循环，右上角可暂停/播放。开启系统“减少动态效果”时默认暂停；离开首屏或切到其他标签页时暂停，返回时遵循用户此前的暂停选择。
 - 原 CARLA 视频与生成工具仍保留，下面的采集文档描述此前视频的制作过程。
@@ -153,7 +153,7 @@ RealityView 的三个 CARLA 例子来自 `fsd` 工作区的 `carla/preview-site/
 
 ### Waymo orbit 与多视角 GT
 
-Real-world orbit 提供 Waymo 152、001、183 三个场景，固定展示 14B DMD 四步生成结果，不提供模型切换。切换场景时保留当前时间和播放状态。左侧 Onboard Camera Views 将前左、正前、前右、侧左、侧右五路原始相机画面按车身方位排列，右侧 RealityView 展示生成的新视角。两路视频均为 10 fps、19 秒，并用同一个播放与进度控制；播放器在播放期间校正时间偏差。
+Real-world orbit 提供 Waymo 152、001、183 三个场景，固定展示 14B DMD 四步生成结果，不提供模型切换。切换场景时保留当前时间和播放状态。左侧 Input 将前左、正前、前右、侧左、侧右五路原始相机画面按车身方位排列，右侧 RealityView 展示生成的新视角。两路视频均为 10 fps、19 秒，网页加载后同步静音自动播放，即使 RealityView 尚未滚动到视口也会启动；用户可用同一个播放与进度控制暂停、继续或拖动，切换场景保留播放状态。播放器在播放期间校正时间偏差，切到其他标签页时暂停。
 
 页面资源位于 `assets/realityview/orbit/`，`source.json` 记录模型、输入路径与帧数。源素材在 Vista4Driving 工作区；从 `page` 分支根目录运行以下命令可重新导出：
 
