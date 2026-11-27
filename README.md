@@ -1,6 +1,6 @@
 # DriveRender 项目页
 
-`page` 是静态网站分支。首屏展示论文 *DriveRender: Geometry-Grounded Few-Step Generative Rendering for Driving Scenes* 和真实街景点云 teaser。第二节 RealityView 展示同一追车相机下的 RGB 与点云重投影。接下来的两节使用 DriveRender 补充视频的大视角变化和长时程生成示例。Abstract 为 DriveRender 的论文摘要。末节 Citation 提供 DriveRender 代码仓库的 BibTeX 和 GitHub 引用入口。
+`page` 是静态网站分支。首屏展示论文 *DriveRender: Geometry-Grounded Few-Step Generative Rendering for Driving Scenes* 和真实街景点云 teaser，接着展示大视角变化示例、Abstract、渲染质量与速度以及 Citation。RealityView 位于页面最下方、页脚之前：左侧 Onboard Camera Views 展示五路原始相机画面，右侧固定展示 14B DMD 四步生成结果，不提供模型切换。
 
 在本分支根目录执行以下命令，然后打开 `http://127.0.0.1:8000/`。浏览器直接加载 HTML、CSS、JavaScript 和预渲染媒体，预览时无需 CARLA 或 GPU。
 
@@ -153,7 +153,7 @@ RealityView 的三个 CARLA 例子来自 `fsd` 工作区的 `carla/preview-site/
 
 ### Waymo orbit 与多视角 GT
 
-Real-world orbit 固定使用 Waymo 152、源帧 0–189 和同一套 `rear_right_rear` 相机位姿。可在 14B DMD 四步、14B DMD 一步、1.3B DMD 四步之间切换；切换时保留当前时间和播放状态。三组推理均使用相同正向提示词、CFG=1、空负向提示词及 seed=0；提示词描述外部相机跟拍完整的深色轿车、画面底部无遮挡的连续路面。左侧是生成的新视角，右侧将前左、正前、前右、侧左、侧右五路原始相机画面拼在同一个视频中。两路视频均为 10 fps、19 秒，并用同一个播放与进度控制；播放器在播放期间校正时间偏差。
+Real-world orbit 提供 Waymo 152、001、183 三个场景，固定展示 14B DMD 四步生成结果，不提供模型切换。切换场景时保留当前时间和播放状态。左侧 Onboard Camera Views 将前左、正前、前右、侧左、侧右五路原始相机画面按车身方位排列，右侧 RealityView 展示生成的新视角。两路视频均为 10 fps、19 秒，并用同一个播放与进度控制；播放器在播放期间校正时间偏差。
 
 页面资源位于 `assets/realityview/orbit/`，`source.json` 记录模型、输入路径与帧数。源素材在 Vista4Driving 工作区；从 `page` 分支根目录运行以下命令可重新导出：
 
