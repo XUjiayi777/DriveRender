@@ -29,9 +29,10 @@ def digest(path):
 
 
 def export(lab, site, ffmpeg):
-    # Keep the original gallery ahead of imported M4 examples on every export.
+    # Keep the original examples and preserve the selected gallery order on export.
     scene_manifest = site / 'tools/driving-example-scenes.json'
     existing = json.loads(scene_manifest.read_text())
+    order = [entry['id'] for entry in existing['examples']]
     by_id = {entry['id']: entry for entry in existing['examples']}
     originals = [by_id[key] for key in ORIGINAL_IDS]
     pose_file = site / 'assets/driving-waymo-poses.js'
@@ -108,16 +109,19 @@ def export(lab, site, ffmpeg):
         '// Exact metric source/target cameras used by the Driving View Lab M4 renders.\n'
         '// Each sample: [x, y, z, forwardX, forwardY, forwardZ], at 10 fps.\n'
         'window.waymoDrivingPoses = ' + json.dumps(routes, separators=(',', ':')) + ';\n')
+    by_id = {entry['id']: entry for entry in originals + entries}
+    ordered = [by_id.pop(key) for key in order if key in by_id]
+    ordered.extend(by_id.values())
     scene_manifest.write_text(json.dumps(
         dict(dataset='Waymo validation', section='viewpoints',
              source_gallery='http://localhost:8765/#experiment-section',
              source_manifest=str(manifest_file), source_manifest_sha256=digest(manifest_file),
              inference=dict(model='14B', num_inference_steps=4, sampler='dmd',
                             checkpoint=run['checkpoint'], seed=run['seed'], scope='Ten appended 8765 M4 examples'),
-             ordering='The original five examples first, followed by ten 8765 M4 examples; duplicate scene 152 omitted.',
+             ordering=existing['ordering'],
              continuity='Original five examples retained; appended M4/GT videos copied byte-for-byte from the 8765 gallery.',
              presentation='Each thumbnail has a short scene caption only.',
-             examples=originals + entries), indent=2) + '\n')
+             examples=ordered), indent=2) + '\n')
     print(f'Imported {len(entries)} complete Waymo M4/GT pairs and their metric camera poses.')
 
 

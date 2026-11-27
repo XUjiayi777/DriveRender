@@ -166,7 +166,7 @@ python tools/realityview/export_waymo152_orbit.py \
 
 ## 驾驶示例
 
-Large Viewpoint Changes 仅展示 Waymo，共 15 个案例。最前面保留原来的五个：Palm-lined boulevard、Hillside boulevard、Urban intersection、Downtown tram corridor、Palm-lined suburban road，原视频、缩略图和对应轨迹均保留。后面追加本地 `8765` Driving View Lab 的 M4 栏的 10 个完整案例（移除与首例同场景的 152），来自 `Vista4Driving/experiments/s3_14b_m4_dmd_step1000/`，配置为 14B、DMD、4 步、seed 0。取 `FreeVS/baseline_compare/dist/experiments.json` 的 `samples[].clips.m4` 和对应 `gt`，从 `media/experiments_full/` 原样复制视频，保留 198 / 199 帧、10 fps、19.8 / 19.9 秒及原始编码。网页卡片只显示缩略图和一个简短场景下标，没有数据集标签、长描述或额外元信息。播放器显示当前时间与总时长；Large Viewpoint Changes 的当前秒数可直接输入，按 Enter 或离开输入框即可跳转（支持 0.1 秒）。点击或拖动进度条时，两路视频暂停并共同定位，待双方解码完成后按原状态继续播放或保持暂停。
+Large Viewpoint Changes 仅展示 Waymo，共 15 个案例。默认首例为 Dusk intersection，与原首例 Palm-lined boulevard 互换；其余案例位置保留，重新导入素材时也保留当前顺序。保留原有五个视频，并添加本地 `8765` Driving View Lab 的 M4 栏的 10 个完整案例（移除与首例同场景的 152），来自 `Vista4Driving/experiments/s3_14b_m4_dmd_step1000/`，配置为 14B、DMD、4 步、seed 0。取 `FreeVS/baseline_compare/dist/experiments.json` 的 `samples[].clips.m4` 和对应 `gt`，从 `media/experiments_full/` 原样复制视频，保留 198 / 199 帧、10 fps、19.8 / 19.9 秒及原始编码。网页卡片只显示缩略图和一个简短场景下标，没有数据集标签、长描述或额外元信息。播放器显示当前时间与总时长；Large Viewpoint Changes 的当前秒数可直接输入，按 Enter 或离开输入框即可跳转（支持 0.1 秒）。点击或拖动进度条时，两路视频暂停并共同定位，待双方解码完成后按原状态继续播放或保持暂停。
 
 相机动画从每个 M4 案例的 `input_metadata.jsonl` 所指定 `camera_pose.npz` 导出，使用实际源相机和目标相机矩阵。这批实验是在整段行驶轨迹上保持左／右 3 米或 4 米平移，不额外编造变道起止或返回轨迹。视频来源、相机文件、推理配置与校验值记录在 `tools/driving-example-scenes.json`。
 
@@ -191,7 +191,7 @@ python tools/export_waymo_m4_examples.py \
   --ffmpeg-bin /mnt/public-data-a1/user/jiayixu/anaconda3/envs/vista4d/bin/ffmpeg
 ```
 
-Long Horizon 保留线上原有的五个 nuScenes 连续驾驶例子。两节分别通过 15 张、5 张示例卡切换场景；两路视频和中央相机轨迹同步播放。两侧视频以 4:3 居中裁剪，蓝框与金框分别对应源相机和目标相机。轨迹与相机线框限制在画布内，底部保留控制栏空间。
+Long Horizon Video Generation 暂时隐藏，导航入口同步隐藏；原有五个 nuScenes 连续驾驶例子及其资源保留，移除章节的 `hidden` 属性并恢复导航即可重新展示。两节分别通过 15 张、5 张示例卡切换场景；两路视频和中央相机轨迹同步播放。两侧视频以 4:3 居中裁剪，蓝框与金框分别对应源相机和目标相机。轨迹与相机线框限制在画布内，底部保留控制栏空间。
 
 ## 渲染质量与速度
 

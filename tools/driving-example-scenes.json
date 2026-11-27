@@ -16,19 +16,27 @@
   "presentation": "Each thumbnail has a short scene caption only.",
   "examples": [
     {
-      "id": "view-1",
-      "scene": "152",
-      "title": "Palm-lined boulevard",
-      "duration_s": 21,
-      "frames": 630,
-      "fps": 30,
-      "group": "original",
-      "original_git_revision": "b7f3796",
-      "camera_pose_mode": "illustrated",
+      "id": "view-m4-123-left3m",
+      "scene": "123",
+      "title": "Dusk intersection",
+      "frames": 198,
+      "fps": 10,
+      "duration_s": 19.8,
+      "shift_m": -3.0,
+      "sample_id": "123_cam0_traj_trans_x-3.0",
+      "media_source": {
+        "ours": "/mnt/public-data-a1/user/jiayixu/projects/FreeVS/baseline_compare/dist/media/experiments_full/m4/123_cam0_traj_trans_x-3.0.mp4",
+        "source": "/mnt/public-data-a1/user/jiayixu/projects/FreeVS/baseline_compare/dist/media/experiments_full/gt/123_cam0_traj_trans_x-3.0.mp4"
+      },
+      "inference_source": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/experiments/s3_14b_m4_dmd_step1000/123_cam0_traj_trans_x-3.0/generated.mp4",
+      "camera_poses": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/test_data/vis_data/waymo_validation_123_left3/123/cam_0/traj_trans_x-3.0/camera_pose.npz",
+      "camera_poses_sha256": "2d562fa32ac29f27336462394d78c0f6e42ddeb4706622710827fd6d56caab80",
+      "source_metadata": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/experiments/s3_14b_m4_dmd_step1000/123_cam0_traj_trans_x-3.0/input_metadata.jsonl",
       "media_sha256": {
-        "source": "f6a59ab81042bf6cabd6befc577827b6430761b8dd4922c7de5489ffb2afe825",
-        "ours": "e4c85555d8c11ab39a864e3cd951a705e3d228fcdcecff814186815173904d9e"
-      }
+        "ours": "670fefdf5173326e91bad3b3e8467f945ce745599e48fb5d3d19df2fd2ae6c8c",
+        "source": "3c0f2012544ca936b0b1118c6dd89d230fbbec6e348113951f008b06a45effc0"
+      },
+      "trajectory_mode": "fixed_lateral_translation"
     },
     {
       "id": "view-2",
@@ -208,27 +216,19 @@
       "trajectory_mode": "fixed_lateral_translation"
     },
     {
-      "id": "view-m4-123-left3m",
-      "scene": "123",
-      "title": "Dusk intersection",
-      "frames": 198,
-      "fps": 10,
-      "duration_s": 19.8,
-      "shift_m": -3.0,
-      "sample_id": "123_cam0_traj_trans_x-3.0",
-      "media_source": {
-        "ours": "/mnt/public-data-a1/user/jiayixu/projects/FreeVS/baseline_compare/dist/media/experiments_full/m4/123_cam0_traj_trans_x-3.0.mp4",
-        "source": "/mnt/public-data-a1/user/jiayixu/projects/FreeVS/baseline_compare/dist/media/experiments_full/gt/123_cam0_traj_trans_x-3.0.mp4"
-      },
-      "inference_source": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/experiments/s3_14b_m4_dmd_step1000/123_cam0_traj_trans_x-3.0/generated.mp4",
-      "camera_poses": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/test_data/vis_data/waymo_validation_123_left3/123/cam_0/traj_trans_x-3.0/camera_pose.npz",
-      "camera_poses_sha256": "2d562fa32ac29f27336462394d78c0f6e42ddeb4706622710827fd6d56caab80",
-      "source_metadata": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/experiments/s3_14b_m4_dmd_step1000/123_cam0_traj_trans_x-3.0/input_metadata.jsonl",
+      "id": "view-1",
+      "scene": "152",
+      "title": "Palm-lined boulevard",
+      "duration_s": 21,
+      "frames": 630,
+      "fps": 30,
+      "group": "original",
+      "original_git_revision": "b7f3796",
+      "camera_pose_mode": "illustrated",
       "media_sha256": {
-        "ours": "670fefdf5173326e91bad3b3e8467f945ce745599e48fb5d3d19df2fd2ae6c8c",
-        "source": "3c0f2012544ca936b0b1118c6dd89d230fbbec6e348113951f008b06a45effc0"
-      },
-      "trajectory_mode": "fixed_lateral_translation"
+        "source": "f6a59ab81042bf6cabd6befc577827b6430761b8dd4922c7de5489ffb2afe825",
+        "ours": "e4c85555d8c11ab39a864e3cd951a705e3d228fcdcecff814186815173904d9e"
+      }
     },
     {
       "id": "view-m4-139-right4m",
@@ -323,5 +323,5 @@
       "trajectory_mode": "fixed_lateral_translation"
     }
   ],
-  "ordering": "The original five examples first, followed by ten 8765 M4 examples; duplicate scene 152 omitted."
+  "ordering": "Dusk intersection first; swapped with the original Palm-lined boulevard; all other positions retained."
 }
