@@ -1,261 +1,107 @@
 {
-  "dataset": "nuScenes official validation",
+  "dataset": "nuScenes lane-change-and-hold sequences",
   "section": "long-horizon",
-  "inference": "14B DMD, 4 steps; full continuous drive with rolling self history; smooth complete lane changes and steering orientation",
-  "continuity": "Unique native CAM_FRONT sample_data.next records, exact per-camera ego poses and original sensor timestamps. Source and generated media preserve irregular frame intervals; every decoded video frame is unique.",
-  "camera_poses": "Exact source and target poses retained. Smooth target trajectories evaluated at native timestamps; camera visualization interpolates on the same actual-time axis.",
+  "inference": "14B DMD, 4 steps; checkpoint recorded per example; continuous drive with rolling self history; one lane change followed by holding the adjacent lane.",
+  "continuity": "Unique source frames retained at native speed and native CAM_FRONT timestamps.",
+  "camera_poses": "Actual metric source and target cameras from lane-change inference; every example has at least a 3-meter lateral transition.",
   "examples": [
     {
-      "id": "long-nuscenes-urban-flyover-cut-native-qwen40",
-      "title": "City avenue lane change",
-      "source_scenes": [
-        409,
-        410
+      "id": "long-nuscenes-sunny-lane-hold-m4",
+      "title": "Sunny boulevard",
+      "dataset": "nuScenes",
+      "run": "outputs/nuscenes-lanehold-m4-20261127/sunny_boulevard",
+      "frames": 442,
+      "duration_s": 37.35,
+      "source_names": [
+        "scene-0799",
+        "scene-0800"
       ],
+      "source_scenes": [
+        619,
+        620
+      ],
+      "lane_change_seconds": [
+        8,
+        14
+      ],
+      "lateral_right_m": 3.0,
+      "return_seconds": null,
+      "trajectory_mode": "right_lane_change_then_hold",
+      "checkpoint": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/logs_distillation/14b/s3_dmd_14b_480p_1k_warmup100/checkpoints/step-1000.safetensors",
+      "num_inference_steps": 4,
+      "confidence_filter_enabled": true,
+      "camera_trajectory_sha256": "abc9cd645cd214a12817e01022fca6e497a7bf464e5e9f1dd1f7967d650e8e32",
+      "timing": "VFR; one frame per native CAM_FRONT record, internal generation padding removed",
+      "maximum_media_pts_error_s": 0.0,
+      "media_sha256": {
+        "source": "f203240972d06f0314a7ac004fdadd034806c31a1abf22453b1a34bb48ce67e9",
+        "ours": "9fca769beaed6c978390ee0af7c57e605cc655850125188b1e0e6d2994abae5a"
+      }
+    },
+    {
+      "id": "long-nuscenes-city-lane-hold-m4",
+      "title": "City avenue beneath flyover",
+      "dataset": "nuScenes",
+      "run": "outputs/nuscenes-lanehold-m4-20261127/urban_flyover",
+      "frames": 377,
+      "duration_s": 31.85,
       "source_names": [
         "scene-0519",
         "scene-0520"
       ],
-      "frames": 377,
-      "nominal_average_fps": 11.84251968503937,
-      "duration_s": 31.849999999999998,
-      "timing": "Variable frame durations from native CAM_FRONT timestamps; no repeated or interpolated image frames",
-      "unique_camera_tokens": 377,
-      "unique_image_hashes": 377,
-      "duplicate_source_frames": 0,
-      "maximum_media_pts_error_s": 0.0,
-      "distance_m": 228.3506506181734,
-      "joins": [
-        {
-          "from_scene": 409,
-          "to_scene": 410,
-          "gap_s": 0.05
-        }
-      ],
-      "run": "results_infer/nuscenes_qwen40_long_14b4_20261126/urban_flyover",
-      "lateral_right_m": 3.5,
-      "camera_trajectory_sha256": "b177caa716e8a3d9da8b4f540f4e1b2cd752a0d594cb89c7196fdbeb89976849",
-      "trajectory_mode": "full_right_lane_change_then_hold",
-      "lane_change_seconds": [
-        8,
-        16
-      ],
-      "return_seconds": null,
-      "geometry_checks": {
-        "annotation": true,
-        "measured_lidar": true,
-        "prepared_render_points": true,
-        "interpolated_samples": 3761
-      },
-      "media_sha256": {
-        "source": "b2835af6be7e923a5214d721e0f9ab3e2111cfc9cc88be2fc94f1f63675bd436",
-        "ours": "8466e7a9495b57754146b2773647cb96e9de48dfc5dec4d869d741fab294c5a0"
-      },
-      "trim_reason": "Ends at exactly the original camera token selected by the user; stop at end.",
-      "caption_model": "Qwen/Qwen3-VL-8B-Instruct",
-      "caption_words": 43,
-      "prompt": "The camera advances forward, smoothly shifts right into an adjacent lane, then continues straight. It passes under a concrete overpass, alongside parked cars, a black metal fence, and tall buildings under bright daylight. A white van and a police SUV are visible ahead.",
-      "caption_source_frames": 16,
-      "caption_manually_edited": false
-    },
-    {
-      "id": "long-nuscenes-green-boulevard-native-qwen40",
-      "title": "Boulevard lane change",
       "source_scenes": [
-        616,
-        617
+        409,
+        410
       ],
-      "source_names": [
-        "scene-0796",
-        "scene-0797"
-      ],
-      "frames": 465,
-      "nominal_average_fps": 11.821656050955413,
-      "duration_s": 39.35,
-      "timing": "Variable frame durations from native CAM_FRONT timestamps; no repeated or interpolated image frames",
-      "unique_camera_tokens": 465,
-      "unique_image_hashes": 465,
-      "duplicate_source_frames": 0,
-      "maximum_media_pts_error_s": 0.0,
-      "distance_m": 327.60269737960334,
-      "joins": [
-        {
-          "from_scene": 616,
-          "to_scene": 617,
-          "gap_s": 0.100004
-        }
-      ],
-      "run": "results_infer/nuscenes_qwen40_long_14b4_20261126/green_boulevard",
-      "lateral_right_m": 3.2,
-      "camera_trajectory_sha256": "86d870525fd0259a38dd7c2a9e97be48ffbe36e1fc8ce42eb7baa183db1d0a8a",
-      "trajectory_mode": "full_right_lane_change_then_return",
       "lane_change_seconds": [
         0,
-        4
+        6
       ],
-      "return_seconds": [
-        7,
-        11
-      ],
-      "geometry_checks": {
-        "annotation": true,
-        "measured_lidar": true,
-        "prepared_render_points": true,
-        "interpolated_samples": 4641
-      },
-      "media_sha256": {
-        "source": "042b8995e55ca769f72572ac91d952d016505e1a2ac1391e0edae7e820a2c3ac",
-        "ours": "dfe02a801c53e53c4aa74056f6b480a70c5eeca60bc9c6801bae19eeb61565e8"
-      },
-      "caption_model": "Qwen/Qwen3-VL-8B-Instruct",
-      "caption_words": 43,
-      "prompt": "The camera advances forward, smoothly shifts right into an adjacent lane, then returns to the original lane. It follows a tree-lined road with white lane markings, passing pedestrians, vehicles, and buildings under clear daylight. A blue car and silver van are visible ahead.",
-      "caption_source_frames": 16,
-      "caption_manually_edited": false
-    },
-    {
-      "id": "long-nuscenes-city-frontage-native-qwen40",
-      "title": "City frontage lane change",
-      "source_scenes": [
-        80
-      ],
-      "source_names": [
-        "scene-0098"
-      ],
-      "frames": 228,
-      "nominal_average_fps": 11.85378590078329,
-      "duration_s": 19.25,
-      "timing": "Variable frame durations from native CAM_FRONT timestamps; no repeated or interpolated image frames",
-      "unique_camera_tokens": 228,
-      "unique_image_hashes": 228,
-      "duplicate_source_frames": 0,
-      "maximum_media_pts_error_s": 0.0,
-      "distance_m": 207.67383589091605,
-      "joins": [],
-      "run": "results_infer/nuscenes_qwen40_long_14b4_20261126/city_frontage",
-      "lateral_right_m": -3.2,
-      "camera_trajectory_sha256": "961a366dcad9d978fb275fdb9c025dcaf16c6a7c26eb9e266aa60d61480dc1f8",
-      "trajectory_mode": "full_left_lane_change_then_hold",
-      "lane_change_seconds": [
-        4,
-        12
-      ],
-      "return_seconds": null,
-      "geometry_checks": {
-        "annotation": true,
-        "measured_lidar": true,
-        "prepared_render_points": true,
-        "interpolated_samples": 2271
-      },
-      "media_sha256": {
-        "source": "45c6874e9ebf2feaa5ba1a6ba9969c82b6bfc012a5b968f0f0885de2e27b6657",
-        "ours": "28335e8e418d73a202ac6d8b68d6ab3f6c558faeae527b50f0bd34a43235eb1a"
-      },
-      "caption_model": "Qwen/Qwen3-VL-8B-Instruct",
-      "caption_words": 40,
-      "prompt": "A car moves forward, smoothly shifts left into an adjacent lane, then continues straight. It passes parked cars, traffic lights, pedestrians, and a modern building with vertical slats under an overcast sky. Road markings guide its path through urban traffic.",
-      "caption_source_frames": 16,
-      "caption_manually_edited": false
-    },
-    {
-      "id": "long-nuscenes-civic-avenue-native-qwen40",
-      "title": "Civic district lane change",
-      "source_scenes": [
-        729,
-        730
-      ],
-      "source_names": [
-        "scene-0962",
-        "scene-0963"
-      ],
-      "frames": 469,
-      "nominal_average_fps": 11.848101265822784,
-      "duration_s": 39.6,
-      "timing": "Variable frame durations from native CAM_FRONT timestamps; no repeated or interpolated image frames",
-      "unique_camera_tokens": 469,
-      "unique_image_hashes": 469,
-      "duplicate_source_frames": 0,
-      "maximum_media_pts_error_s": 0.0,
-      "distance_m": 167.7816503674798,
-      "joins": [
-        {
-          "from_scene": 729,
-          "to_scene": 730,
-          "gap_s": 0.049986
-        }
-      ],
-      "run": "results_infer/nuscenes_qwen40_long_14b4_20261126/civic_avenue",
       "lateral_right_m": 3.2,
-      "camera_trajectory_sha256": "7381b9f8148363a91fcdbe39a254a5df52a0ae35a37903f6b234a87989e2a5b6",
-      "trajectory_mode": "full_right_lane_change_then_return",
+      "return_seconds": null,
+      "trajectory_mode": "right_lane_change_then_hold",
+      "checkpoint": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/logs_distillation/14b/s3_dmd_14b_480p_1k_warmup100/checkpoints/step-1000.safetensors",
+      "num_inference_steps": 4,
+      "confidence_filter_enabled": false,
+      "camera_trajectory_sha256": "a7b4897eaae2b54b6aa6acb05db5247e7609f7a9151ee3000698c2ac14527e72",
+      "timing": "VFR; one frame per native CAM_FRONT record, internal generation padding removed",
+      "maximum_media_pts_error_s": 0.0,
+      "media_sha256": {
+        "source": "b2835af6be7e923a5214d721e0f9ab3e2111cfc9cc88be2fc94f1f63675bd436",
+        "ours": "aee0e049a120ea5272aac91ae57a6e349bee68090fad1a21ca6f236508612dcf"
+      }
+    },
+    {
+      "id": "long-nuscenes-rainy-downtown-hold",
+      "title": "Rainy downtown",
+      "dataset": "nuScenes",
+      "run": "../Vista4Driving/results_infer/nuscenes_replacements_14b4_20261126/rainy_downtown",
+      "frames": 238,
+      "duration_s": 19.949882,
+      "source_names": [
+        "scene-0904"
+      ],
+      "source_scenes": [
+        690
+      ],
       "lane_change_seconds": [
         2,
         8
       ],
-      "return_seconds": [
-        14,
-        20
-      ],
-      "geometry_checks": {
-        "annotation": true,
-        "measured_lidar": true,
-        "prepared_render_points": true,
-        "interpolated_samples": 4681
-      },
-      "media_sha256": {
-        "source": "e08a34282525cfcf5a2a0f31c036d3d299637978b0ff04640b05cb7375e583c5",
-        "ours": "ba10a3fe259cdd5ddc6aecd0599abba2124ce532bef1372646d237fc736e0d06"
-      },
-      "caption_model": "Qwen/Qwen3-VL-8B-Instruct",
-      "caption_words": 40,
-      "prompt": "The camera advances forward, smoothly shifts right into an adjacent lane, then returns to the original lane. It passes under traffic lights, alongside modern buildings, past trees, and observes other vehicles and pedestrians on a multi-lane road under overcast skies.",
-      "caption_source_frames": 16,
-      "caption_manually_edited": false
-    },
-    {
-      "id": "long-nuscenes-office-avenue-native-qwen40",
-      "title": "Office district lane change",
-      "source_scenes": [
-        75
-      ],
-      "source_names": [
-        "scene-0093"
-      ],
-      "frames": 229,
-      "nominal_average_fps": 11.93717277486911,
-      "duration_s": 19.200000000000003,
-      "timing": "Variable frame durations from native CAM_FRONT timestamps; no repeated or interpolated image frames",
-      "unique_camera_tokens": 229,
-      "unique_image_hashes": 229,
-      "duplicate_source_frames": 0,
-      "maximum_media_pts_error_s": 0.0,
-      "distance_m": 164.02230591951002,
-      "joins": [],
-      "run": "results_infer/nuscenes_qwen40_long_14b4_20261126/office_avenue",
       "lateral_right_m": -3.2,
-      "camera_trajectory_sha256": "85d719bb4ffecd0b9956053b7970f302edf3cf4af1cf7af4729531d5141e18c2",
-      "trajectory_mode": "full_left_lane_change_then_hold",
-      "lane_change_seconds": [
-        4,
-        12
-      ],
       "return_seconds": null,
-      "geometry_checks": {
-        "annotation": true,
-        "measured_lidar": true,
-        "prepared_render_points": true,
-        "interpolated_samples": 2281
-      },
+      "trajectory_mode": "full_left_lane_change_then_hold",
+      "checkpoint": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/logs_distillation/14b/s3_dmd_14b_480p_1k_warmup100/checkpoints/step-400.safetensors",
+      "num_inference_steps": 4,
+      "confidence_filter_enabled": null,
+      "camera_trajectory_sha256": "753b9be1120d2d2f05a22f5c016ac6cf8dc28493fb0ef362328c7675b0174149",
+      "timing": "VFR; one frame per native CAM_FRONT record, internal generation padding removed",
+      "maximum_media_pts_error_s": 0.0,
       "media_sha256": {
-        "source": "1f1d4325645e3974075b55dc574722f091d8f984d8ad4952ed55f1125faf1649",
-        "ours": "01b43d3711098f50c4bbba7b8f396ea9ddd33fd947ce633bbe08ed69b1e763f7"
-      },
-      "caption_model": "Qwen/Qwen3-VL-8B-Instruct",
-      "caption_words": 40,
-      "prompt": "The camera advances through an urban intersection, smoothly shifts left into an adjacent lane, then continues straight. Visible are traffic lights, multi-lane roads, buildings, parked cars, a bus, and a fire hydrant. Overcast skies cast diffuse light across the scene.",
-      "caption_source_frames": 16,
-      "caption_manually_edited": false
+        "source": "35ca19e0e01da744603f1d88cbb334a19c2e88a60dbf343963c3261ef31df06e",
+        "ours": "34db21f665141f29a118011ab7a2d520407e3f77ed3a17026594a3d94407589a"
+      }
     }
   ],
-  "captioning": "Per-scene Qwen3-VL-8B-Instruct caption, 38-45 English words; 16 original images with native timestamps and actual prescribed trajectory; model output used verbatim."
+  "captioning": "Per-scene inference provenance is recorded in each entry. Replacement media retains the original completed runs."
 }

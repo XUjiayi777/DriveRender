@@ -23,6 +23,7 @@
     'view-3': { seconds: 21, sampleSeconds: .75, length: 63, center: straight, offset: rightAtEnd, lateralScale: 1 },
     ...window.waymoDrivingPoses,
     ...window.nuscenesLongDrivingPoses,
+    ...window.t2LongDrivingPoses,
   };
   const sourceColor = '#2885b0';
   const renderColor = '#b57d20';
