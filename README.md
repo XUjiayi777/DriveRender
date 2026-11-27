@@ -1,6 +1,6 @@
 # DriveRender 项目页
 
-`page` 是静态网站分支。首屏展示论文 *DriveRender: Geometry-Grounded Few-Step Generative Rendering for Driving Scenes* 和真实街景点云 teaser，接着展示 Abstract、大视角变化示例、渲染质量与速度、RealityView，最后为 Citation。RealityView 位于 Citation 之前：左侧 Input 展示五路原始相机画面，右侧固定展示 14B DMD 四步生成结果，不提供模型切换。
+`page` 是静态网站分支。首屏展示论文 *DriveRender: Geometry-Grounded Few-Step Generative Rendering for Driving Scenes* 和真实街景点云 teaser，接着展示 Abstract、大视角变化示例、Long Horizon、渲染质量与速度、RealityView，最后为 Citation。RealityView 位于 Citation 之前：左侧 Input 展示五路原始相机画面，右侧固定展示 14B DMD 四步生成结果，不提供模型切换。
 
 在本分支根目录执行以下命令，然后打开 `http://127.0.0.1:8000/`。浏览器直接加载 HTML、CSS、JavaScript 和预渲染媒体，预览时无需 CARLA 或 GPU。
 
@@ -153,7 +153,7 @@ RealityView 的三个 CARLA 例子来自 `fsd` 工作区的 `carla/preview-site/
 
 ### Waymo orbit 与多视角 GT
 
-Real-world orbit 提供 Waymo 152、001、183 三个场景，固定展示 14B DMD 四步生成结果，不提供模型切换。切换场景时保留当前时间和播放状态。左侧 Input 将前左、正前、前右、侧左、侧右五路原始相机画面按车身方位排列，右侧 RealityView 展示生成的新视角。两路视频均为 10 fps、19 秒，网页加载后同步静音自动播放，即使 RealityView 尚未滚动到视口也会启动；用户可用同一个播放与进度控制暂停、继续或拖动，切换场景保留播放状态。播放器在播放期间校正时间偏差，切到其他标签页时暂停。
+Real-world orbit 提供 Waymo 152、183 两个场景，固定展示 14B DMD 四步生成结果，不提供模型切换。切换场景时保留当前时间和播放状态。左侧 Input 将前左、正前、前右、侧左、侧右五路原始相机画面按车身方位排列，右侧 RealityView 展示生成的新视角。两路视频均为 10 fps、19 秒，网页加载后同步静音自动播放，即使 RealityView 尚未滚动到视口也会启动；用户可用同一个播放与进度控制暂停、继续或拖动，切换场景保留播放状态。播放器在播放期间校正时间偏差，切到其他标签页时暂停。
 
 页面资源位于 `assets/realityview/orbit/`，`source.json` 记录模型、输入路径与帧数。源素材在 Vista4Driving 工作区；从 `page` 分支根目录运行以下命令可重新导出：
 
@@ -166,7 +166,7 @@ python tools/realityview/export_waymo152_orbit.py \
 
 ## 驾驶示例
 
-NVS 的三个例子依次显示 Source view、Camera pose 和 DriveRender。Long Horizon 的两个例子依次显示 DriveRender、Camera pose 和 Ground truth，后者是原相机的实拍视频。两节各显示五张示例卡，空位标为 unavailable。两侧视频以 4:3 居中裁剪。实拍视频的蓝框、DriveRender 视频的金框分别对应中央相机轨迹的颜色。
+NVS 的五个例子依次显示 Source view、Camera pose 和 DriveRender。Long Horizon 位于 NVS 之后，提供五个 nuScenes 连续驾驶例子，依次显示 DriveRender、Camera pose 和 Source view，后者是原相机的实拍视频。两节均可通过下方五张示例卡切换场景。两侧视频以 4:3 居中裁剪。实拍视频的蓝框、DriveRender 视频的金框分别对应中央相机轨迹的颜色。
 
 两组播放器使用 `assets/driving-demos/` 中的成对视频和缩略图，相机图底部的按钮和进度条同步控制两路视频与轨迹动画。蓝、金两根折线分别将两个相机线框连到对应的视频边框。视频来自制作素材第 02、03 节，每对保持同样的裁切、帧率和时长。轨迹示意使用素材中的相机运动信息。NVS 直接跟随相机，Long Horizon 开场先从上方显示两条完整轨迹，再平滑拉近到两个移动的相机线框。
 

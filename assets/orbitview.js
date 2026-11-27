@@ -17,7 +17,6 @@
   const mediaVersion = '?v=orbit-playback-v2';
   const scenes = {
     '152': 'Tree-lined avenue',
-    '001': 'Sunlit residential street',
     '183': 'Sunny boulevard',
   };
   let active = '';
