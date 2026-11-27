@@ -1,12 +1,327 @@
 {
   "dataset": "Waymo validation",
   "section": "viewpoints",
-  "original_examples_provenance": "Original supplemental video rows 1–3, matched to edit_driverender_three_cases.py and verified against the source videos.",
+  "source_gallery": "http://localhost:8765/#experiment-section",
+  "source_manifest": "/mnt/public-data-a1/user/jiayixu/projects/FreeVS/baseline_compare/dist/experiments.json",
+  "source_manifest_sha256": "c488855e2ae96589013f4b17ccf543dffbf22569095f14bf461a0df35545daf5",
+  "inference": {
+    "model": "14B",
+    "num_inference_steps": 4,
+    "sampler": "dmd",
+    "checkpoint": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/logs_distillation/14b/s3_dmd_14b_480p_1k_warmup100/checkpoints/step-1000.safetensors",
+    "seed": 0,
+    "scope": "Ten appended 8765 M4 examples"
+  },
+  "continuity": "Original five examples retained; appended M4/GT videos copied byte-for-byte from the 8765 gallery.",
+  "presentation": "Each thumbnail has a short scene caption only.",
   "examples": [
-    {"id": "view-1", "scene": "152", "title": "Palm-lined boulevard"},
-    {"id": "view-2", "scene": "117", "title": "Hillside boulevard"},
-    {"id": "view-3", "scene": "051", "title": "Urban intersection"},
-    {"id": "view-waymo022-smooth", "scene": "022", "title": "Downtown tram corridor", "inference": "Full scene, 198 frames at 10 fps, 14B DMD 4 steps; smoothed camera translation and orientation", "run": "results_infer/waymo022_smooth_fullscene_14b4_20261126/022"},
-    {"id": "view-waymo050", "scene": "050", "title": "Palm-lined suburban road"}
-  ]
+    {
+      "id": "view-1",
+      "scene": "152",
+      "title": "Palm-lined boulevard",
+      "duration_s": 21,
+      "frames": 630,
+      "fps": 30,
+      "group": "original",
+      "original_git_revision": "b7f3796",
+      "camera_pose_mode": "illustrated",
+      "media_sha256": {
+        "source": "f6a59ab81042bf6cabd6befc577827b6430761b8dd4922c7de5489ffb2afe825",
+        "ours": "e4c85555d8c11ab39a864e3cd951a705e3d228fcdcecff814186815173904d9e"
+      }
+    },
+    {
+      "id": "view-2",
+      "scene": "117",
+      "title": "Hillside boulevard",
+      "duration_s": 21,
+      "frames": 630,
+      "fps": 30,
+      "group": "original",
+      "original_git_revision": "b7f3796",
+      "camera_pose_mode": "illustrated",
+      "media_sha256": {
+        "source": "915618a2213bccd2432bb8dcbfd9bfd9d495e7f29f5f5ab9a0621b2dbf5ff982",
+        "ours": "7cff97c03bce0f675e61b5404ff925a56186a11a28b1eddb99339fe0d119b93d"
+      }
+    },
+    {
+      "id": "view-3",
+      "scene": "051",
+      "title": "Urban intersection",
+      "duration_s": 21,
+      "frames": 630,
+      "fps": 30,
+      "group": "original",
+      "original_git_revision": "b7f3796",
+      "camera_pose_mode": "illustrated",
+      "media_sha256": {
+        "source": "777b2386e1cd786df9bbcc05f7457e0920771388b2064197fdccb0ab987060ac",
+        "ours": "41b30fb93ee1e096e1c78c8e3f5afb7a2211a376882b521240ad2c4ae315f197"
+      }
+    },
+    {
+      "id": "view-waymo022-smooth",
+      "scene": "022",
+      "title": "Downtown tram corridor",
+      "inference": "Full scene, 198 frames at 10 fps, 14B DMD 4 steps; smoothed camera translation and orientation",
+      "run": "results_infer/waymo022_smooth_fullscene_14b4_20261126/022",
+      "duration_s": 19.8,
+      "frames": 198,
+      "fps": 10,
+      "group": "original",
+      "original_git_revision": "b7f3796",
+      "camera_pose_mode": "metric",
+      "media_sha256": {
+        "source": "98825d12a20d63af2896b2d124144c642e58f5a6a973d489beab81b96cd4bc10",
+        "ours": "b459274a820447aff33d033cb31c89623dec68f2c44dd5e4d7445d08d0fbc16f"
+      }
+    },
+    {
+      "id": "view-waymo050",
+      "scene": "050",
+      "title": "Palm-lined suburban road",
+      "duration_s": 19.8,
+      "frames": 198,
+      "fps": 10,
+      "group": "original",
+      "original_git_revision": "b7f3796",
+      "camera_pose_mode": "metric",
+      "media_sha256": {
+        "source": "8d376fe50a96ae3fe20c2a9c4994a8ff7f197815baef3321e9aee9a1313b92d9",
+        "ours": "a67f16a4e73299450bffda1e1842afe38910d9acda7a929ffc9d3965a99945cc"
+      }
+    },
+    {
+      "id": "view-m4-001-left3m",
+      "scene": "001",
+      "title": "Residential street",
+      "frames": 198,
+      "fps": 10,
+      "duration_s": 19.8,
+      "shift_m": -3.0,
+      "sample_id": "001_cam0_traj_trans_x-3.0",
+      "media_source": {
+        "ours": "/mnt/public-data-a1/user/jiayixu/projects/FreeVS/baseline_compare/dist/media/experiments_full/m4/001_cam0_traj_trans_x-3.0.mp4",
+        "source": "/mnt/public-data-a1/user/jiayixu/projects/FreeVS/baseline_compare/dist/media/experiments_full/gt/001_cam0_traj_trans_x-3.0.mp4"
+      },
+      "inference_source": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/experiments/s3_14b_m4_dmd_step1000/001_cam0_traj_trans_x-3.0/generated.mp4",
+      "camera_poses": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/test_data/vis_data/waymo_validation_001_left3/001/cam_0/traj_trans_x-3.0/camera_pose.npz",
+      "camera_poses_sha256": "0dc8c3859327855ea5fb1f337b3fe71c69d8224e3fb083056e9cce7d78115d23",
+      "source_metadata": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/experiments/s3_14b_m4_dmd_step1000/001_cam0_traj_trans_x-3.0/input_metadata.jsonl",
+      "media_sha256": {
+        "ours": "8c99a01eaf28b2e86e19d60eff2961593cac8508acb4da7f28130ed8a44cf8bf",
+        "source": "e857bf8edb2de17dfda110f29470fe95f3e559e65fa00d53754935aea8bcff36"
+      },
+      "trajectory_mode": "fixed_lateral_translation"
+    },
+    {
+      "id": "view-m4-025-left4m",
+      "scene": "025",
+      "title": "Wide urban intersection",
+      "frames": 199,
+      "fps": 10,
+      "duration_s": 19.9,
+      "shift_m": -4.0,
+      "sample_id": "025_cam0_traj_trans_x-4.0",
+      "media_source": {
+        "ours": "/mnt/public-data-a1/user/jiayixu/projects/FreeVS/baseline_compare/dist/media/experiments_full/m4/025_cam0_traj_trans_x-4.0.mp4",
+        "source": "/mnt/public-data-a1/user/jiayixu/projects/FreeVS/baseline_compare/dist/media/experiments_full/gt/025_cam0_traj_trans_x-4.0.mp4"
+      },
+      "inference_source": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/experiments/s3_14b_m4_dmd_step1000/025_cam0_traj_trans_x-4.0/generated.mp4",
+      "camera_poses": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/test_data/vis_data/waymo_validation_025_left4/025/cam_0/traj_trans_x-4.0/camera_pose.npz",
+      "camera_poses_sha256": "7789e1ff8019b2c9e1824b3b2a69cf45847a6a39ecb0cacc07250384366d6e2b",
+      "source_metadata": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/experiments/s3_14b_m4_dmd_step1000/025_cam0_traj_trans_x-4.0/input_metadata.jsonl",
+      "media_sha256": {
+        "ours": "130ff2f2b71c6f0e88855a8419f933a63551454ec2903fa2e1076632bd32b04c",
+        "source": "d6840a2a763e782e0d70e376bc57d46fcb92cfe4fad7d24b5f4db2abc07d34ed"
+      },
+      "trajectory_mode": "fixed_lateral_translation"
+    },
+    {
+      "id": "view-m4-074-right3m",
+      "scene": "074",
+      "title": "Palm-lined junction",
+      "frames": 199,
+      "fps": 10,
+      "duration_s": 19.9,
+      "shift_m": 3.0,
+      "sample_id": "074_cam0_traj_trans_x+3.0",
+      "media_source": {
+        "ours": "/mnt/public-data-a1/user/jiayixu/projects/FreeVS/baseline_compare/dist/media/experiments_full/m4/074_cam0_traj_trans_x+3.0.mp4",
+        "source": "/mnt/public-data-a1/user/jiayixu/projects/FreeVS/baseline_compare/dist/media/experiments_full/gt/074_cam0_traj_trans_x+3.0.mp4"
+      },
+      "inference_source": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/experiments/s3_14b_m4_dmd_step1000/074_cam0_traj_trans_x+3.0/generated.mp4",
+      "camera_poses": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/test_data/vis_data/waymo_validation_074_right3/074/cam_0/traj_trans_x+3.0/camera_pose.npz",
+      "camera_poses_sha256": "54da274bad36c6bab62349499fb30ec83b649f446f53159a2488d31258cf284a",
+      "source_metadata": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/experiments/s3_14b_m4_dmd_step1000/074_cam0_traj_trans_x+3.0/input_metadata.jsonl",
+      "media_sha256": {
+        "ours": "313a4444230080c160e829cb363565cd79e0d8e62a8b7218dba7389940771061",
+        "source": "8508f0e0537b5bcb6d164249c5171ec80775cd92601660be74e2921a2a41e521"
+      },
+      "trajectory_mode": "fixed_lateral_translation"
+    },
+    {
+      "id": "view-m4-087-left3m",
+      "scene": "087",
+      "title": "Freeway traffic",
+      "frames": 199,
+      "fps": 10,
+      "duration_s": 19.9,
+      "shift_m": -3.0,
+      "sample_id": "087_cam0_traj_trans_x-3.0",
+      "media_source": {
+        "ours": "/mnt/public-data-a1/user/jiayixu/projects/FreeVS/baseline_compare/dist/media/experiments_full/m4/087_cam0_traj_trans_x-3.0.mp4",
+        "source": "/mnt/public-data-a1/user/jiayixu/projects/FreeVS/baseline_compare/dist/media/experiments_full/gt/087_cam0_traj_trans_x-3.0.mp4"
+      },
+      "inference_source": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/experiments/s3_14b_m4_dmd_step1000/087_cam0_traj_trans_x-3.0/generated.mp4",
+      "camera_poses": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/test_data/vis_data/waymo_validation_087_left3/087/cam_0/traj_trans_x-3.0/camera_pose.npz",
+      "camera_poses_sha256": "4ba6b7576dd448c024f2600e61b72aaddf750936ae1f907cfc6f7a78a05bbec1",
+      "source_metadata": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/experiments/s3_14b_m4_dmd_step1000/087_cam0_traj_trans_x-3.0/input_metadata.jsonl",
+      "media_sha256": {
+        "ours": "842c96c294a5aadc924b73df69d137d99e7a9d645f639f12a8fdf3f211c75b4d",
+        "source": "a03f83dcb830c291fdc421844c96c197595681eadc69b577269e88501cfafba0"
+      },
+      "trajectory_mode": "fixed_lateral_translation"
+    },
+    {
+      "id": "view-m4-093-left4m",
+      "scene": "093",
+      "title": "Sunlit boulevard",
+      "frames": 198,
+      "fps": 10,
+      "duration_s": 19.8,
+      "shift_m": -4.0,
+      "sample_id": "093_cam0_traj_trans_x-4.0",
+      "media_source": {
+        "ours": "/mnt/public-data-a1/user/jiayixu/projects/FreeVS/baseline_compare/dist/media/experiments_full/m4/093_cam0_traj_trans_x-4.0.mp4",
+        "source": "/mnt/public-data-a1/user/jiayixu/projects/FreeVS/baseline_compare/dist/media/experiments_full/gt/093_cam0_traj_trans_x-4.0.mp4"
+      },
+      "inference_source": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/experiments/s3_14b_m4_dmd_step1000/093_cam0_traj_trans_x-4.0/generated.mp4",
+      "camera_poses": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/test_data/vis_data/waymo_validation_093_left4/093/cam_0/traj_trans_x-4.0/camera_pose.npz",
+      "camera_poses_sha256": "6c114071b7f93cca49b199a2624033e7d023a2d7e37160351d0b667af18aabe7",
+      "source_metadata": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/experiments/s3_14b_m4_dmd_step1000/093_cam0_traj_trans_x-4.0/input_metadata.jsonl",
+      "media_sha256": {
+        "ours": "181a7b054641408cc378346b37141610ffa5d1da99cdd4842da2990ff82d0d11",
+        "source": "19244eee1317693a1f88ef14a557837045d7da7eccc3b857004a153ca5f01630"
+      },
+      "trajectory_mode": "fixed_lateral_translation"
+    },
+    {
+      "id": "view-m4-123-left3m",
+      "scene": "123",
+      "title": "Dusk intersection",
+      "frames": 198,
+      "fps": 10,
+      "duration_s": 19.8,
+      "shift_m": -3.0,
+      "sample_id": "123_cam0_traj_trans_x-3.0",
+      "media_source": {
+        "ours": "/mnt/public-data-a1/user/jiayixu/projects/FreeVS/baseline_compare/dist/media/experiments_full/m4/123_cam0_traj_trans_x-3.0.mp4",
+        "source": "/mnt/public-data-a1/user/jiayixu/projects/FreeVS/baseline_compare/dist/media/experiments_full/gt/123_cam0_traj_trans_x-3.0.mp4"
+      },
+      "inference_source": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/experiments/s3_14b_m4_dmd_step1000/123_cam0_traj_trans_x-3.0/generated.mp4",
+      "camera_poses": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/test_data/vis_data/waymo_validation_123_left3/123/cam_0/traj_trans_x-3.0/camera_pose.npz",
+      "camera_poses_sha256": "2d562fa32ac29f27336462394d78c0f6e42ddeb4706622710827fd6d56caab80",
+      "source_metadata": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/experiments/s3_14b_m4_dmd_step1000/123_cam0_traj_trans_x-3.0/input_metadata.jsonl",
+      "media_sha256": {
+        "ours": "670fefdf5173326e91bad3b3e8467f945ce745599e48fb5d3d19df2fd2ae6c8c",
+        "source": "3c0f2012544ca936b0b1118c6dd89d230fbbec6e348113951f008b06a45effc0"
+      },
+      "trajectory_mode": "fixed_lateral_translation"
+    },
+    {
+      "id": "view-m4-139-right4m",
+      "scene": "139",
+      "title": "Palm-lined residential street",
+      "frames": 198,
+      "fps": 10,
+      "duration_s": 19.8,
+      "shift_m": 4.0,
+      "sample_id": "139_cam0_traj_trans_x+4.0",
+      "media_source": {
+        "ours": "/mnt/public-data-a1/user/jiayixu/projects/FreeVS/baseline_compare/dist/media/experiments_full/m4/139_cam0_traj_trans_x+4.0.mp4",
+        "source": "/mnt/public-data-a1/user/jiayixu/projects/FreeVS/baseline_compare/dist/media/experiments_full/gt/139_cam0_traj_trans_x+4.0.mp4"
+      },
+      "inference_source": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/experiments/s3_14b_m4_dmd_step1000/139_cam0_traj_trans_x+4.0/generated.mp4",
+      "camera_poses": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/test_data/vis_data/waymo_validation_139_right4/139/cam_0/traj_trans_x+4.0/camera_pose.npz",
+      "camera_poses_sha256": "427b9a8a0d74cb67bbaf84bc8e6b2d51fa1e3544ff8701720cd8973c99f0b05c",
+      "source_metadata": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/experiments/s3_14b_m4_dmd_step1000/139_cam0_traj_trans_x+4.0/input_metadata.jsonl",
+      "media_sha256": {
+        "ours": "d69cf2baaf4e833294752b8031ccf028ba379b8eac176eca381575c46d51b946",
+        "source": "f5c4ed981de653622da41257d63deda18ed83efab4132ae283a4dd68a7e98e9b"
+      },
+      "trajectory_mode": "fixed_lateral_translation"
+    },
+    {
+      "id": "view-m4-155-right4m",
+      "scene": "155",
+      "title": "Suburban bus stop",
+      "frames": 199,
+      "fps": 10,
+      "duration_s": 19.9,
+      "shift_m": 4.0,
+      "sample_id": "155_cam0_traj_trans_x+4.0",
+      "media_source": {
+        "ours": "/mnt/public-data-a1/user/jiayixu/projects/FreeVS/baseline_compare/dist/media/experiments_full/m4/155_cam0_traj_trans_x+4.0.mp4",
+        "source": "/mnt/public-data-a1/user/jiayixu/projects/FreeVS/baseline_compare/dist/media/experiments_full/gt/155_cam0_traj_trans_x+4.0.mp4"
+      },
+      "inference_source": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/experiments/s3_14b_m4_dmd_step1000/155_cam0_traj_trans_x+4.0/generated.mp4",
+      "camera_poses": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/test_data/vis_data/waymo_validation_155_right4/155/cam_0/traj_trans_x+4.0/camera_pose.npz",
+      "camera_poses_sha256": "cf44815007d4cdaa96a4d544163cb38a4a398a0f57b09ad01e397421d30e9780",
+      "source_metadata": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/experiments/s3_14b_m4_dmd_step1000/155_cam0_traj_trans_x+4.0/input_metadata.jsonl",
+      "media_sha256": {
+        "ours": "a3d70912b7a746c96374bfafecdc585a83058edb761a7472197193bde6537d77",
+        "source": "24b6a237b5291dfeb4286cb6cdc1967d97a999dc17204089170abb0761fbe322"
+      },
+      "trajectory_mode": "fixed_lateral_translation"
+    },
+    {
+      "id": "view-m4-178-left3m",
+      "scene": "178",
+      "title": "Tree-lined boulevard",
+      "frames": 198,
+      "fps": 10,
+      "duration_s": 19.8,
+      "shift_m": -3.0,
+      "sample_id": "178_cam0_traj_trans_x-3.0",
+      "media_source": {
+        "ours": "/mnt/public-data-a1/user/jiayixu/projects/FreeVS/baseline_compare/dist/media/experiments_full/m4/178_cam0_traj_trans_x-3.0.mp4",
+        "source": "/mnt/public-data-a1/user/jiayixu/projects/FreeVS/baseline_compare/dist/media/experiments_full/gt/178_cam0_traj_trans_x-3.0.mp4"
+      },
+      "inference_source": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/experiments/s3_14b_m4_dmd_step1000/178_cam0_traj_trans_x-3.0/generated.mp4",
+      "camera_poses": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/test_data/vis_data/waymo_validation_178_left3/178/cam_0/traj_trans_x-3.0/camera_pose.npz",
+      "camera_poses_sha256": "9218e3179c29c41072b5d86456a42651e5c5a735d56ae9eef7a14ebdf50f5d2b",
+      "source_metadata": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/experiments/s3_14b_m4_dmd_step1000/178_cam0_traj_trans_x-3.0/input_metadata.jsonl",
+      "media_sha256": {
+        "ours": "07eef283c787cd3da14bc8f02a5929b68994a26f3c99719e02ff1b3db013b782",
+        "source": "ef08ee9643938f355dc1376dfe3deab835275d2789b23b0bc985593bb93b1390"
+      },
+      "trajectory_mode": "fixed_lateral_translation"
+    },
+    {
+      "id": "view-m4-183-left3m",
+      "scene": "183",
+      "title": "Divided urban avenue",
+      "frames": 199,
+      "fps": 10,
+      "duration_s": 19.9,
+      "shift_m": -3.0,
+      "sample_id": "183_cam0_traj_trans_x-3.0",
+      "media_source": {
+        "ours": "/mnt/public-data-a1/user/jiayixu/projects/FreeVS/baseline_compare/dist/media/experiments_full/m4/183_cam0_traj_trans_x-3.0.mp4",
+        "source": "/mnt/public-data-a1/user/jiayixu/projects/FreeVS/baseline_compare/dist/media/experiments_full/gt/183_cam0_traj_trans_x-3.0.mp4"
+      },
+      "inference_source": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/experiments/s3_14b_m4_dmd_step1000/183_cam0_traj_trans_x-3.0/generated.mp4",
+      "camera_poses": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/test_data/vis_data/waymo_validation_183_left3/183/cam_0/traj_trans_x-3.0/camera_pose.npz",
+      "camera_poses_sha256": "260e4716298639eebbeb92bf0b40d8eae4258e3e64345b73c4ff3e6cd3228a20",
+      "source_metadata": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/experiments/s3_14b_m4_dmd_step1000/183_cam0_traj_trans_x-3.0/input_metadata.jsonl",
+      "media_sha256": {
+        "ours": "9838275e5248a683df5cfc39c3e7d42f56ce916bde41ccc56c8bc9dd93bb52aa",
+        "source": "a62bc819405001eb8b31d9184a23a452322a4f0f740b4d7e2acbe59d0d1f35f6"
+      },
+      "trajectory_mode": "fixed_lateral_translation"
+    }
+  ],
+  "ordering": "The original five examples first, followed by ten 8765 M4 examples; duplicate scene 152 omitted."
 }

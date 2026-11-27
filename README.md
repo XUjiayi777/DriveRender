@@ -166,9 +166,32 @@ python tools/realityview/export_waymo152_orbit.py \
 
 ## 驾驶示例
 
-NVS 的五个例子依次显示 Source view、Camera pose 和 DriveRender。Long Horizon 位于 NVS 之后，提供五个 nuScenes 连续驾驶例子，依次显示 DriveRender、Camera pose 和 Source view，后者是原相机的实拍视频。两节均可通过下方五张示例卡切换场景。两侧视频以 4:3 居中裁剪。实拍视频的蓝框、DriveRender 视频的金框分别对应中央相机轨迹的颜色。
+Large Viewpoint Changes 仅展示 Waymo，共 15 个案例。最前面保留原来的五个：Palm-lined boulevard、Hillside boulevard、Urban intersection、Downtown tram corridor、Palm-lined suburban road，原视频、缩略图和对应轨迹均保留。后面追加本地 `8765` Driving View Lab 的 M4 栏的 10 个完整案例（移除与首例同场景的 152），来自 `Vista4Driving/experiments/s3_14b_m4_dmd_step1000/`，配置为 14B、DMD、4 步、seed 0。取 `FreeVS/baseline_compare/dist/experiments.json` 的 `samples[].clips.m4` 和对应 `gt`，从 `media/experiments_full/` 原样复制视频，保留 198 / 199 帧、10 fps、19.8 / 19.9 秒及原始编码。网页卡片只显示缩略图和一个简短场景下标，没有数据集标签、长描述或额外元信息。播放器显示当前时间与总时长；Large Viewpoint Changes 的当前秒数可直接输入，按 Enter 或离开输入框即可跳转（支持 0.1 秒）。点击或拖动进度条时，两路视频暂停并共同定位，待双方解码完成后按原状态继续播放或保持暂停。
 
-两组播放器使用 `assets/driving-demos/` 中的成对视频和缩略图，相机图底部的按钮和进度条同步控制两路视频与轨迹动画。蓝、金两根折线分别将两个相机线框连到对应的视频边框。视频来自制作素材第 02、03 节，每对保持同样的裁切、帧率和时长。轨迹示意使用素材中的相机运动信息。NVS 直接跟随相机，Long Horizon 开场先从上方显示两条完整轨迹，再平滑拉近到两个移动的相机线框。
+相机动画从每个 M4 案例的 `input_metadata.jsonl` 所指定 `camera_pose.npz` 导出，使用实际源相机和目标相机矩阵。这批实验是在整段行驶轨迹上保持左／右 3 米或 4 米平移，不额外编造变道起止或返回轨迹。视频来源、相机文件、推理配置与校验值记录在 `tools/driving-example-scenes.json`。
+
+| 场景 | 页面下标 | 横向偏移 |
+| --- | --- | --- |
+| 001 | Residential street | 左 3 米 |
+| 025 | Wide urban intersection | 左 4 米 |
+| 074 | Palm-lined junction | 右 3 米 |
+| 087 | Freeway traffic | 左 3 米 |
+| 093 | Sunlit boulevard | 左 4 米 |
+| 123 | Dusk intersection | 左 3 米 |
+| 139 | Palm-lined residential street | 右 4 米 |
+| 155 | Suburban bus stop | 右 4 米 |
+| 178 | Tree-lined boulevard | 左 3 米 |
+| 183 | Divided urban avenue | 左 3 米 |
+
+重新导入同一批视频、缩略图和位姿：
+
+```sh
+python tools/export_waymo_m4_examples.py \
+  --lab-root /mnt/public-data-a1/user/jiayixu/projects/FreeVS/baseline_compare/dist \
+  --ffmpeg-bin /mnt/public-data-a1/user/jiayixu/anaconda3/envs/vista4d/bin/ffmpeg
+```
+
+Long Horizon 保留线上原有的五个 nuScenes 连续驾驶例子。两节分别通过 15 张、5 张示例卡切换场景；两路视频和中央相机轨迹同步播放。两侧视频以 4:3 居中裁剪，蓝框与金框分别对应源相机和目标相机。轨迹与相机线框限制在画布内，底部保留控制栏空间。
 
 ## 渲染质量与速度
 

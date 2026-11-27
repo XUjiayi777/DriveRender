@@ -14,11 +14,11 @@
   <link rel="stylesheet" href="assets/orbitview.css?v=528e80682e93">
   <script src="assets/orbitview.js?v=5b798552388b" defer></script>
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="assets/driving-demos.css?v=f90511f251be">
-  <script src="assets/driving-waymo-poses.js?v=smooth022-fullscene" defer></script>
+  <link rel="stylesheet" href="assets/driving-demos.css?v=c779b81b1d7f">
+  <script src="assets/driving-waymo-poses.js?v=b075c624097b" defer></script>
   <script src="assets/driving-nuscenes-long-poses.js?v=nuscenes-qwen40" defer></script>
-  <script src="assets/driving-trajectory.js?v=nuscenes-qwen40" defer></script>
-  <script src="assets/driving-demos.js?v=lanehold-stop-end" defer></script>
+  <script src="assets/driving-trajectory.js?v=d24b8e67fac4" defer></script>
+  <script src="assets/driving-demos.js?v=0a64fe2848b7" defer></script>
   <script src="assets/app.js?v=aae0fcc3062b" defer></script>
 </head>
 <body>
@@ -106,11 +106,11 @@
   <section class="rv-section driving-section" id="viewpoints" aria-labelledby="viewpoints-title">
     <div class="rv-wrap">
       <h2 class="headline case-heading" id="viewpoints-title">Large Viewpoint Changes</h2>
-      <p class="case-caption">Compare the recorded drive on the left with DriveRender’s view on the right. Follow the gold camera as it moves away from the blue source path to see how the perspective on lane markings, vehicles and roadside structures changes.</p>
+      <p class="case-caption">Compare the input video with DriveRender’s generated views along camera trajectories with large lateral shifts. The center panel shows the corresponding camera paths.</p>
       <div class="driving-stage">
         <figure class="driving-panel panel-source">
-          <figcaption>Source view</figcaption>
-          <video data-track="source" aria-label="Source view" muted playsinline preload="none"></video>
+          <figcaption>Input video</figcaption>
+          <video data-track="source" aria-label="Input video" muted playsinline preload="none"></video>
         </figure>
         <figure class="driving-panel panel-pose">
           <figcaption>Camera pose <span class="pose-key"><span>Source</span><span>Ours</span></span></figcaption>
@@ -121,6 +121,7 @@
                 <svg viewBox="0 0 16 16" aria-hidden="true"><path class="start" d="M4 2v12l10-6z"/><path class="stop" d="M3 2h4v12H3zm6 0h4v12H9z"/></svg>
               </button>
               <input class="demo-seek" type="range" min="0" max="1" step="0.01" value="0" aria-label="Seek Large Viewpoint Changes" disabled>
+              <span class="demo-time" aria-label="Playback time"><input class="demo-jump" type="number" min="0" max="21" step="0.1" value="0.0" inputmode="decimal" aria-label="Jump to time in seconds" title="Enter seconds and press Enter" disabled><span class="demo-total">/ 21 s</span></span>
             </div>
           </div>
         </figure>
@@ -131,25 +132,65 @@
       </div>
       <p class="demo-error" role="status" hidden></p>
       <div class="rv-cities driving-examples" role="group" aria-label="Choose a Large Viewpoint Changes example">
-        <button type="button" class="thumb" data-example="view-1" aria-pressed="true">
+        <button type="button" class="thumb" data-example="view-1" data-duration="21" aria-pressed="true">
           <span class="thumb-img"><img src="assets/driving-demos/view-1.jpg" alt="" loading="lazy"></span>
           <span class="thumb-title">Palm-lined boulevard</span>
         </button>
-        <button type="button" class="thumb" data-example="view-2" aria-pressed="false">
+        <button type="button" class="thumb" data-example="view-2" data-duration="21" aria-pressed="false">
           <span class="thumb-img"><img src="assets/driving-demos/view-2.jpg" alt="" loading="lazy"></span>
           <span class="thumb-title">Hillside boulevard</span>
         </button>
-        <button type="button" class="thumb" data-example="view-3" aria-pressed="false">
+        <button type="button" class="thumb" data-example="view-3" data-duration="21" aria-pressed="false">
           <span class="thumb-img"><img src="assets/driving-demos/view-3.jpg" alt="" loading="lazy"></span>
           <span class="thumb-title">Urban intersection</span>
         </button>
-        <button type="button" class="thumb" data-example="view-waymo022-smooth" aria-pressed="false">
+        <button type="button" class="thumb" data-example="view-waymo022-smooth" data-duration="19.8" aria-pressed="false">
           <span class="thumb-img"><img src="assets/driving-demos/view-waymo022-smooth.jpg" alt="" loading="lazy"></span>
           <span class="thumb-title">Downtown tram corridor</span>
         </button>
-        <button type="button" class="thumb" data-example="view-waymo050" aria-pressed="false">
+        <button type="button" class="thumb" data-example="view-waymo050" data-duration="19.8" aria-pressed="false">
           <span class="thumb-img"><img src="assets/driving-demos/view-waymo050.jpg" alt="" loading="lazy"></span>
           <span class="thumb-title">Palm-lined suburban road</span>
+        </button>
+        <button type="button" class="thumb" data-example="view-m4-001-left3m" data-duration="19.8" aria-pressed="false">
+          <span class="thumb-img"><img src="assets/driving-demos/view-m4-001-left3m.jpg" alt="" loading="lazy"></span>
+          <span class="thumb-title">Residential street</span>
+        </button>
+        <button type="button" class="thumb" data-example="view-m4-025-left4m" data-duration="19.9" aria-pressed="false">
+          <span class="thumb-img"><img src="assets/driving-demos/view-m4-025-left4m.jpg" alt="" loading="lazy"></span>
+          <span class="thumb-title">Wide urban intersection</span>
+        </button>
+        <button type="button" class="thumb" data-example="view-m4-074-right3m" data-duration="19.9" aria-pressed="false">
+          <span class="thumb-img"><img src="assets/driving-demos/view-m4-074-right3m.jpg" alt="" loading="lazy"></span>
+          <span class="thumb-title">Palm-lined junction</span>
+        </button>
+        <button type="button" class="thumb" data-example="view-m4-087-left3m" data-duration="19.9" aria-pressed="false">
+          <span class="thumb-img"><img src="assets/driving-demos/view-m4-087-left3m.jpg" alt="" loading="lazy"></span>
+          <span class="thumb-title">Freeway traffic</span>
+        </button>
+        <button type="button" class="thumb" data-example="view-m4-093-left4m" data-duration="19.8" aria-pressed="false">
+          <span class="thumb-img"><img src="assets/driving-demos/view-m4-093-left4m.jpg" alt="" loading="lazy"></span>
+          <span class="thumb-title">Sunlit boulevard</span>
+        </button>
+        <button type="button" class="thumb" data-example="view-m4-123-left3m" data-duration="19.8" aria-pressed="false">
+          <span class="thumb-img"><img src="assets/driving-demos/view-m4-123-left3m.jpg" alt="" loading="lazy"></span>
+          <span class="thumb-title">Dusk intersection</span>
+        </button>
+        <button type="button" class="thumb" data-example="view-m4-139-right4m" data-duration="19.8" aria-pressed="false">
+          <span class="thumb-img"><img src="assets/driving-demos/view-m4-139-right4m.jpg" alt="" loading="lazy"></span>
+          <span class="thumb-title">Palm-lined residential street</span>
+        </button>
+        <button type="button" class="thumb" data-example="view-m4-155-right4m" data-duration="19.9" aria-pressed="false">
+          <span class="thumb-img"><img src="assets/driving-demos/view-m4-155-right4m.jpg" alt="" loading="lazy"></span>
+          <span class="thumb-title">Suburban bus stop</span>
+        </button>
+        <button type="button" class="thumb" data-example="view-m4-178-left3m" data-duration="19.8" aria-pressed="false">
+          <span class="thumb-img"><img src="assets/driving-demos/view-m4-178-left3m.jpg" alt="" loading="lazy"></span>
+          <span class="thumb-title">Tree-lined boulevard</span>
+        </button>
+        <button type="button" class="thumb" data-example="view-m4-183-left3m" data-duration="19.9" aria-pressed="false">
+          <span class="thumb-img"><img src="assets/driving-demos/view-m4-183-left3m.jpg" alt="" loading="lazy"></span>
+          <span class="thumb-title">Divided urban avenue</span>
         </button>
       </div>
     </div>

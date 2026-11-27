@@ -244,7 +244,7 @@
     ctx.globalAlpha = 1;
   }
 
-  function drawCamera(ctx, project, anchor, direction, color, size, opacity) {
+  function cameraGeometry(anchor, direction, size) {
     const base = add(anchor, point(0, 1.25, 0));
     const front = add(base, add(scale(direction, 2.25 * size), point(0, -.2, 0)));
     const side = scale(normal(direction), 1.05 * size);
@@ -255,6 +255,29 @@
       subtract(subtract(front, side), up),
       add(subtract(front, side), up),
     ];
+    return { base, corners };
+  }
+
+  function fitProjection(project, vertices, width, height) {
+    const pixels = vertices.map(project).filter(p => p && Number.isFinite(p.x) && Number.isFinite(p.y));
+    if (!pixels.length) return project;
+    const xs = pixels.map(p => p.x), ys = pixels.map(p => p.y);
+    const left = Math.min(...xs), right = Math.max(...xs);
+    const top = Math.min(...ys), bottom = Math.max(...ys);
+    // Reserve the controls and leave room for the frustum strokes and dots.
+    const margin = 10, floor = Math.max(margin + 1, height - 56);
+    const zoom = Math.min(1, Math.max(1, width - margin * 2) / Math.max(1, right - left),
+      (floor - margin) / Math.max(1, bottom - top));
+    const shiftX = clamp(0, margin - left * zoom, width - margin - right * zoom);
+    const shiftY = clamp(0, margin - top * zoom, floor - bottom * zoom);
+    return vertex => {
+      const p = project(vertex);
+      return p ? { x: p.x * zoom + shiftX, y: p.y * zoom + shiftY } : null;
+    };
+  }
+
+  function drawCamera(ctx, project, anchor, direction, color, size, opacity) {
+    const { base, corners } = cameraGeometry(anchor, direction, size);
     ctx.strokeStyle = color;
     ctx.fillStyle = color;
     ctx.lineWidth = 1.25;
@@ -414,9 +437,8 @@
     const bounds = follow < 1 ? getOverviewBounds(route, sourcePath, renderPath) : null;
     const size = clamp(245 / width, 1, 3.2);
     const groundProjection = makeProjection(rendered, look, width, height, bounds, follow, size);
-    drawGrid(ctx, groundProjection, rendered, route.length, follow);
     const lift = height * .09;
-    const project = p => {
+    const initialProjection = p => {
       const screen = groundProjection(p);
       if (screen) screen.y -= lift;
       return screen;
@@ -424,17 +446,34 @@
 
     const start = mix(0, Math.max(0, progress - 24 / route.length), follow);
     const end = mix(1, Math.min(1, progress + 36 / route.length), follow);
+    const sourceAhead = sampleTrail(sourcePath, progress, end);
+    const oursAhead = sampleTrail(renderPath, progress, end);
+    const sourceBehind = sampleTrail(sourcePath, start, progress);
+    const oursBehind = sampleTrail(renderPath, start, progress);
+    const sourceHeading = sourceDirection(progress), oursHeading = renderDirection(progress);
+    const sourceCamera = cameraGeometry(source, sourceHeading, size * 1.18);
+    const oursCamera = cameraGeometry(rendered, oursHeading, size);
+    const project = fitProjection(initialProjection,
+      [...sourceAhead, ...oursAhead, ...sourceBehind, ...oursBehind,
+        source, sourceCamera.base, ...sourceCamera.corners,
+        rendered, oursCamera.base, ...oursCamera.corners], width, height);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, width, Math.max(1, height - 50));
+    ctx.clip();
+    drawGrid(ctx, project, rendered, route.length, follow);
     const trails = getTrailPalette(ctx, height);
     if (end > progress) {
-      drawTrail(ctx, project, sampleTrail(sourcePath, progress, end), trails.source, false, 1.75);
-      drawTrail(ctx, project, sampleTrail(renderPath, progress, end), trails.ours, false, 1.3);
+      drawTrail(ctx, project, sourceAhead, trails.source, false, 1.75);
+      drawTrail(ctx, project, oursAhead, trails.ours, false, 1.3);
     }
     if (start < progress) {
-      drawTrail(ctx, project, sampleTrail(sourcePath, start, progress), trails.source, true, 2.55);
-      drawTrail(ctx, project, sampleTrail(renderPath, start, progress), trails.ours, true, 1.85);
+      drawTrail(ctx, project, sourceBehind, trails.source, true, 2.55);
+      drawTrail(ctx, project, oursBehind, trails.ours, true, 1.85);
     }
-    const sourceOrigin = drawCamera(ctx, project, source, sourceDirection(progress), sourceColor, size * 1.18, .98);
-    const oursOrigin = drawCamera(ctx, project, rendered, renderDirection(progress), renderColor, size, 1);
+    const sourceOrigin = drawCamera(ctx, project, source, sourceHeading, sourceColor, size * 1.18, .98);
+    const oursOrigin = drawCamera(ctx, project, rendered, oursHeading, renderColor, size, 1);
+    ctx.restore();
     const layer = getConnectionLayer(canvas);
     if (layer) {
       layer.origins = { source: sourceOrigin, ours: oursOrigin };
