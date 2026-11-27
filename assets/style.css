@@ -157,6 +157,8 @@ sup { font-size: .62em; line-height: 0; }
 .pill { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 38px; padding: 8px 17px; border: 1px solid transparent; border-radius: 99px; font-size: 14px; line-height: 1.2; font-weight: 550; letter-spacing: -.01em; }
 .pill-primary { color: #fff; background: #213f50; transition: background .18s; }
 .pill-primary:hover { color: #fff; background: #315d73; text-decoration: none; }
+.pill-secondary[href] { color: #596971; background: rgb(255 255 255 / .72); border-color: #d6dee1; }
+.pill-secondary[href]:hover { color: #213f50; background: #fff; border-color: #a9bac4; text-decoration: none; }
 .pill-secondary:disabled { opacity: 1; color: #596971; -webkit-text-fill-color: #596971; background: rgb(255 255 255 / .72); border-color: #d6dee1; cursor: default; }
 
 .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }

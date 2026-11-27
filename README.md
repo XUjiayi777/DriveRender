@@ -1,6 +1,6 @@
 # DriveRender 项目页
 
-`page` 是静态网站分支。首屏展示论文 *DriveRender: Geometry-Grounded Few-Step Generative Rendering for Driving Scenes* 和真实街景点云 teaser，接着展示大视角变化示例、Abstract、渲染质量与速度以及 Citation。RealityView 位于页面最下方、页脚之前：左侧 Onboard Camera Views 展示五路原始相机画面，右侧固定展示 14B DMD 四步生成结果，不提供模型切换。
+`page` 是静态网站分支。首屏展示论文 *DriveRender: Geometry-Grounded Few-Step Generative Rendering for Driving Scenes* 和真实街景点云 teaser，接着展示大视角变化示例、Abstract、渲染质量与速度、RealityView，最后为 Citation。RealityView 位于 Citation 之前：左侧 Onboard Camera Views 展示五路原始相机画面，右侧固定展示 14B DMD 四步生成结果，不提供模型切换。
 
 在本分支根目录执行以下命令，然后打开 `http://127.0.0.1:8000/`。浏览器直接加载 HTML、CSS、JavaScript 和预渲染媒体，预览时无需 CARLA 或 GPU。
 
