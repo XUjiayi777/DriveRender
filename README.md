@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  ArXiv (coming soon) &nbsp;|&nbsp;
+  <a href="https://arxiv.org/abs/2611.40556">arXiv</a> &nbsp;|&nbsp;
   <a href="https://xujiayi777.github.io/DriveRender/">Project Page</a>
 </p>
 
@@ -34,3 +34,19 @@ Novel-view synthesis (NVS) empowers realistic simulation along alternative camer
 
 - [ ] Release project code and checkpoints.
 - [ ] Release additional assets and documentation.
+
+## Citation
+
+If you find our work useful, please consider citing our paper.
+
+```bibtex
+@misc{xu2026driverendergeometrygroundedautoregressivegenerative,
+  title={DriveRender: Geometry-Grounded Autoregressive Generative Rendering for Driving Scenes},
+  author={Jiayi Xu and Zekai Gu and Yingshuang Zou and Jiahao Lu and Ziang Li and Tianyu Liu and Haiping Wang and Wei Wu and Sai-Kit Yeung and Maosheng Ye and Congyi Cao and Yuan Liu},
+  year={2026},
+  eprint={2611.40556},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2611.40556},
+}
+```
