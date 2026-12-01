@@ -65,7 +65,7 @@ sedan.traverse(obj => {
   if (!obj.isMesh) return;
   for (const m of Array.isArray(obj.material) ? obj.material : [obj.material]) {
     if (m.name === 'Paint_Blue') {
-      m.color.set('#c5cbd0'); m.metalness = .68; m.roughness = .23;
+      m.color.set('#171b1f'); m.metalness = .52; m.roughness = .29; m.envMapIntensity = .42;
     }
     if (/Tail|Brake/i.test(m.name)) { m.emissive?.set('#d3150d'); m.emissiveIntensity = 1.1; }
   }

@@ -2,7 +2,7 @@
 
 Static website for **DriveRender: Geometry-Grounded Few-Step Generative Rendering for Driving Scenes**.
 
-[Project page](https://xujiayi777.github.io/DriveRender/) · [Main repository](https://github.com/XUjiayi777/DriveRender/tree/main)
+[Project page](https://xujiayi777.github.io/DriveRender/) · [Main repository](https://github.com/XUjiayi777/DriveRender/tree/main) · [arXiv](https://arxiv.org/abs/2611.40556)
 
 ## Preview
 
@@ -26,7 +26,7 @@ The site loads HTML, CSS, JavaScript, and pre-rendered media. Previewing require
 | RealityView inputs and generated views | `assets/realityview/`; export scripts in `tools/realityview/` |
 | Quality and speed chart | `assets/rendering-efficiency.svg` |
 
-Large Viewpoint Changes opens with **Dusk intersection**. Long Horizon Video Generation shows three nuScenes lane-change-and-hold drives: Sunny boulevard (37.35 s), City avenue beneath flyover (31.85 s), and Rainy downtown (19.95 s). Video pairs retain native timestamps, with synchronized seeking in seconds. RealityView presents five input cameras alongside 14B DMD four-step results, with an optional CARLA projection preview. Its **Night avenue** case uses the first 16 seconds of a leftward orbit at the original speed, with matching 16-second input views; the two daytime cases remain 19 seconds. Media provenance and trajectory details are recorded in [source-122-left-16s.json](assets/realityview/orbit/source-122-left-16s.json).
+Large Viewpoint Changes opens with **Sunlit boulevard**. Long Horizon Video Generation shows three nuScenes lane-change-and-hold drives: Sunny boulevard (37.35 s), City avenue beneath flyover (31.85 s), and Rainy downtown (19.95 s). Video pairs retain native timestamps, with synchronized seeking in seconds. RealityView presents five input cameras alongside 14B DMD four-step results, with an optional CARLA projection preview. Its **Night avenue** case uses the first 16 seconds of a leftward orbit at the original speed, with matching 16-second input views; the two daytime cases remain 19 seconds. Media provenance and trajectory details are recorded in [source-122-left-16s.json](assets/realityview/orbit/source-122-left-16s.json).
 
 ## Maintenance
 
@@ -38,3 +38,19 @@ Large Viewpoint Changes opens with **Dusk intersection**. Long Horizon Video Gen
 ## Attribution
 
 The hero uses measured Waymo street points and the Executive Sedan by [vinish.dev](https://vinish.dev/free-3d-models/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), modified in paint, lighting, orientation, scale, and shadow. See the [teaser guide](tools/teaser/README.md) for sources and rendering instructions.
+
+## Citation
+
+If you find our work useful, please consider citing our paper.
+
+```bibtex
+@misc{xu2026driverendergeometrygroundedautoregressivegenerative,
+  title={DriveRender: Geometry-Grounded Autoregressive Generative Rendering for Driving Scenes},
+  author={Jiayi Xu and Zekai Gu and Yingshuang Zou and Jiahao Lu and Ziang Li and Tianyu Liu and Haiping Wang and Wei Wu and Sai-Kit Yeung and Maosheng Ye and Congyi Cao and Yuan Liu},
+  year={2026},
+  eprint={2611.40556},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2611.40556},
+}
+```

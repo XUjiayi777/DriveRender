@@ -18,4 +18,4 @@ The renderer exports five sample PNGs and a 1280 × 626, 24 fps H.264 MP4. Copy 
 ## Sources and License
 
 - Points: 190,000 exterior points selected deterministically from `paper/teaser_tjunction149_gold/scene.npz`; RGB surface: `frustum_surface.glb` in the same directory.
-- Car: `assets/vehicles/vinish_executive_sedan/sedan.glb`, Executive Sedan by [vinish.dev](https://vinish.dev/free-3d-models/), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Modifications: silver paint, lighting, orientation, scale, and contact shadow.
+- Car: `assets/vehicles/vinish_executive_sedan/sedan.glb`, Executive Sedan by [vinish.dev](https://vinish.dev/free-3d-models/), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Modifications: charcoal-black paint matched to the RealityView sedan, lighting, orientation, scale, and contact shadow.
