@@ -26,7 +26,9 @@ The site loads HTML, CSS, JavaScript, and pre-rendered media. Previewing require
 | RealityView inputs and generated views | `assets/realityview/`; export scripts in `tools/realityview/` |
 | Quality and speed chart | `assets/rendering-efficiency.svg` |
 
-Large Viewpoint Changes opens with **Sunlit boulevard**. Long Horizon Video Generation shows four lane-change drives in nuScenes and T2. The examples include Green corridor (33.6 s), Sunny boulevard (33 s), City avenue beneath flyover (31.85 s), and Highway lane change (30 s). Video pairs retain native timestamps, with synchronized seeking and metric camera paths. Run provenance is recorded in [long-horizon-scenes.json](tools/long-horizon-scenes.json). RealityView presents five input cameras alongside 14B DMD four-step results, with an optional CARLA projection preview. Its **Night avenue** case uses the first 16 seconds of a leftward orbit at the original speed, with matching 16-second input views; the two daytime cases remain 19 seconds. Media provenance and trajectory details are recorded in [source-122-left-16s.json](assets/realityview/orbit/source-122-left-16s.json).
+Large Viewpoint Changes opens with **Sunlit boulevard**. Long Horizon Video Generation shows four lane-change drives in nuscenes and internal dataset. The examples include Green corridor (33.6 s), Sunny boulevard (33 s), City avenue beneath flyover (31.85 s), and Highway lane change (30 s). Video pairs retain native timestamps, with synchronized seeking and metric camera paths. Run provenance is recorded in [long-horizon-scenes.json](tools/long-horizon-scenes.json).
+
+RealityView presents five input cameras alongside 14B DMD four-step results, with an optional CARLA projection preview. **Night avenue** uses the first 16 seconds of a leftward orbit at the original speed, with matching 16-second input views. The three daytime cases run for 19 seconds, including **Suburban avenue** (Waymo 139). Media provenance and trajectory details are recorded in [source-122-left-16s.json](assets/realityview/orbit/source-122-left-16s.json) and [source-139.json](assets/realityview/orbit/source-139.json).
 
 ## Maintenance
 

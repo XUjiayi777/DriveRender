@@ -1,5 +1,5 @@
 {
-  "dataset": "nuScenes and T2 lane-change sequences",
+  "dataset": "nuscenes and internal dataset lane-change sequences",
   "section": "long-horizon",
   "inference": "Completed DriveRender runs. Recorded checkpoints and step counts are listed per example where available.",
   "continuity": "Source and generated frames run at native speed using their original frame timestamps.",
@@ -111,7 +111,7 @@
     {
       "id": "long-highway-right-lane-change-30s",
       "title": "Highway lane change",
-      "dataset": "T2",
+      "dataset": "internal dataset",
       "run": "../Vista4Driving/experiments/t2_shift4m_lowtext_14b_20261121/scenes/622987_run003_T2/right_4m_return",
       "source_names": [
         "622987_run003_T2"

@@ -18,6 +18,7 @@
   const scenes = {
     '152': { label: 'Tree-lined avenue', duration: 19 },
     '183': { label: 'Sunny boulevard', duration: 19, version: '?v=day-gmos-20261126-v1' },
+    '139': { label: 'Suburban avenue', duration: 19 },
     '122': {
       label: 'Night avenue', duration: 16,
       generated: 'waymo122-14b4-left-16s', input: 'waymo122-gt-all-16s',
