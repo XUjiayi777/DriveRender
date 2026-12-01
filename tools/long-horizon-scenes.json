@@ -1,17 +1,53 @@
 {
-  "dataset": "nuScenes lane-change-and-hold sequences",
+  "dataset": "nuScenes and T2 lane-change sequences",
   "section": "long-horizon",
-  "inference": "14B DMD, 4 steps; checkpoint recorded per example; continuous drive with rolling self history; one lane change followed by holding the adjacent lane.",
-  "continuity": "Unique source frames retained at native speed and native CAM_FRONT timestamps.",
-  "camera_poses": "Actual metric source and target cameras from lane-change inference; every example has at least a 3-meter lateral transition.",
+  "inference": "Completed DriveRender runs. Recorded checkpoints and step counts are listed per example where available.",
+  "continuity": "Source and generated frames run at native speed using their original frame timestamps.",
+  "camera_poses": "Metric source and target cameras from the original lane-change inference.",
   "examples": [
+    {
+      "id": "long-nuscenes-green-corridor-lane-hold",
+      "title": "Green corridor",
+      "dataset": "nuScenes",
+      "run": "outputs/nuscenes-straight-lanehold-m4-20261127/green_corridor_hold_60s",
+      "frames": 398,
+      "duration_s": 33.6,
+      "source_names": [
+        "scene-0790",
+        "scene-0791",
+        "scene-0792"
+      ],
+      "source_scenes": [
+        611,
+        612,
+        613
+      ],
+      "lane_change_seconds": [
+        6,
+        12
+      ],
+      "lateral_right_m": 3.0,
+      "return_seconds": null,
+      "trajectory_mode": "right_lane_change_then_hold",
+      "checkpoint": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/logs_distillation/14b/s3_dmd_14b_480p_1k_warmup100/checkpoints/step-1000.safetensors",
+      "num_inference_steps": 4,
+      "confidence_filter_enabled": true,
+      "camera_trajectory_sha256": "8772327385f8662cab24d6a19c7abd2470b2deca8c9f1766c97091ae7be10e91",
+      "timing": "From 26 seconds to the end of the source run, with native VFR timestamps rebased to zero",
+      "media_sha256": {
+        "source": "e8964e89fd82285d075b9dee7fff7cc69ceffd8fab5a87d3eebd4bc31c62567a",
+        "ours": "0e267c6a56f1e04a4c8214389f3d5804d294a67cb0c7a83066de7f2ef201d17e"
+      },
+      "source_run_duration_s": 59.6,
+      "source_start_s": 26
+    },
     {
       "id": "long-nuscenes-sunny-lane-hold-m4",
       "title": "Sunny boulevard",
       "dataset": "nuScenes",
       "run": "outputs/nuscenes-lanehold-m4-20261127/sunny_boulevard",
-      "frames": 442,
-      "duration_s": 37.35,
+      "frames": 391,
+      "duration_s": 33,
       "source_names": [
         "scene-0799",
         "scene-0800"
@@ -31,12 +67,13 @@
       "num_inference_steps": 4,
       "confidence_filter_enabled": true,
       "camera_trajectory_sha256": "abc9cd645cd214a12817e01022fca6e497a7bf464e5e9f1dd1f7967d650e8e32",
-      "timing": "VFR; one frame per native CAM_FRONT record, internal generation padding removed",
+      "timing": "First 33 seconds at native VFR CAM_FRONT timestamps; internal generation padding removed",
       "maximum_media_pts_error_s": 0.0,
       "media_sha256": {
-        "source": "f203240972d06f0314a7ac004fdadd034806c31a1abf22453b1a34bb48ce67e9",
-        "ours": "9fca769beaed6c978390ee0af7c57e605cc655850125188b1e0e6d2994abae5a"
-      }
+        "source": "e87dd84124bb4440c3b9305e957487dcf7006576b005e017883f204c658cc86d",
+        "ours": "411342c65394925a0fb0ac5b4014904e305c75565019dd0de621a04cbaa6cf21"
+      },
+      "source_run_duration_s": 37.35
     },
     {
       "id": "long-nuscenes-city-lane-hold-m4",
@@ -72,35 +109,33 @@
       }
     },
     {
-      "id": "long-nuscenes-rainy-downtown-hold",
-      "title": "Rainy downtown",
-      "dataset": "nuScenes",
-      "run": "../Vista4Driving/results_infer/nuscenes_replacements_14b4_20261126/rainy_downtown",
-      "frames": 238,
-      "duration_s": 19.949882,
+      "id": "long-highway-right-lane-change-30s",
+      "title": "Highway lane change",
+      "dataset": "T2",
+      "run": "../Vista4Driving/experiments/t2_shift4m_lowtext_14b_20261121/scenes/622987_run003_T2/right_4m_return",
       "source_names": [
-        "scene-0904"
+        "622987_run003_T2"
       ],
-      "source_scenes": [
-        690
-      ],
+      "frames": 300,
+      "duration_s": 30,
+      "fps": 10,
+      "trajectory_mode": "right_lane_change_then_return",
+      "lateral_right_m": 4,
       "lane_change_seconds": [
-        2,
-        8
+        5.0,
+        11.0
       ],
-      "lateral_right_m": -3.2,
-      "return_seconds": null,
-      "trajectory_mode": "full_left_lane_change_then_hold",
-      "checkpoint": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/logs_distillation/14b/s3_dmd_14b_480p_1k_warmup100/checkpoints/step-400.safetensors",
-      "num_inference_steps": 4,
-      "confidence_filter_enabled": null,
-      "camera_trajectory_sha256": "753b9be1120d2d2f05a22f5c016ac6cf8dc28493fb0ef362328c7675b0174149",
-      "timing": "VFR; one frame per native CAM_FRONT record, internal generation padding removed",
-      "maximum_media_pts_error_s": 0.0,
+      "return_seconds": [
+        17.0,
+        23.0
+      ],
+      "camera_trajectory_sha256": "8f418f42e5ccfc311a975d0039c32e27af32f776900871c85d0c643f43513473",
+      "timing": "First 30 seconds at native 10 fps",
       "media_sha256": {
-        "source": "35ca19e0e01da744603f1d88cbb334a19c2e88a60dbf343963c3261ef31df06e",
-        "ours": "34db21f665141f29a118011ab7a2d520407e3f77ed3a17026594a3d94407589a"
-      }
+        "source": "80c80cda93f4ad516c7ddb98f5518b13fe139e40e1efb8cceeb3b67532fd43ee",
+        "ours": "1c56b50e7bbccebe815475ac0368ce3d5367b3aa26c4bfbe7fe3244bc6a64ea2"
+      },
+      "source_run_duration_s": 56
     }
   ],
   "captioning": "Per-scene inference provenance is recorded in each entry. Replacement media retains the original completed runs."

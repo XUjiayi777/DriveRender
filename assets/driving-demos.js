@@ -123,9 +123,11 @@
     function load() {
       if (loaded) return;
       loaded = true;
+      const version = choices.find(choice => choice.dataset.example === example)?.dataset.mediaVersion;
       clips.forEach(v => {
         v.preload = 'auto';
-        v.src = mediaRoot + example + '-' + v.dataset.track + '.mp4';
+        const path = mediaRoot + example + '-' + v.dataset.track + '.mp4';
+        v.src = version ? path + '?v=' + encodeURIComponent(version) : path;
         v.load();
       });
     }

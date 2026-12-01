@@ -16,10 +16,10 @@
   <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="assets/driving-demos.css?v=c779b81b1d7f">
   <script src="assets/driving-waymo-poses.js?v=b075c624097b" defer></script>
-  <script src="assets/driving-nuscenes-long-poses.js?v=0c5e2e849e74" defer></script>
-  <script src="assets/driving-t2-long-poses.js?v=3ab582934a4f" defer></script>
+  <script src="assets/driving-nuscenes-long-poses.js?v=1420683eb4a0" defer></script>
+  <script src="assets/driving-t2-long-poses.js?v=458cb5b346ae" defer></script>
   <script src="assets/driving-trajectory.js?v=182aa0ca9469" defer></script>
-  <script src="assets/driving-demos.js?v=0a64fe2848b7" defer></script>
+  <script src="assets/driving-demos.js?v=41a511609d00" defer></script>
   <script src="assets/app.js?v=aae0fcc3062b" defer></script>
 </head>
 <body>
@@ -202,7 +202,7 @@
   <section class="rv-section driving-section" id="long-horizon" aria-labelledby="long-horizon-title">
     <div class="rv-wrap">
       <h2 class="headline case-heading" id="long-horizon-title">Long Horizon Video Generation</h2>
-      <p class="case-caption">Compare the input video with DriveRender along extended driving trajectories that change once into an adjacent lane and stay there through the end.</p>
+      <p class="case-caption">Compare the input video with DriveRender along extended driving trajectories in nuScenes and T2. The examples show lane changes followed by a hold or a return to the original lane.</p>
       <div class="driving-stage">
         <figure class="driving-panel panel-source">
           <figcaption>Input video</figcaption>
@@ -217,7 +217,7 @@
                 <svg viewBox="0 0 16 16" aria-hidden="true"><path class="start" d="M4 2v12l10-6z"/><path class="stop" d="M3 2h4v12H3zm6 0h4v12H9z"/></svg>
               </button>
               <input class="demo-seek" type="range" min="0" max="1" step="0.01" value="0" aria-label="Seek Long Horizon Video Generation" disabled>
-              <span class="demo-time" aria-label="Playback time"><input class="demo-jump" type="number" min="0" max="37.35" step="0.1" value="0.0" inputmode="decimal" aria-label="Jump to time in seconds" title="Enter seconds and press Enter" disabled><span class="demo-total">/ 37.35 s</span></span>
+              <span class="demo-time" aria-label="Playback time"><input class="demo-jump" type="number" min="0" max="33.6" step="0.1" value="0.0" inputmode="decimal" aria-label="Jump to time in seconds" title="Enter seconds and press Enter" disabled><span class="demo-total">/ 33.6 s</span></span>
             </div>
           </div>
         </figure>
@@ -228,17 +228,21 @@
       </div>
       <p class="demo-error" role="status" hidden></p>
       <div class="rv-cities driving-examples" role="group" aria-label="Choose a Long Horizon Video Generation example">
-        <button type="button" class="thumb" data-example="long-nuscenes-sunny-lane-hold-m4" data-duration="37.35" data-stop-at-end aria-pressed="true">
-          <span class="thumb-img"><img src="assets/driving-demos/long-nuscenes-sunny-lane-hold-m4.jpg" alt="" loading="lazy"><span class="thumb-duration">37.35 s</span></span>
+        <button type="button" class="thumb" data-example="long-nuscenes-green-corridor-lane-hold" data-duration="33.6" data-media-version="start26s" data-stop-at-end aria-pressed="true">
+          <span class="thumb-img"><img src="assets/driving-demos/long-nuscenes-green-corridor-lane-hold.jpg" alt="" loading="lazy"><span class="thumb-duration">33.6 s</span></span>
+          <span class="thumb-title">Green corridor</span>
+        </button>
+        <button type="button" class="thumb" data-example="long-nuscenes-sunny-lane-hold-m4" data-duration="33" data-media-version="33s" data-stop-at-end aria-pressed="false">
+          <span class="thumb-img"><img src="assets/driving-demos/long-nuscenes-sunny-lane-hold-m4.jpg" alt="" loading="lazy"><span class="thumb-duration">33 s</span></span>
           <span class="thumb-title">Sunny boulevard</span>
         </button>
         <button type="button" class="thumb" data-example="long-nuscenes-city-lane-hold-m4" data-duration="31.85" data-stop-at-end aria-pressed="false">
           <span class="thumb-img"><img src="assets/driving-demos/long-nuscenes-city-lane-hold-m4.jpg" alt="" loading="lazy"><span class="thumb-duration">31.85 s</span></span>
           <span class="thumb-title">City avenue beneath flyover</span>
         </button>
-        <button type="button" class="thumb" data-example="long-nuscenes-rainy-downtown-hold" data-duration="19.949882" data-stop-at-end aria-pressed="false">
-          <span class="thumb-img"><img src="assets/driving-demos/long-nuscenes-rainy-downtown-hold.jpg" alt="" loading="lazy"><span class="thumb-duration">19.95 s</span></span>
-          <span class="thumb-title">Rainy downtown</span>
+        <button type="button" class="thumb" data-example="long-highway-right-lane-change-30s" data-duration="30" data-stop-at-end aria-pressed="false">
+          <span class="thumb-img"><img src="assets/driving-demos/long-highway-right-lane-change-30s.jpg" alt="" loading="lazy"><span class="thumb-duration">30 s</span></span>
+          <span class="thumb-title">Highway lane change</span>
         </button>
       </div>
     </div>
