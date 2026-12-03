@@ -42,7 +42,7 @@ If you find our work useful, please consider citing our paper.
 ```bibtex
 @misc{xu2026driverendergeometrygroundedautoregressivegenerative,
   title={DriveRender: Geometry-Grounded Autoregressive Generative Rendering for Driving Scenes},
-  author={Jiayi Xu and Zekai Gu and Yingshuang Zou and Jiahao Lu and Ziang Li and Tianyu Liu and Haiping Wang and Wei Wu and Sai-Kit Yeung and Maosheng Ye and Congyi Cao and Yuan Liu},
+  author={Jiayi Xu and Zekai Gu and Yingshuang Zou and Jiahao Lu and Ziang Li and Tianyu Liu and Haiping Wang and Wei Wu and Sai-Kit Yeung and Maosheng Ye and Tongyi Cao and Yuan Liu},
   year={2026},
   eprint={2611.40556},
   archivePrefix={arXiv},
