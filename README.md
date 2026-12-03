@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <a href="asset/teaser.png"><img src="asset/teaser.png" alt="DriveRender teaser: geometry-grounded, few-step generative rendering for driving scenes." width="92%"></a>
+  <a href="assets/teaser.png"><img src="assets/teaser.png" alt="DriveRender teaser: geometry-grounded, few-step generative rendering for driving scenes." width="92%"></a>
 </p>
 
 DriveRender combines explicit geometric conditioning from point-cloud projections with video diffusion priors to synthesize novel driving views. Coverage-aware warping and staged distillation preserve scene structure and temporal coherence in only 1–4 denoising steps, enabling efficient generation along alternative camera trajectories.
