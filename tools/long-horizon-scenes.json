@@ -241,6 +241,42 @@
         "source": "9e31557e775db558f2c449a1220f3db9209cfc4157e02cd16a3b72f46d20f468",
         "ours": "18baa88cae4a7ff4c86cb62f691df87df46e1e349a27ada9e9bc12217ef92eed"
       }
+    },
+    {
+      "id": "long-nuscenes-0908-0909",
+      "title": "Rainy city avenue",
+      "dataset": "nuScenes",
+      "run": "outputs/nuscenes-environment-match-front-single-20261203/nu_0908_0909",
+      "frames": 414,
+      "duration_s": 35.1,
+      "source_start_s": 0,
+      "source_end_s": 35.1,
+      "source_run_duration_s": 35.1,
+      "source_names": [
+        "scene-0908",
+        "scene-0909"
+      ],
+      "source_scenes": [
+        694,
+        695
+      ],
+      "lane_change_seconds": [
+        5,
+        11
+      ],
+      "trajectory_mode": "left_lane_change_then_hold",
+      "lateral_right_m": -3,
+      "checkpoint": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/logs_distillation/14b/s3_dmd_14b_480p_1k_warmup100/checkpoints/step-1000.safetensors",
+      "num_inference_steps": 4,
+      "confidence_filter_enabled": true,
+      "return_seconds": null,
+      "camera_trajectory_sha256": "24e5b4f839483ea48c8f1a7d79bb4a6b562d204ddc21359adab4123516fa759a",
+      "timing": "VFR; one frame per native CAM_FRONT record, internal generation padding removed",
+      "maximum_media_pts_error_s": 0.0,
+      "media_sha256": {
+        "source": "3ea09751703c03d3130f81b316953c6e677dfbfa9a1bf69e594a377f11a03533",
+        "ours": "10cfa266087f2996918fce2004f2869d19960af4ade5b0f1f06e8c29364c3156"
+      }
     }
   ],
   "captioning": "Per-scene inference provenance is recorded in each entry. Replacement media retains the original completed runs."
