@@ -41,3 +41,6 @@ htmlcov/
 
 # Local training-code leftovers are not part of the website branch.
 /methods/
+
+# Local archive of unused website assets.
+/assets_local/

@@ -16,7 +16,7 @@
   <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="assets/driving-demos.css?v=c779b81b1d7f">
   <script src="assets/driving-waymo-poses.js?v=b075c624097b" defer></script>
-  <script src="assets/driving-nuscenes-long-poses.js?v=1420683eb4a0" defer></script>
+  <script src="assets/driving-nuscenes-long-poses.js?v=c84e2aa061ef" defer></script>
   <script src="assets/driving-t2-long-poses.js?v=458cb5b346ae" defer></script>
   <script src="assets/driving-trajectory.js?v=182aa0ca9469" defer></script>
   <script src="assets/driving-demos.js?v=41a511609d00" defer></script>
@@ -112,8 +112,8 @@
     <h2 class="headline reveal" id="project-video-title">Project Video</h2>
     <video class="project-video-player" width="1920" height="1080" controls playsinline preload="none"
            poster="assets/driverender-overview.jpg" aria-labelledby="project-video-title">
-      <source src="assets/driverender-overview.mp4" type="video/mp4">
-      <a href="assets/driverender-overview.mp4">Download the project video</a>
+      <source src="assets/driverender-overview.mp4?v=63b6beb9" type="video/mp4">
+      <a href="assets/driverender-overview.mp4?v=63b6beb9">Download the project video</a>
     </video>
   </div>
 </section>
@@ -240,6 +240,18 @@
           <span class="thumb-img"><img src="assets/driving-demos/long-nuscenes-city-lane-hold-m4.jpg" alt="" loading="lazy"><span class="thumb-duration">31.85 s</span></span>
           <span class="thumb-title">City avenue beneath flyover</span>
         </button>
+        <button type="button" class="thumb" data-example="long-nuscenes-0526-0527" data-duration="35.1" data-stop-at-end aria-pressed="false">
+          <span class="thumb-img"><img src="assets/driving-demos/long-nuscenes-0526-0527.jpg" alt="" loading="lazy"><span class="thumb-duration">35.1 s</span></span>
+          <span class="thumb-title">Overcast city street</span>
+        </button>
+        <button type="button" class="thumb" data-example="long-nuscenes-0980-0981" data-duration="24" data-stop-at-end aria-pressed="false">
+          <span class="thumb-img"><img src="assets/driving-demos/long-nuscenes-0980-0981.jpg" alt="" loading="lazy"><span class="thumb-duration">24 s</span></span>
+          <span class="thumb-title">Skybridge lane change</span>
+        </button>
+        <button type="button" class="thumb" data-example="long-nuscenes-0430-0431" data-duration="35.1" data-media-version="18baa88cae4a" data-stop-at-end aria-pressed="false">
+          <span class="thumb-img"><img src="assets/driving-demos/long-nuscenes-0430-0431.jpg" alt="" loading="lazy"><span class="thumb-duration">35.1 s</span></span>
+          <span class="thumb-title">Tree-lined neighborhood</span>
+        </button>
         <button type="button" class="thumb" data-example="long-highway-right-lane-change-30s" data-duration="30" data-stop-at-end aria-pressed="false">
           <span class="thumb-img"><img src="assets/driving-demos/long-highway-right-lane-change-30s.jpg" alt="" loading="lazy"><span class="thumb-duration">30 s</span></span>
           <span class="thumb-title">Highway lane change</span>
@@ -284,9 +296,9 @@
       </div>
       <div class="rv-orbit-cases rv-orbit-scenes" role="group" aria-label="Select driving scenery">
         <button type="button" data-orbit-scene="152" aria-pressed="true">Tree-lined avenue <span>Leafy trees and a broad suburban road</span></button>
+        <button type="button" data-orbit-scene="122" aria-pressed="false">Night avenue <span>Streetlights and a leftward camera orbit</span></button>
         <button type="button" data-orbit-scene="183" aria-pressed="false">Sunny boulevard <span>Wide lanes, palm trees and daytime traffic</span></button>
         <button type="button" data-orbit-scene="139" aria-pressed="false">Suburban avenue <span>Daytime traffic and a rightward camera orbit</span></button>
-        <button type="button" data-orbit-scene="122" aria-pressed="false">Night avenue <span>Streetlights and a leftward camera orbit</span></button>
       </div>
       <div class="rv-orbit-stage">
         <figure class="rv-orbit-gt">
@@ -409,7 +421,7 @@
       <button class="copy" type="button" data-copy="#bibtex">Copy</button>
       <pre><code id="bibtex">@misc{xu2026driverendergeometrygroundedautoregressivegenerative,
   title={DriveRender: Geometry-Grounded Autoregressive Generative Rendering for Driving Scenes},
-  author={Jiayi Xu and Zekai Gu and Yingshuang Zou and Jiahao Lu and Ziang Li and Tianyu Liu and Haiping Wang and Wei Wu and Sai-Kit Yeung and Maosheng Ye and Congyi Cao and Yuan Liu},
+  author={Jiayi Xu and Zekai Gu and Yingshuang Zou and Jiahao Lu and Ziang Li and Tianyu Liu and Haiping Wang and Wei Wu and Sai-Kit Yeung and Maosheng Ye and Tongyi Cao and Yuan Liu},
   year={2026},
   eprint={2611.40556},
   archivePrefix={arXiv},

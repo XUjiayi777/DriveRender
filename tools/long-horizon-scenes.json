@@ -136,6 +136,111 @@
         "ours": "1c56b50e7bbccebe815475ac0368ce3d5367b3aa26c4bfbe7fe3244bc6a64ea2"
       },
       "source_run_duration_s": 56
+    },
+    {
+      "id": "long-nuscenes-0526-0527",
+      "title": "Overcast city street",
+      "dataset": "nuScenes",
+      "run": "outputs/nuscenes-environment-match-14b4-20261202/nu_0526_0527",
+      "frames": 415,
+      "duration_s": 35.1,
+      "source_names": [
+        "scene-0526",
+        "scene-0527"
+      ],
+      "source_scenes": [
+        416,
+        417
+      ],
+      "lane_change_seconds": [
+        2,
+        8
+      ],
+      "lateral_right_m": -3,
+      "trajectory_mode": "left_lane_change_then_hold",
+      "checkpoint": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/logs_distillation/14b/s3_dmd_14b_480p_1k_warmup100/checkpoints/step-1000.safetensors",
+      "num_inference_steps": 4,
+      "confidence_filter_enabled": true,
+      "return_seconds": null,
+      "camera_trajectory_sha256": "6fa0b1b07d7ff528f35889a45ae9bb9be5d3abc6edd9c1aca1ed4ad149a645bc",
+      "timing": "VFR; one frame per native CAM_FRONT record, internal generation padding removed",
+      "maximum_media_pts_error_s": 0.0,
+      "media_sha256": {
+        "source": "5a5094dce276b088baa0af921a342499ee5b3a2ca0cc849916c4fd290456f98d",
+        "ours": "666392182182d8ef5d5908c53bedfb1a5ee196a7802c3cb0b1a818254f340d3a"
+      }
+    },
+    {
+      "id": "long-nuscenes-0980-0981",
+      "title": "Skybridge lane change",
+      "dataset": "nuScenes",
+      "run": "outputs/nuscenes-environment-match-front-single-20261203/nu_0980_0981",
+      "frames": 286,
+      "duration_s": 24,
+      "source_start_s": 0,
+      "source_end_s": 24,
+      "source_run_duration_s": 35.1,
+      "source_names": [
+        "scene-0980",
+        "scene-0981"
+      ],
+      "source_scenes": [
+        742,
+        743
+      ],
+      "lane_change_seconds": [
+        11,
+        17
+      ],
+      "trajectory_mode": "left_lane_change_then_hold",
+      "lateral_right_m": -3,
+      "checkpoint": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/logs_distillation/14b/s3_dmd_14b_480p_1k_warmup100/checkpoints/step-1000.safetensors",
+      "num_inference_steps": 4,
+      "confidence_filter_enabled": true,
+      "return_seconds": null,
+      "camera_trajectory_sha256": "a84937dac3e27d278c14fd77bfc4565fb4ca9641ce90b00bdc953537d0fbf5b1",
+      "timing": "First 24 seconds at native CAM_FRONT timestamps",
+      "maximum_media_pts_error_s": 0.0,
+      "media_sha256": {
+        "source": "88d0fa880049d17450c429697984e450bbfa27954c98d8a48e1f2c46dbfaff41",
+        "ours": "247d90ad48391e6e2ed9f1f4de06515ccba25e6ff377dbaf19d9daa670076ab5"
+      }
+    },
+    {
+      "id": "long-nuscenes-0430-0431",
+      "title": "Tree-lined neighborhood",
+      "dataset": "nuScenes",
+      "run": "outputs/nuscenes-environment-match-front-single-20261203/nu_0430_0431",
+      "frames": 417,
+      "duration_s": 35.1,
+      "source_start_s": 0,
+      "source_end_s": 35.1,
+      "source_run_duration_s": 35.1,
+      "source_names": [
+        "scene-0430",
+        "scene-0431"
+      ],
+      "source_scenes": [
+        344,
+        345
+      ],
+      "lane_change_seconds": [
+        2,
+        8
+      ],
+      "trajectory_mode": "right_lane_change_then_hold",
+      "lateral_right_m": 3.2,
+      "checkpoint": "/mnt/public-data-a1/user/jiayixu/projects/Vista4Driving/logs_distillation/14b/s3_dmd_14b_480p_1k_warmup100/checkpoints/step-1000.safetensors",
+      "num_inference_steps": 4,
+      "confidence_filter_enabled": true,
+      "return_seconds": null,
+      "camera_trajectory_sha256": "80ae90f216b09643f14f7c41b715228ffc3d7a4364bd509831ca3ede8c6e0923",
+      "timing": "VFR; one frame per native CAM_FRONT record, internal generation padding removed",
+      "maximum_media_pts_error_s": 0.0,
+      "media_sha256": {
+        "source": "9e31557e775db558f2c449a1220f3db9209cfc4157e02cd16a3b72f46d20f468",
+        "ours": "18baa88cae4a7ff4c86cb62f691df87df46e1e349a27ada9e9bc12217ef92eed"
+      }
     }
   ],
   "captioning": "Per-scene inference provenance is recorded in each entry. Replacement media retains the original completed runs."
