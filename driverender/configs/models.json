@@ -1,0 +1,20 @@
+{
+  "repo_id": "jxugl777/DriveRender",
+  "models": {
+    "14b": {
+      "sampler": "dmd",
+      "checkpoints": {
+        "1": "14b_1step.safetensors",
+        "2": "14b_2step.safetensors",
+        "4": "14b_4step.safetensors"
+      }
+    },
+    "1.3b": {
+      "sampler": "euler",
+      "checkpoints": {
+        "2": "1.3b_2step.safetensors",
+        "4": "1.3b_4step.safetensors"
+      }
+    }
+  }
+}

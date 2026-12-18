@@ -1,0 +1,4 @@
+# Raw converters only; no inference / reconstruction dependencies.
+numpy>=1.26,<2
+Pillow>=10,<12
+tqdm>=4.66,<5

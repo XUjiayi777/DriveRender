@@ -1,0 +1,5 @@
+-r common.txt
+opencv-python-headless>=4.8,<4.12
+pandas>=2,<3
+# The official SDK, not the local converter package.
+git+https://github.com/scaleapi/pandaset-devkit.git#subdirectory=python

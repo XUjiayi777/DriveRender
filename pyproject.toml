@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "driverender"
+version = "0.1.0"
+description = "Geometry-grounded few-step generative rendering for driving scenes"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "torch==2.10.0",
+    "torchvision==0.25.0",
+    "numpy>=1.26,<3",
+    "Pillow>=10,<13",
+    "einops>=0.8,<0.9",
+    "ftfy>=6.2,<7",
+    "regex>=2024.11",
+    "safetensors>=0.5,<1",
+    "transformers==4.57.6",
+    "sentencepiece>=0.2,<0.3",
+    "protobuf>=4.25,<8",
+    "imageio>=2.34,<3",
+    "imageio-ffmpeg>=0.5,<0.7",
+    "PyYAML>=6,<7",
+    "tqdm>=4.66,<5",
+    "typing_extensions>=4.12",
+]
+
+[project.scripts]
+driverender = "driverender.cli:main"
+driverender-preprocess = "preprocess.cli:main"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+include = ["driverender*", "preprocess*", "realityview*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+"realityview" = ["config/*.yaml", "rear_mask.json"]
+"driverender.configs" = ["*.json", "*.yaml"]
+"preprocess" = ["*/data_list/*.txt", "*/data_list/*.json", "requirements/*.txt", "preprocessing.md", "LICENSE.drivestudio"]

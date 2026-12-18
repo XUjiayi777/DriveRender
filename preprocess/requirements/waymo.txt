@@ -1,0 +1,9 @@
+# Dedicated Python 3.10 environment; do not combine with inference requirements.
+# Install the Waymo wheel separately with --no-deps; see preprocess/preprocessing.md.
+numpy==1.23.5
+tensorflow==2.11.0
+tensorflow-probability==0.19.0
+tensorflow-graphics==2021.12.3
+Pillow>=9.2,<10
+tqdm>=4.66,<5
+scikit-learn==1.2.2

@@ -1,0 +1,4 @@
+-r common.txt
+opencv-python-headless>=4.8,<4.12
+nuscenes-devkit==1.2.0
+pyquaternion>=0.9.9,<1

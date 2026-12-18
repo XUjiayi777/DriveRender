@@ -1,0 +1,22 @@
+dataset: argoverse2
+motion_source: gmos_s
+gmos_repo: 3rdparty/gmos
+gmos_weights: checkpoints/gmos
+processed_root: data/argoverse2/processed/train
+raw_root: data/argoverse2/raw/sensor/train
+output_root: outputs/realityview/argoverse2
+pi3x_model: checkpoints/Pi3X
+pi3x_min_confidence: 0.1
+vehicle: checkpoints/realityview/sedan.glb
+trajectory: orbit
+align_lidar: true
+filter_flying_points: true
+match_exposure: true
+reduce_road_cast: true
+ground_m: -0.36
+coverage_warping: true
+temporal_mode: causal
+history_frames: 10
+hole_mode: large  # large or small
+depth_window: 24
+depth_overlap: 12

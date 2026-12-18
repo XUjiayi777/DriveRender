@@ -1,0 +1,23 @@
+dataset: pandaset
+motion_source: gmos_s
+gmos_repo: 3rdparty/gmos
+gmos_weights: checkpoints/gmos
+# Paths are relative to the repository root when running from there.
+processed_root: data/pandaset/processed
+raw_root: data/pandaset/raw
+output_root: outputs/realityview
+pi3x_model: checkpoints/Pi3X
+pi3x_min_confidence: 0.1
+vehicle: checkpoints/realityview/sedan.glb
+trajectory: orbit
+align_lidar: true
+filter_flying_points: true
+match_exposure: true
+reduce_road_cast: true
+ground_m: -0.4  # Fixed road Z in ego coordinates
+coverage_warping: true
+temporal_mode: causal  # causal or bidirectional
+history_frames: 10  # Previous timestamps in causal mode
+hole_mode: large  # large or small
+depth_window: 24
+depth_overlap: 12
