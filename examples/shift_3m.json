@@ -1,0 +1,47 @@
+{
+  "project": "DriveRender",
+  "cases": [
+    {
+      "id": "001_cam0_traj_trans_x-3.0",
+      "scene": "001",
+      "camera": 0,
+      "shift_m": -3.0,
+      "input_dir": "waymo_validation_001_left3/001/cam_0/traj_trans_x-3.0"
+    },
+    {
+      "id": "074_cam0_traj_trans_x+3.0",
+      "scene": "074",
+      "camera": 0,
+      "shift_m": 3.0,
+      "input_dir": "waymo_validation_074_right3/074/cam_0/traj_trans_x+3.0"
+    },
+    {
+      "id": "087_cam0_traj_trans_x-3.0",
+      "scene": "087",
+      "camera": 0,
+      "shift_m": -3.0,
+      "input_dir": "waymo_validation_087_left3/087/cam_0/traj_trans_x-3.0"
+    },
+    {
+      "id": "123_cam0_traj_trans_x-3.0",
+      "scene": "123",
+      "camera": 0,
+      "shift_m": -3.0,
+      "input_dir": "waymo_validation_123_left3/123/cam_0/traj_trans_x-3.0"
+    },
+    {
+      "id": "178_cam0_traj_trans_x-3.0",
+      "scene": "178",
+      "camera": 0,
+      "shift_m": -3.0,
+      "input_dir": "waymo_validation_178_left3/178/cam_0/traj_trans_x-3.0"
+    },
+    {
+      "id": "183_cam0_traj_trans_x-3.0",
+      "scene": "183",
+      "camera": 0,
+      "shift_m": -3.0,
+      "input_dir": "waymo_validation_183_left3/183/cam_0/traj_trans_x-3.0"
+    }
+  ]
+}

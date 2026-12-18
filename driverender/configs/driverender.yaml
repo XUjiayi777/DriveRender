@@ -1,0 +1,7 @@
+dit:
+  latent_encoder:
+    use_source_masks: false
+    use_point_cloud_masks: true
+    use_motion_mask: true
+inference:
+  null_history: false

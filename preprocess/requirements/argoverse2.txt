@@ -1,0 +1,6 @@
+-r common.txt
+# AV2 depends on this OpenCV wheel. Install only one provider of cv2.
+opencv-python>=4.8,<4.12
+av2==0.3.6
+pandas>=2,<3
+pyarrow>=14

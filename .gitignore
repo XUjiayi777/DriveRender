@@ -1,0 +1,36 @@
+# Local environments, model assets, data and generated media
+/*.mp4
+.envs/
+.venv/
+checkpoints/
+data/
+output/
+outputs/
+/realityview/examples/*
+!/realityview/examples/argoverse2/
+!/realityview/examples/nuscenes/
+!/realityview/examples/pandaset/
+/realityview/examples/*/*
+!/realityview/examples/argoverse2/161/
+!/realityview/examples/argoverse2/161_preview/
+!/realityview/examples/argoverse2/353/
+!/realityview/examples/nuscenes/000/
+!/realityview/examples/pandaset/001/
+assets_local/
+artifacts/
+.cache/
+.local/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+.vscode/
+.idea/
+.env
+
+# Third-party checkouts are prepared separately; keep their documentation tracked.
+/3rdparty/Pi3/
+/3rdparty/gmos/

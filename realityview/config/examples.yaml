@@ -1,0 +1,6 @@
+# Paths are relative to this file. Keep scene IDs quoted to preserve leading zeros.
+prepared_inputs:
+  "161": ../examples/argoverse2/161
+  "353": ../examples/argoverse2/353
+  "000": ../examples/nuscenes/000
+  "001": ../examples/pandaset/001

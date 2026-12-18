@@ -1,0 +1,10 @@
+name: driverender
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - setuptools>=68
+  - wheel
+  - pip:
+      - -r requirements.txt
