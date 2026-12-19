@@ -28,7 +28,23 @@ The site loads HTML, CSS, JavaScript, and pre-rendered media. Previewing require
 
 Large Viewpoint Changes opens with **Sunlit boulevard**. Long Horizon Video Generation shows four lane-change drives in nuscenes and internal dataset. The examples include Green corridor (33.6 s), Sunny boulevard (33 s), City avenue beneath flyover (31.85 s), and Highway lane change (30 s). Video pairs retain native timestamps, with synchronized seeking and metric camera paths. Run provenance is recorded in [long-horizon-scenes.json](tools/long-horizon-scenes.json).
 
-RealityView presents five input cameras alongside 14B DMD four-step results, with an optional CARLA projection preview. **Night avenue** uses the first 16 seconds of a leftward orbit at the original speed, with matching 16-second input views. The three daytime cases run for 19 seconds, including **Suburban avenue** (Waymo 139). Media provenance and trajectory details are recorded in [source-122-left-16s.json](assets/realityview/orbit/source-122-left-16s.json) and [source-139.json](assets/realityview/orbit/source-139.json).
+RealityView groups twelve clips by the camera's motion relative to the moving vehicle. Each trajectory uses the same player, timeline and four scene thumbnails.
+
+| Camera trajectory | Motion |
+| --- | --- |
+| 360° Orbit | The camera circles the car once. |
+| Partial Orbit | The camera swings from behind the car to one side and back. |
+| Follow | The camera holds a fixed position above and behind the car. |
+
+Each thumbnail shows a title, a short scene description and the duration. The first clip starts muted on page load unless the viewer prefers reduced motion. After the gallery enters the viewport, scrolling away pauses playback. Switching scenes restarts the timeline and preserves the play or pause setting.
+
+The [gallery manifest](tools/realityview/gallery.json) records each scene, trajectory, model, step count, frame count, thumbnail frame and checksums. The player loads only the selected MP4.
+
+### RealityView playback
+
+The eight standalone clips in `assets/realityview/gallery/` preserve the full 832 × 480 render at 10 fps. Encode with libx264, slow preset, CRF 18, yuv420p, 10-frame maximum keyframe interval and faststart. Set both maxrate and bufsize to 2600k for the 8-second clips and 2200k for the 15.9-second clips. The WebP thumbnails use the zero-based poster frame in the manifest.
+
+The four partial orbits in `assets/realityview/orbit/` use the same resolution and frame rate. Run `python tools/realityview/pack_orbits.py` with FFmpeg (libx264) and ffprobe on the path to rebuild the previews from the generated videos. The script checks dimensions and timestamps, encodes at a maximum of 1800 kbps and updates the manifest checksums. Bump the preview URL version in `assets/orbitview.js` and refresh the script hash in `index.html`.
 
 ## Maintenance
 

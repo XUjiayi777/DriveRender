@@ -2,154 +2,62 @@
   'use strict';
   const root = document.getElementById('rv-orbit');
   if (!root) return;
-  const section = document.getElementById('realityview');
-  const simulation = section.querySelector('#rv-simulation');
-  const modeButtons = [...section.querySelectorAll('[data-reality-mode]')];
   const generated = root.querySelector('#rv-orbit-generated');
-  const gt = root.querySelector('#rv-orbit-gt');
   const play = root.querySelector('#rv-orbit-play');
   const seek = root.querySelector('#rv-orbit-time');
   const clock = root.querySelector('#rv-orbit-clock');
   const status = root.querySelector('.rv-orbit-status');
   const retry = root.querySelector('#rv-orbit-retry');
   const sceneButtons = [...root.querySelectorAll('[data-orbit-scene]')];
-  const base = 'assets/realityview/orbit/';
-  const mediaVersion = '?v=orbit-playback-v2';
-  const scenes = {
-    '152': { label: 'Tree-lined avenue', duration: 19 },
-    '183': { label: 'Sunny boulevard', duration: 19, version: '?v=day-gmos-20261126-v1' },
-    '139': { label: 'Suburban avenue', duration: 19 },
-    '122': {
-      label: 'Night avenue', duration: 16,
-      generated: 'waymo122-14b4-left-16s', input: 'waymo122-gt-all-16s',
-      version: '?v=left-orbit-20261127',
-    },
-  };
-  let active = '';
-  let activeDuration = 19;
-  let wantsPlay = false;
-  let frameRequest = null;
-  let scrubbing = false;
-  let pendingTime = 0;
-  let pendingResume = false;
-  let revision = 0;
-  let playAttempt = 0;
-  let recoverPlayback = false;
-  const mediaState = new Map();
-
-  // The source video is a 2-column, 3-row atlas. Decode it once so all five
-  // spatially arranged camera views always show the same source frame.
-  const cameraTiles = [...root.querySelectorAll('[data-gt-camera]')].map(canvas => {
-    const crops = { 1: [0, 0], 0: [416, 0], 2: [0, 240], 3: [416, 240], 4: [0, 480] };
-    return { canvas, context: canvas.getContext('2d'), crop: crops[canvas.dataset.gtCamera] };
-  });
-  const gtPoster = new Image();
-  let gtFrameRequest = null;
-
-  // Trim the baked-in label strip; camera names are compact HTML badges.
-  function drawCameras() {
-    const source = gt.readyState >= 2 ? gt : gtPoster;
-    if (source === gtPoster && (!gtPoster.complete || !gtPoster.naturalWidth)) return;
-    cameraTiles.forEach(({ canvas, context, crop }) => {
-      if (context) context.drawImage(source, crop[0], crop[1] + 44, 416, 196, 0, 0, canvas.width, canvas.height);
-    });
-  }
-
-  function stopCameraFrames() {
-    if (gtFrameRequest === null) return;
-    if (gt.cancelVideoFrameCallback) gt.cancelVideoFrameCallback(gtFrameRequest);
-    else cancelAnimationFrame(gtFrameRequest);
-    gtFrameRequest = null;
-  }
-
-  function startCameraFrames() {
-    if (gtFrameRequest !== null) return;
-    const frame = () => {
-      gtFrameRequest = null;
-      drawCameras();
-      if (!gt.paused) startCameraFrames();
+  const groups = [...root.querySelectorAll('[data-rv-group]')];
+  const stage = root.querySelector('.rv-orbit-stage');
+  const caption = stage.querySelector('.rv-current');
+  const scenes = {};
+  for (const button of sceneButtons) {
+    const { orbitScene, trajectory, preview, duration } = button.dataset;
+    const poster = button.querySelector('img').getAttribute('src');
+    scenes[orbitScene] = {
+      trajectory, poster,
+      preview: preview || poster.replace(/\.webp$/, '.mp4'),
+      description: button.dataset.description,
+      label: button.querySelector('strong').textContent,
+      durationLabel: button.querySelector('small').textContent,
+      duration: Number(duration),
     };
-    gtFrameRequest = gt.requestVideoFrameCallback
-      ? gt.requestVideoFrameCallback(frame)
-      : requestAnimationFrame(frame);
   }
-
-  gtPoster.addEventListener('load', drawCameras);
-  gtPoster.src = gt.poster;
-  ['loadeddata', 'seeked', 'timeupdate'].forEach(event => gt.addEventListener(event, drawCameras));
-  gt.addEventListener('play', startCameraFrames);
-  gt.addEventListener('pause', () => { stopCameraFrames(); drawCameras(); });
-
-  function mediaStatus() {
-    const states = [...mediaState.values()];
-    const failed = states.some(state => state.failed && state.attempts >= 2);
-    const reconnecting = states.some(state => state.reconnecting);
-    retry.hidden = !failed;
-    status.hidden = !failed && !reconnecting;
-    if (failed) status.textContent = 'The video connection was interrupted. Select Retry video to reconnect.';
-    else if (reconnecting) status.textContent = 'Reconnecting video…';
-  }
-
-  function loadMedia(video, url) {
-    const previous = mediaState.get(video);
-    if (previous) clearTimeout(previous.timer);
-    mediaState.set(video, { url, attempts: 0, failed: false, reconnecting: false, timer: null });
-    video.src = url;
-    video.load();
-  }
-
-  function retryMedia(video) {
-    const state = mediaState.get(video);
-    if (!state) return;
-    state.attempts++;
-    state.failed = false;
-    state.reconnecting = true;
-    // Retry the canonical URL first, then bypass any cached failed response.
-    video.src = state.attempts === 1 ? state.url.split('?')[0]
-      : `${state.url}&reload=${Date.now()}`;
-    video.load();
-    mediaStatus();
-  }
-
-  function retryFailed() {
-    for (const [video, state] of mediaState) {
-      if (!state.failed) continue;
-      clearTimeout(state.timer);
-      state.attempts = 0;
-      retryMedia(video);
-    }
-  }
-
-  function mediaRecovered(video) {
-    const state = mediaState.get(video);
-    if (!state || video.readyState < 2 || video.error) return;
-    state.failed = false;
-    state.reconnecting = false;
-    mediaStatus();
-    if (recoverPlayback && [...mediaState.keys()].every(v => v.readyState >= 2 && !v.seeking && !v.error)) {
-      recoverPlayback = false;
-      playTogether();
-    }
-  }
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let active = '';
+  let visible = false;
+  let hasEntered = false;
+  let wantsPlay = !reducedMotion.matches;
+  let pendingTime = 0;
+  let scrubbing = false;
+  let attempts = 0;
+  let retryTimer;
+  let bufferTimer;
+  let frameRequest = null;
 
   function timeLabel(time) {
-    const safe = Math.max(0, time || 0);
-    const minutes = Math.floor(safe / 60);
-    const seconds = (safe % 60).toFixed(1).padStart(4, '0');
-    return `${minutes}:${seconds}`;
+    return '0:' + time.toFixed(1).padStart(4, '0');
   }
 
   function updateClock() {
-    const duration = Number.isFinite(generated.duration) ? generated.duration : activeDuration;
-    if (generated.readyState >= 2) pendingTime = generated.currentTime;
-    if (!scrubbing) seek.value = String(Math.min(generated.currentTime, Number(seek.max)));
-    clock.value = `${timeLabel(generated.currentTime)} / ${timeLabel(duration)}`;
+    if (scrubbing) return;
+    if (generated.readyState >= 1 && !generated.error) pendingTime = generated.currentTime;
+    seek.value = String(pendingTime);
+    clock.value = timeLabel(pendingTime) + ' / ' + timeLabel(scenes[active].duration);
   }
 
-  function alignGT(force = false) {
-    if (gt.readyState < 1 || generated.readyState < 1 || gt.seeking) return;
-    const difference = Math.abs(gt.currentTime - generated.currentTime);
-    if (force || difference > 0.12) gt.currentTime = generated.currentTime;
+  function startFrames() {
+    if (frameRequest !== null || generated.paused) return;
+    const frame = () => {
+      frameRequest = null;
+      updateClock();
+      startFrames();
+    };
+    frameRequest = generated.requestVideoFrameCallback
+      ? generated.requestVideoFrameCallback(frame)
+      : requestAnimationFrame(frame);
   }
 
   function stopFrames() {
@@ -159,169 +67,158 @@
     frameRequest = null;
   }
 
-  function nextFrame() {
-    frameRequest = null;
-    alignGT();
-    updateClock();
-    if (!generated.paused) startFrames();
+  function reflectPlayback() {
+    play.textContent = generated.paused ? 'Play' : 'Pause';
+    play.setAttribute('aria-label', play.textContent + ' RealityView video');
   }
 
-  function startFrames() {
-    if (frameRequest !== null) return;
-    frameRequest = generated.requestVideoFrameCallback
-      ? generated.requestVideoFrameCallback(nextFrame)
-      : requestAnimationFrame(nextFrame);
+  // Give autoplay a short head start while other page media are downloading.
+  // Manual play and browsers that limit preload must not wait indefinitely.
+  function finishBuffering() {
+    clearTimeout(bufferTimer);
+    bufferTimer = null;
+    reconcile();
   }
 
-  function pauseTogether() {
-    recoverPlayback = false;
-    playAttempt++;
-    wantsPlay = false;
-    pendingResume = false;
-    generated.pause();
-    gt.pause();
-    stopFrames();
-    play.textContent = 'Play';
-    play.setAttribute('aria-label', 'Play generated video and observed views');
-  }
-
-  function videoReady(video) {
-    if (video.readyState >= 2 && !video.seeking) return Promise.resolve();
-    return new Promise((resolve, reject) => {
-      const events = ['loadeddata', 'canplay', 'seeked'];
-      const clean = () => {
-        events.forEach(event => video.removeEventListener(event, check));
-        video.removeEventListener('error', fail);
-      };
-      const check = () => {
-        if (video.readyState >= 2 && !video.seeking) { clean(); resolve(); }
-      };
-      const fail = () => { clean(); reject(new Error('Video unavailable')); };
-      events.forEach(event => video.addEventListener(event, check));
-      video.addEventListener('error', fail);
-    });
-  }
-
-  async function playTogether() {
-    const playRevision = revision;
-    const attempt = ++playAttempt;
-    const current = () => playRevision === revision && attempt === playAttempt && wantsPlay;
-    wantsPlay = true;
-    status.hidden = true;
-    try {
-      await Promise.all([videoReady(generated), videoReady(gt)]);
-      if (!current()) return;
-      alignGT(true);
-      await videoReady(gt);
-      if (!current()) return;
-      await Promise.all([generated.play(), gt.play()]);
-      if (!current()) return;
-      alignGT();
-      play.textContent = 'Pause';
-      play.setAttribute('aria-label', 'Pause generated video and observed views');
-      startFrames();
-    } catch (error) {
-      if (!current() || error.name === 'AbortError') return;
-      pauseTogether();
-      status.textContent = 'Video playback is unavailable. Try the play button again.';
-      status.hidden = false;
+  function checkBuffer() {
+    if (!bufferTimer || generated.seeking) return;
+    const ranges = generated.buffered;
+    const scene = scenes[active];
+    const target = Math.min(pendingTime + 4, scene.duration);
+    for (let i = 0; i < ranges.length; i++) {
+      if (ranges.start(i) <= pendingTime && ranges.end(i) >= target) {
+        finishBuffering();
+        break;
+      }
     }
+  }
+
+  function reconcile() {
+    // Start on page load. Once the gallery has been seen, pause it offscreen.
+    if ((hasEntered && !visible) || document.hidden || root.hidden || !wantsPlay || scrubbing) {
+      generated.pause();
+    } else if (!bufferTimer && generated.paused && generated.src && !generated.error) {
+      generated.play().catch(error => {
+        if (error.name === 'AbortError' || generated.error) return;
+        // Some browsers only allow muted playback when the video is in view.
+        if (error.name === 'NotAllowedError' && !visible) {
+          reflectPlayback();
+          return;
+        }
+        wantsPlay = false;
+        reflectPlayback();
+        status.textContent = 'Video playback is unavailable. Try the play button again.';
+        status.hidden = false;
+      });
+    }
+    reflectPlayback();
+  }
+
+  function loadPreview() {
+    clearTimeout(retryTimer);
+    clearTimeout(bufferTimer);
+    const preloadLimit = generated.src ? 6000 : 10000;
+    bufferTimer = wantsPlay ? setTimeout(finishBuffering, preloadLimit) : null;
+    stopFrames();
+    retry.hidden = true;
+    const suffix = attempts ? '&retry=' + Date.now() : '';
+    generated.src = scenes[active].preview + '?v=2' + suffix;
+    reconcile();
   }
 
   function selectCase(scene) {
     const selected = scenes[scene];
-    if (!selected) return;
-    const sceneMediaVersion = selected.version || mediaVersion;
-    const slug = selected.generated || `waymo${scene}-14b4`;
-    const input = selected.input || `waymo${scene}-gt-all`;
-    if (active === slug) return;
-    const time = Math.min(active ? (generated.readyState >= 1 ? generated.currentTime : pendingTime) : 0,
-      selected.duration - .1);
-    const resume = wantsPlay || pendingResume || recoverPlayback;
-    pauseTogether();
-    revision++;
-    active = slug;
-    activeDuration = selected.duration;
-    sceneButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.orbitScene === scene)));
-    generated.setAttribute('aria-label', `Generated novel views of ${selected.label.toLowerCase()}`);
-    generated.poster = `${base}${slug}.webp${sceneMediaVersion}`;
-    pendingTime = time;
-    pendingResume = resume;
-    gt.poster = `${base}${input}.webp${sceneMediaVersion}`;
-    gtPoster.src = gt.poster;
-    gt.setAttribute('aria-label', `Synchronized input camera views of ${selected.label.toLowerCase()}`);
-    loadMedia(gt, `${base}${input}.mp4${sceneMediaVersion}`);
-    loadMedia(generated, `${base}${slug}.mp4${sceneMediaVersion}`);
-    seek.value = String(time);
+    if (!selected || scene === active) return;
+    const reload = !!active;
+    active = scene;
+    attempts = 0;
+    pendingTime = 0;
+    status.hidden = true;
+    const trajectory = groups.find(button => button.dataset.rvGroup === selected.trajectory);
+    groups.forEach(button => button.setAttribute('aria-pressed', String(button === trajectory)));
+    sceneButtons.forEach(button => {
+      button.hidden = button.dataset.trajectory !== selected.trajectory;
+      button.setAttribute('aria-pressed', String(button.dataset.orbitScene === scene));
+    });
+    caption.querySelector('strong').textContent = selected.label;
+    caption.querySelector('span').textContent = selected.durationLabel;
+    caption.querySelector('#rv-scene-description').textContent = selected.description;
+    const motion = trajectory.querySelector('strong').textContent;
+    generated.setAttribute('aria-label', [motion, selected.label, selected.durationLabel].join(', '));
+    generated.poster = selected.poster;
     seek.max = String(selected.duration - .1);
-    clock.value = `${timeLabel(time)} / ${timeLabel(selected.duration)}`;
-    mediaStatus();
+    seek.value = '0';
+    clock.value = timeLabel(0) + ' / ' + timeLabel(selected.duration);
+    if (reload) loadPreview();
   }
 
-  sceneButtons.forEach(button => button.addEventListener('click', () => selectCase(button.dataset.orbitScene)));
-  modeButtons.forEach(button => button.addEventListener('click', () => {
-    const waymo = button.dataset.realityMode === 'waymo';
-    modeButtons.forEach(candidate => candidate.setAttribute('aria-pressed', String(candidate === button)));
-    root.hidden = !waymo;
-    simulation.hidden = waymo;
-    if (!waymo) pauseTogether();
-  }));
-  retry.addEventListener('click', retryFailed);
-  play.addEventListener('click', () => {
-    if ([...mediaState.values()].some(state => state.failed)) {
-      recoverPlayback = true;
-      retryFailed();
-    } else if (wantsPlay) pauseTogether();
-    else playTogether();
-  });
-  seek.addEventListener('pointerdown', () => { scrubbing = true; });
-  window.addEventListener('pointerup', () => { scrubbing = false; updateClock(); });
-  window.addEventListener('pointercancel', () => { scrubbing = false; });
-  seek.addEventListener('input', () => {
-    const time = Number(seek.value);
-    pendingTime = time;
-    generated.currentTime = time;
-    gt.currentTime = time;
-    clock.value = `${timeLabel(time)} / ${timeLabel(generated.duration || activeDuration)}`;
-  });
   generated.addEventListener('loadedmetadata', () => {
-    seek.max = String(Math.max(0, generated.duration - .1));
-    generated.currentTime = Math.min(pendingTime, Number(seek.max));
-    if (pendingResume) {
-      pendingResume = false;
-      playTogether();
-    }
-    updateClock();
+    if (pendingTime > 0) generated.currentTime = pendingTime;
   });
-  gt.addEventListener('loadedmetadata', () => { gt.currentTime = pendingTime; });
-  generated.addEventListener('timeupdate', () => { alignGT(); updateClock(); });
-  generated.addEventListener('seeked', () => { alignGT(true); updateClock(); });
-  generated.addEventListener('pause', stopFrames);
-  for (const video of [generated, gt]) {
-    for (const event of ['loadeddata', 'canplay', 'seeked']) {
-      video.addEventListener(event, () => mediaRecovered(video));
+  generated.addEventListener('progress', checkBuffer);
+  generated.addEventListener('seeked', updateClock);
+  generated.addEventListener('playing', startFrames);
+  generated.addEventListener('pause', () => { stopFrames(); reflectPlayback(); });
+  generated.addEventListener('waiting', stopFrames);
+  generated.addEventListener('canplay', () => { status.hidden = true; checkBuffer(); });
+  generated.addEventListener('error', () => {
+    if (!generated.error) return;
+    stopFrames();
+    status.hidden = false;
+    if (attempts < 2) {
+      status.textContent = 'Reconnecting video…';
+      retryTimer = setTimeout(loadPreview, 400 * ++attempts);
+    } else {
+      status.textContent = 'The video connection was interrupted. Select Retry video to reconnect.';
+      retry.hidden = false;
     }
-    video.addEventListener('error', () => {
-      const state = mediaState.get(video);
-      // A replaced source can leave an obsolete error event in the event queue.
-      if (!state || !video.error) return;
-      const resume = recoverPlayback || wantsPlay || pendingResume;
-      const time = generated.readyState >= 1 ? generated.currentTime : pendingTime;
-      pauseTogether();
-      recoverPlayback = resume;
-      pendingTime = time;
-      state.failed = true;
-      state.reconnecting = state.attempts < 2;
-      clearTimeout(state.timer);
-      if (state.reconnecting) {
-        state.timer = setTimeout(() => {
-          if (mediaState.get(video) === state) retryMedia(video);
-        }, 400 * (state.attempts + 1));
-      }
-      mediaStatus();
-    });
-  }
-  document.addEventListener('visibilitychange', () => { if (document.hidden) pauseTogether(); });
-  selectCase('152');
-  playTogether();
+  });
+  retry.addEventListener('click', () => {
+    attempts = 0;
+    status.textContent = 'Reconnecting video…';
+    loadPreview();
+  });
+  sceneButtons.forEach(button => button.addEventListener('click', () => selectCase(button.dataset.orbitScene)));
+  play.addEventListener('click', () => {
+    wantsPlay = generated.paused;
+    if (!generated.src || generated.error) loadPreview();
+    finishBuffering();
+  });
+
+  // Commit one seek on release instead of starting a new range request per pixel.
+  seek.addEventListener('pointerdown', event => {
+    seek.setPointerCapture(event.pointerId);
+    scrubbing = true;
+    reconcile();
+  });
+  seek.addEventListener('input', () => {
+    pendingTime = seek.valueAsNumber;
+    clock.value = timeLabel(pendingTime) + ' / ' + timeLabel(scenes[active].duration);
+    if (!scrubbing) generated.currentTime = pendingTime;
+  });
+  seek.addEventListener('lostpointercapture', () => {
+    if (!scrubbing) return;
+    scrubbing = false;
+    generated.currentTime = pendingTime;
+    reconcile();
+  });
+
+  groups.forEach(button => button.addEventListener('click', () => {
+    if (button.getAttribute('aria-pressed') === 'true') return;
+    const first = sceneButtons.find(candidate => candidate.dataset.trajectory === button.dataset.rvGroup);
+    selectCase(first.dataset.orbitScene);
+  }));
+  selectCase(sceneButtons[0].dataset.orbitScene);
+  if (wantsPlay) loadPreview();
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible) hasEntered = true;
+    if (visible && !generated.src) loadPreview();
+    else reconcile();
+  }).observe(stage);
+  document.addEventListener('visibilitychange', reconcile);
+  reducedMotion.addEventListener('change', () => {
+    wantsPlay = !reducedMotion.matches;
+    reconcile();
+  });
 })();
