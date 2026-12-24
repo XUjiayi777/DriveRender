@@ -7,7 +7,7 @@
 
 <p align="center">
   <sup>1</sup><a href="https://hkust.edu.hk/">The Hong Kong University of Science and Technology</a> &nbsp;&nbsp;
-  <sup>2</sup><a href="https://www.deeproute.ai/en">DeepRoute</a>
+  <sup>2</sup><a href="https://www.deeproute.ai/en">DeepRoute.ai</a>
 </p>
 
 <p align="center">
@@ -71,8 +71,6 @@ The installer reuses an existing package or builds FA3 for Hopper and FA2 for ot
 
 </details>
 
-For the [RealityView example](#example), skip step 3. Download the [1.3B, 2-step checkpoint](#-checkpoints) and [shared Wan files](#shared-wan-files).
-
 **3. Set up third-party tools**
 
 ```bash
@@ -80,8 +78,6 @@ git clone https://github.com/yyfz/Pi3.git 3rdparty/Pi3
 python -m pip install --no-deps -e 3rdparty/Pi3
 git clone https://github.com/Jyxarthur/gmos.git 3rdparty/gmos
 ```
-
-Skip this step if you already have prepared inputs.
 
 ## 🤗 Checkpoints
 
